@@ -1162,6 +1162,7 @@ def build_news_timeline(day_dir: str, item_id: int | str = "1", format_type: str
         summary_start = 0.0
         sent_bounds[0] = (0.0, sent_bounds[0][1])
 
+    raw_num = int(item.get("id", item_id))
     trailing_pause_sec = 0.0
     if hide_title and raw_num == 0 and sent_bounds:
         post_p = float(item.get("post_pause_sec", 0.0) or 0.0)
