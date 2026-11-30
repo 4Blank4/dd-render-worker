@@ -52,6 +52,7 @@ if engines_html not in sys.path:
 from clean import clean_work_dir, send_to_trash
 from diemdoc import paths
 from diemdoc.audio import apply_voice_standard, build_sfx_track, measure_loudness, two_pass_loudnorm
+from diemdoc.intro_bridge import DEFAULT_INTRO_POST_PAUSE_SEC, clamp_intro_pause_sec, ensure_intro_bridge
 from diemdoc.log import banner, die, log, ok, step, warn
 from diemdoc.publisher import load_voice_preset, write_mota_16x9
 from diemdoc.tts_text import prepare
@@ -141,26 +142,31 @@ def run_tts_step(day_str: str, force: bool = False) -> None:
     total_sec = 0.0
     intro_p = day_dir / "intro_hook.json"
     if intro_p.exists():
-        intro = json.loads(intro_p.read_text(encoding="utf-8"))
+        intro = ensure_intro_bridge(json.loads(intro_p.read_text(encoding="utf-8")))
         intro_wav = audio_dir / "audio_intro.wav"
         if (not force) and intro_wav.exists() and intro_wav.stat().st_size > 50_000:
             dur = round(len(AudioSegment.from_wav(str(intro_wav))) / 1000.0, 2)
             ok(f"[Intro] Đã có sẵn ({dur:.2f}s) -> audio_intro.wav")
         else:
             segs = intro.get("voice_segments") or intro.get("segments") or []
-            gap = AudioSegment.silent(duration=250, frame_rate=44100).set_channels(2)
             intro_audio = AudioSegment.silent(duration=0, frame_rate=44100).set_channels(2)
             for i, seg_obj in enumerate(segs):
                 vp = seg_obj.get("voice_preset") or seg_obj.get("voice") or ("secondary" if i % 2 == 0 else "primary")
                 pr = p_male if vp == "primary" else p_female
                 seg = _synth_text_chunks(model, seg_obj["text"], pr, tts_cache)
                 if i > 0:
-                    intro_audio += gap
+                    gap_ms = int(round(float(seg_obj.get("pre_pause_sec", 0.25)) * 1000))
+                    if gap_ms > 0:
+                        intro_audio += AudioSegment.silent(duration=gap_ms, frame_rate=44100).set_channels(2)
                 intro_audio += seg
             intro_audio = apply_voice_standard(intro_audio.set_frame_rate(44100).set_channels(2))
+            post_pause_sec = clamp_intro_pause_sec(intro.get("post_pause_sec", DEFAULT_INTRO_POST_PAUSE_SEC))
+            post_pause_ms = int(round(post_pause_sec * 1000))
+            if post_pause_ms > 0:
+                intro_audio += AudioSegment.silent(duration=post_pause_ms, frame_rate=44100).set_channels(2)
             intro_audio.export(str(intro_wav), format="wav")
             dur = round(len(intro_audio) / 1000.0, 2)
-            ok(f"[Intro] {dur:.2f}s -> audio_intro.wav")
+            ok(f"[Intro] {dur:.2f}s (gồm nghỉ cuối {post_pause_sec:.2f}s) -> audio_intro.wav")
         intro["duration"] = dur
         intro["audio_duration"] = dur
         intro["audio_path"] = str(intro_wav)

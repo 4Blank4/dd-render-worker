@@ -52,6 +52,7 @@ from daily_runner import (
 )
 from diemdoc import paths
 from diemdoc.audio import apply_voice_standard, build_sfx_track, measure_loudness, two_pass_loudnorm
+from diemdoc.intro_bridge import DEFAULT_INTRO_POST_PAUSE_SEC, clamp_intro_pause_sec, ensure_intro_bridge
 from diemdoc.log import banner, die, log, ok, step, warn
 from diemdoc.publisher import load_voice_preset, render_thumbnail_9x16, write_mota_9x16
 from diemdoc.short_batch import (
@@ -153,7 +154,7 @@ def _ensure_all_daily_tts(day_dir: Path, day_str: str, target_ids: Optional[List
         return model
 
     intro_p = day_dir / "intro_hook.json"
-    intro = json.loads(intro_p.read_text(encoding="utf-8")) if intro_p.exists() else None
+    intro = ensure_intro_bridge(json.loads(intro_p.read_text(encoding="utf-8"))) if intro_p.exists() else None
     if intro is not None:
         intro_wav = audio_dir / "audio_intro.wav"
         need_intro = (target_ids is None or 0 in target_ids)
@@ -165,23 +166,28 @@ def _ensure_all_daily_tts(day_dir: Path, day_str: str, target_ids: Optional[List
             intro["audio_title"] = ""
         elif need_intro:
             segs = intro.get("voice_segments") or intro.get("segments") or []
-            gap = AudioSegment.silent(duration=250, frame_rate=44100).set_channels(2)
             intro_audio = AudioSegment.silent(duration=0, frame_rate=44100).set_channels(2)
             for i, seg_obj in enumerate(segs):
                 vp = seg_obj.get("voice_preset") or seg_obj.get("voice") or ("secondary" if i % 2 == 0 else "primary")
                 pr = p_male if vp == "primary" else p_female
                 seg = _synth_text_chunks(get_model(), seg_obj["text"], pr, tts_cache)
                 if i > 0:
-                    intro_audio += gap
+                    gap_ms = int(round(float(seg_obj.get("pre_pause_sec", 0.25)) * 1000))
+                    if gap_ms > 0:
+                        intro_audio += AudioSegment.silent(duration=gap_ms, frame_rate=44100).set_channels(2)
                 intro_audio += seg
             intro_audio = apply_voice_standard(intro_audio.set_frame_rate(44100).set_channels(2))
+            post_pause_sec = clamp_intro_pause_sec(intro.get("post_pause_sec", DEFAULT_INTRO_POST_PAUSE_SEC))
+            post_pause_ms = int(round(post_pause_sec * 1000))
+            if post_pause_ms > 0:
+                intro_audio += AudioSegment.silent(duration=post_pause_ms, frame_rate=44100).set_channels(2)
             intro_audio.export(str(intro_wav), format="wav")
             dur = round(len(intro_audio) / 1000.0, 2)
             intro["duration"] = dur
             intro["audio_duration"] = dur
             intro["audio_path"] = str(intro_wav)
             intro["audio_title"] = ""
-            ok(f"[Cloud TTS Intro] {dur:.2f}s -> audio_intro.wav")
+            ok(f"[Cloud TTS Intro] {dur:.2f}s (gồm nghỉ cuối {post_pause_sec:.2f}s) -> audio_intro.wav")
         intro_p.write_text(json.dumps(intro, ensure_ascii=False, indent=2), encoding="utf-8")
 
     items_p = day_dir / "thethao.json"
@@ -769,6 +775,7 @@ def run_digest_short_cloud(day_dir: Path, day_str: str, final_out_dir: Path) -> 
     model = Vieneu(mode="v3turbo")
 
     gap_ms = int(cfg.get("gap_ms", 220)) if isinstance(cfg, dict) else 220
+    default_intro_gap = int(cfg.get("intro_gap_ms", 750)) if isinstance(cfg, dict) else 750
     gap_seg = AudioSegment.silent(duration=gap_ms, frame_rate=44100).set_channels(2)
     combined_voice = AudioSegment.silent(duration=0, frame_rate=44100).set_channels(2)
 
@@ -777,6 +784,8 @@ def run_digest_short_cloud(day_dir: Path, day_str: str, final_out_dir: Path) -> 
     all_karaoke: List[Dict[str, Any]] = []
     raw_sfx: List[Dict[str, Any]] = []
     cum_sec = 0.0
+    prev_is_intro = False
+    prev_post_pause_ms = default_intro_gap
 
     for idx, spec in enumerate(digest_specs, 1):
         sc_id = int(spec["id"])
@@ -799,9 +808,20 @@ def run_digest_short_cloud(day_dir: Path, day_str: str, final_out_dir: Path) -> 
         if idx == 1 and spec.get("is_intro"):
             raw_sfx.append({"sfx": "whoosh_cinematic_short.mp3", "time": 0.05, "volume": 0.24})
         if idx > 1:
-            combined_voice += gap_seg
-            cum_sec += gap_ms / 1000.0
+            if prev_is_intro:
+                igap = max(500, min(1000, prev_post_pause_ms))
+                combined_voice += AudioSegment.silent(duration=igap, frame_rate=44100).set_channels(2)
+                cum_sec += igap / 1000.0
+            else:
+                combined_voice += gap_seg
+                cum_sec += gap_ms / 1000.0
             raw_sfx.append({"sfx": "whoosh_cinematic_short.mp3", "time": round(cum_sec, 3), "volume": 0.20})
+
+        prev_is_intro = bool(spec.get("is_intro", False))
+        if prev_is_intro and "post_pause_sec" in spec:
+            prev_post_pause_ms = int(round(clamp_intro_pause_sec(spec["post_pause_sec"], 0.75) * 1000))
+        else:
+            prev_post_pause_ms = default_intro_gap
 
         it_start = round(cum_sec, 3)
         combined_voice += seg

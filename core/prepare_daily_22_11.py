@@ -33,6 +33,7 @@ if str(ROOT / "core") not in sys.path:
     sys.path.insert(0, str(ROOT / "core"))
 
 from core.diemdoc import paths
+from core.diemdoc.intro_bridge import ensure_intro_bridge
 from core.diemdoc.image_curator import (
     HEADERS,
     MAX_RATIO,
@@ -544,6 +545,7 @@ def main() -> None:
     render_overview_sheet(overview_records, len(thethao_entries), QA_DIR / "contact_overview.jpg")
 
     if intro_entry is not None:
+        intro_entry = ensure_intro_bridge(intro_entry)
         (OUT_DIR / "intro_hook.json").write_text(
             json.dumps(intro_entry, ensure_ascii=False, indent=2), encoding="utf-8"
         )

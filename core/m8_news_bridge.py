@@ -985,7 +985,11 @@ def compute_daily_plan(items: List[Dict[str, Any]], date_str: str, img_dir: str)
                 s_recs = [r for r in p_sent_recs if (r.get("sentence_idx") == s_idx + 1 or r.get("index") == s_idx + 1)]
                 s_imgs = [os.path.join(img_dir, r["file_name"]) for r in s_recs if os.path.exists(os.path.join(img_dir, r["file_name"]))]
                 if not s_imgs:
-                    s_imgs = matched_images[3 + s_idx : 3 + s_idx + 1] if len(matched_images) > 3 + s_idx else matched_images[:1]
+                    # Trường hợp câu bổ sung (VD: câu dẫn liên kết cuối Intro) chưa có slot riêng trong image_plan.json:
+                    # chọn ảnh khác với ảnh cuối câu liền trước để tránh lặp liên tiếp.
+                    prev_last = item_img_plan[-1][-1] if (item_img_plan and item_img_plan[-1]) else ""
+                    pool = [im for im in matched_images if im != prev_last] or matched_images
+                    s_imgs = pool[-2:] if len(pool) >= 2 else pool[:1]
                 item_img_plan.append(s_imgs)
                 chosen_layout = _pick_smart_layout(len(s_imgs), last_layout, item_seed + s_idx * 13, used_counts, img_paths=s_imgs)
                 item_layouts.append(chosen_layout)
@@ -1158,11 +1162,24 @@ def build_news_timeline(day_dir: str, item_id: int | str = "1", format_type: str
         summary_start = 0.0
         sent_bounds[0] = (0.0, sent_bounds[0][1])
 
+    trailing_pause_sec = 0.0
+    if hide_title and raw_num == 0 and sent_bounds:
+        post_p = float(item.get("post_pause_sec", 0.0) or 0.0)
+        if post_p > 0.0:
+            end_silences = detect_audio_silences(audio_path, noise_db=-32.0, min_dur=max(0.35, post_p * 0.6))
+            for s_s, s_e in reversed(end_silences):
+                if s_e >= total_dur - 0.08:
+                    trailing_pause_sec = min(post_p, max(0.0, total_dur - s_s))
+                    break
+
     sent_timings = []
     for idx, sent_text in enumerate(raw_sents):
         s_start, s_end = sent_bounds[idx]
         s_dur = round(max(0.1, s_end - s_start), 3)
-        s_words = interpolate_sentence_words(sent_text, s_start, s_end)
+        word_end = s_end
+        if idx == len(raw_sents) - 1 and trailing_pause_sec > 0.25:
+            word_end = round(max(s_start + 0.3, s_end - trailing_pause_sec), 3)
+        s_words = interpolate_sentence_words(sent_text, s_start, word_end)
         sent_timings.append((sent_text, s_start, s_end, s_dur, s_words))
 
     # Xây dựng các cảnh / câu và karaoke chunks
