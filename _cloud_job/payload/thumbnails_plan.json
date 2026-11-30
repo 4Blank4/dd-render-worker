@@ -1,0 +1,66 @@
+[
+  {
+    "suffix": "A",
+    "style": "cyber_split",
+    "badge": "ĐIỂM ĐỌC TUẦN • 30.11",
+    "kicker": "TỔNG HỢP 23–29/11/2026",
+    "headline": "<span class=\"hl-cyan\">ĐỊA CHẤN TUẦN QUA</span><br><span class=\"hl-white\">REAL GỤC NGÃ 1-2</span><br><span class=\"hl-yellow\">MAN UTD THUA 0-4!</span>",
+    "subtitle": "Bellingham thẻ đỏ • Brentford hạ MU 4-0 • TP.HCM chạm mốc 120 HCV Đại hội",
+    "footer_tag": "TỔNG HỢP TUẦN",
+    "tag_b": "TUẦN 23–29/11",
+    "image_file": "outputs/Weekly-30.11.2026/images/Cover_Real_Alaves.jpg",
+    "obj_pos": "center 18%",
+    "hero_size": "82",
+    "filter": "contrast(1.06) saturate(1.10)"
+  },
+  {
+    "suffix": "B",
+    "style": "magazine_bento",
+    "badge": "TỔNG HỢP TUẦN 23–29/11",
+    "kicker": "NGOẠI HẠNG ANH • F1 QATAR • DAVIS CUP",
+    "headline": "<span class=\"hl-yellow\">MU THUA BRENTFORD 0-4</span><br><span class=\"hl-white\">F1 QATAR • DAVIS CUP</span>",
+    "line1": "MU THUA BRENTFORD 0-4",
+    "line2": "F1 QATAR • DAVIS CUP",
+    "subtitle": "Antonelli thắng áp đảo Qatar GP • Italy vô địch Davis Cup 4 năm liên tiếp",
+    "footer_tag": "ĐIỂM ĐỌC TUẦN",
+    "tag_b": "23–29/11/2026",
+    "image_file": "outputs/Weekly-30.11.2026/images/Cover_MU_Brentford.jpg",
+    "cards": [
+      {
+        "file": "outputs/Weekly-30.11.2026/images/Cover_MU_Brentford.jpg",
+        "tag": "MU THUA BRENTFORD 0-4",
+        "pos": "center 20%"
+      },
+      {
+        "file": "outputs/Weekly-30.11.2026/images/Cover_F1_Antonelli.jpg",
+        "tag": "ANTONELLI THẮNG F1 QATAR",
+        "pos": "center 20%"
+      },
+      {
+        "file": "outputs/Weekly-30.11.2026/images/Cover_Italy_DavisCup.jpg",
+        "tag": "ITALY VÔ ĐỊCH DAVIS CUP",
+        "pos": "center 20%"
+      }
+    ],
+    "obj_pos": "center 20%",
+    "filter": "contrast(1.06) saturate(1.10)"
+  },
+  {
+    "suffix": "C",
+    "style": "clash_diagonal",
+    "badge": "SIÊU SỰ KIỆN TUẦN 23–29/11",
+    "kicker": "QUYỀN ANH 200 TRIỆU USD • V-LEAGUE",
+    "headline": "<span class=\"hl-red\">FURY ĐẤU JOSHUA 200M</span><br><span class=\"hl-yellow\">HAGL NGƯỢC DÒNG 4-2</span>",
+    "line1": "FURY ĐẤU JOSHUA 200M",
+    "line2": "HAGL NGƯỢC DÒNG 4-2",
+    "subtitle": "Chốt lịch đại chiến Fury gặp Joshua ngày 11/12 • HAGL hạ Công an TP.HCM",
+    "footer_tag": "TỔNG HỢP TUẦN",
+    "tag_b": "23–29/11/2026",
+    "image_file": "outputs/Weekly-30.11.2026/images/Cover_Fury_Joshua.jpg",
+    "right_image": "outputs/Weekly-30.11.2026/images/Cover_HAGL_CAHCM.jpg",
+    "left_pos": "center 18%",
+    "right_pos": "center 18%",
+    "obj_pos": "center 18%",
+    "filter": "contrast(1.06) saturate(1.08)"
+  }
+]
