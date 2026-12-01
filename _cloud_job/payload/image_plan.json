@@ -1,0 +1,1625 @@
+{
+  "total_slots": 162,
+  "records": [
+    {
+      "scene_id": 0,
+      "type": "sentence",
+      "index": 1,
+      "sentence_idx": 1,
+      "file_name": "Tin_00_1.jpg",
+      "dimensions": "2000x1342 r=1.49",
+      "credit": "THANH NIÊN / MINH TÚ",
+      "description": "Câu lạc bộ Công an Hà Nội bước vào lượt trận thứ sáu AFC Champions League Elite"
+    },
+    {
+      "scene_id": 0,
+      "type": "sentence",
+      "index": 1,
+      "sentence_idx": 1,
+      "file_name": "Tin_00_2.jpg",
+      "dimensions": "1200x675 r=1.78",
+      "credit": "VNEXPRESS / REUTERS",
+      "description": "Huấn luyện viên Mauricio Pochettino đối mặt áp lực nặng nề tại Manchester United"
+    },
+    {
+      "scene_id": 0,
+      "type": "sentence",
+      "index": 1,
+      "sentence_idx": 1,
+      "file_name": "Tin_00_3.jpg",
+      "dimensions": "2560x1766 r=1.45",
+      "credit": "THANH NIÊN / ĐỘC LẬP",
+      "description": "Không khí sôi động tại các trận chung kết Đại hội Thể thao toàn quốc 2026"
+    },
+    {
+      "scene_id": 0,
+      "type": "sentence",
+      "index": 1,
+      "sentence_idx": 1,
+      "file_name": "Tin_00_4.jpg",
+      "dimensions": "1200x773 r=1.55",
+      "credit": "TUỔI TRẺ / FIDE",
+      "description": "Cuộc đối đầu kịch tính giữa Javokhir Sindarov và Gukesh Dommaraju ở ván sáu"
+    },
+    {
+      "scene_id": 0,
+      "type": "sentence",
+      "index": 2,
+      "sentence_idx": 2,
+      "file_name": "Tin_00_5.jpg",
+      "dimensions": "2560x1706 r=1.50",
+      "credit": "THANH NIÊN / CLB CAHN",
+      "description": "Huấn luyện viên Mano Polking quyết tâm giành kết quả tốt trên đất Nhật Bản"
+    },
+    {
+      "scene_id": 0,
+      "type": "sentence",
+      "index": 2,
+      "sentence_idx": 2,
+      "file_name": "Tin_00_6.jpg",
+      "dimensions": "2560x1570 r=1.63",
+      "credit": "THANH NIÊN / ĐỒNG NGUYÊN KHANG",
+      "description": "Câu lạc bộ Công an TP.HCM chia tay huấn luyện viên Arthur Diles chiều 30 tháng 11"
+    },
+    {
+      "scene_id": 0,
+      "type": "sentence",
+      "index": 2,
+      "sentence_idx": 2,
+      "file_name": "Tin_00_7.jpg",
+      "dimensions": "1200x800 r=1.50",
+      "credit": "VNEXPRESS",
+      "description": "Bóng rổ nữ TP.HCM bảo vệ thành công tấm huy chương vàng Đại hội 2026"
+    },
+    {
+      "scene_id": 0,
+      "type": "sentence",
+      "index": 2,
+      "sentence_idx": 2,
+      "file_name": "Tin_00_8.jpg",
+      "dimensions": "2560x1706 r=1.50",
+      "credit": "THANH NIÊN / HUY VŨ",
+      "description": "Trần Thị Thanh Thúy tỏa sáng rực rỡ giúp Tây Ninh thắng ngược Quân Đội 3-2"
+    },
+    {
+      "scene_id": 0,
+      "type": "sentence",
+      "index": 3,
+      "sentence_idx": 3,
+      "file_name": "Tin_00_9.jpg",
+      "dimensions": "944x531 r=1.78",
+      "credit": "BBC SPORT",
+      "description": "Manchester United rơi xuống vị trí thứ 19 sau hai trận thua 0-4 liên tiếp"
+    },
+    {
+      "scene_id": 0,
+      "type": "sentence",
+      "index": 3,
+      "sentence_idx": 3,
+      "file_name": "Tin_00_10.jpg",
+      "dimensions": "1200x675 r=1.78",
+      "credit": "VNEXPRESS / REUTERS",
+      "description": "Manchester City khiếu nại năm tình huống trọng tài sau trận hòa Arsenal 2-2"
+    },
+    {
+      "scene_id": 0,
+      "type": "sentence",
+      "index": 3,
+      "sentence_idx": 3,
+      "file_name": "Tin_00_11.jpg",
+      "dimensions": "1200x960 r=1.25",
+      "credit": "THE GUARDIAN / GETTY",
+      "description": "Lionel Messi và Inter Miami sớm dừng bước ở vòng một MLS Cup Playoffs 2026"
+    },
+    {
+      "scene_id": 0,
+      "type": "sentence",
+      "index": 3,
+      "sentence_idx": 3,
+      "file_name": "Tin_00_12.jpg",
+      "dimensions": "1200x675 r=1.78",
+      "credit": "BING SEARCH",
+      "description": "Chelsea tiếp tục đặt niềm tin vào huấn luyện viên Xabi Alonso"
+    },
+    {
+      "scene_id": 0,
+      "type": "sentence",
+      "index": 4,
+      "sentence_idx": 4,
+      "file_name": "Tin_00_13.jpg",
+      "dimensions": "1200x800 r=1.50",
+      "credit": "THE GUARDIAN / FIDE",
+      "description": "Javokhir Sindarov nới rộng cách biệt lên 4-2 trước đương kim vô địch Gukesh"
+    },
+    {
+      "scene_id": 0,
+      "type": "sentence",
+      "index": 4,
+      "sentence_idx": 4,
+      "file_name": "Tin_00_14.jpg",
+      "dimensions": "1200x675 r=1.78",
+      "credit": "BING SEARCH",
+      "description": "Neymar cán mốc 500 bàn thắng sự nghiệp trong chiến thắng 3-2 của Santos"
+    },
+    {
+      "scene_id": 0,
+      "type": "sentence",
+      "index": 4,
+      "sentence_idx": 4,
+      "file_name": "Tin_00_15.jpg",
+      "dimensions": "1020x680 r=1.50",
+      "credit": "DÂN TRÍ / FIFA",
+      "description": "U17 Brazil thắng đậm Mozambique 5-0 tại vòng 1/16 U17 World Cup 2026"
+    },
+    {
+      "scene_id": 0,
+      "type": "sentence",
+      "index": 4,
+      "sentence_idx": 4,
+      "file_name": "Tin_00_16.jpg",
+      "dimensions": "958x538 r=1.78",
+      "credit": "VNEXPRESS / AL NASSR",
+      "description": "Cristiano Ronaldo lần đầu tập luyện cùng con trai ở đội một Al Nassr"
+    },
+    {
+      "scene_id": 0,
+      "type": "sentence",
+      "index": 5,
+      "sentence_idx": 5,
+      "file_name": "Tin_00_17.jpg",
+      "dimensions": "2397x1598 r=1.50",
+      "credit": "THANH NIÊN / MINH TÚ",
+      "description": "Công an Hà Nội hướng tới kỳ tích trước á quân Nhật Bản Kashiwa Reysol"
+    },
+    {
+      "scene_id": 0,
+      "type": "sentence",
+      "index": 5,
+      "sentence_idx": 5,
+      "file_name": "Tin_00_18.jpg",
+      "dimensions": "1690x1262 r=1.34",
+      "credit": "THANH NIÊN / VFF",
+      "description": "Bóng đá trẻ Việt Nam ghi dấu ấn đậm nét tại U17 World Cup 2026"
+    },
+    {
+      "scene_id": 1,
+      "type": "title",
+      "index": 0,
+      "sentence_idx": 0,
+      "file_name": "Tin_01_1.jpg",
+      "dimensions": "2000x1342 r=1.49",
+      "credit": "THANH NIÊN / MINH TÚ",
+      "description": "Câu lạc bộ Công an Hà Nội quyết tâm tạo bất ngờ trên sân Kashiwa Reysol"
+    },
+    {
+      "scene_id": 1,
+      "type": "title",
+      "index": 0,
+      "sentence_idx": 0,
+      "file_name": "Tin_01_2.jpg",
+      "dimensions": "1098x673 r=1.63",
+      "credit": "TUỔI TRẺ / MINH ĐỖ",
+      "description": "Quang Hải là niềm hy vọng lớn của Công an Hà Nội ở đấu trường châu Á"
+    },
+    {
+      "scene_id": 1,
+      "type": "sentence",
+      "index": 1,
+      "sentence_idx": 1,
+      "file_name": "Tin_01_3.jpg",
+      "dimensions": "2397x1598 r=1.50",
+      "credit": "THANH NIÊN / MINH TÚ",
+      "description": "Lượt trận thứ sáu khu vực Đông Á mở ra cơ hội bứt phá vào vòng 16 đội"
+    },
+    {
+      "scene_id": 1,
+      "type": "sentence",
+      "index": 2,
+      "sentence_idx": 2,
+      "file_name": "Tin_01_4.jpg",
+      "dimensions": "1650x1013 r=1.63",
+      "credit": "TUỔI TRẺ / MINH ĐỖ",
+      "description": "Đoàn Văn Hậu cùng hàng thủ chuẩn bị cho thử thách trước dàn nội binh Nhật Bản"
+    },
+    {
+      "scene_id": 1,
+      "type": "sentence",
+      "index": 3,
+      "sentence_idx": 3,
+      "file_name": "Tin_01_5.jpg",
+      "dimensions": "2000x1342 r=1.49",
+      "credit": "THANH NIÊN / MINH TÚ",
+      "description": "AFC cảnh báo Kashiwa Reysol trước sức bật của đại diện Việt Nam"
+    },
+    {
+      "scene_id": 1,
+      "type": "sentence",
+      "index": 4,
+      "sentence_idx": 4,
+      "file_name": "Tin_01_6.jpg",
+      "dimensions": "2560x1706 r=1.50",
+      "credit": "THANH NIÊN / CLB CAHN",
+      "description": "Huấn luyện viên Mano Polking và Leo Artur tự tin dù vắng nhiều trụ cột"
+    },
+    {
+      "scene_id": 2,
+      "type": "title",
+      "index": 0,
+      "sentence_idx": 0,
+      "file_name": "Tin_02_1.jpg",
+      "dimensions": "2560x1570 r=1.63",
+      "credit": "THANH NIÊN / ĐỒNG NGUYÊN KHANG",
+      "description": "Huấn luyện viên Arthur Diles chia tay câu lạc bộ Công an TP.HCM chiều 30 tháng 11"
+    },
+    {
+      "scene_id": 2,
+      "type": "title",
+      "index": 0,
+      "sentence_idx": 0,
+      "file_name": "Tin_02_2.jpg",
+      "dimensions": "2048x1366 r=1.50",
+      "credit": "TUỔI TRẺ / CAHCMFC",
+      "description": "Trợ lý Phùng Thanh Phương tạm quyền dẫn dắt câu lạc bộ Công an TP.HCM"
+    },
+    {
+      "scene_id": 2,
+      "type": "sentence",
+      "index": 1,
+      "sentence_idx": 1,
+      "file_name": "Tin_02_3.jpg",
+      "dimensions": "1681x1035 r=1.62",
+      "credit": "TUỔI TRẺ / CAHCMFC",
+      "description": "Ông Arthur Diles chỉ đạo ở trận thua ngược Hoàng Anh Gia Lai 2-4"
+    },
+    {
+      "scene_id": 2,
+      "type": "sentence",
+      "index": 2,
+      "sentence_idx": 2,
+      "file_name": "Tin_02_4.jpg",
+      "dimensions": "2560x1570 r=1.63",
+      "credit": "THANH NIÊN / ĐỒNG NGUYÊN KHANG",
+      "description": "Bốn trận thua liên tiếp tại V-League buộc ban lãnh đạo phải thay tướng"
+    },
+    {
+      "scene_id": 2,
+      "type": "sentence",
+      "index": 3,
+      "sentence_idx": 3,
+      "file_name": "Tin_02_5.jpg",
+      "dimensions": "800x634 r=1.26",
+      "credit": "BING SEARCH",
+      "description": "Đội bóng ngành công an rơi xuống hạng chín sau giai đoạn sa sút"
+    },
+    {
+      "scene_id": 2,
+      "type": "sentence",
+      "index": 4,
+      "sentence_idx": 4,
+      "file_name": "Tin_02_6.jpg",
+      "dimensions": "2048x1366 r=1.50",
+      "credit": "TUỔI TRẺ / CAHCMFC",
+      "description": "Người cũ Phùng Thanh Phương đứng ra ổn định phòng thay đồ đội bóng"
+    },
+    {
+      "scene_id": 3,
+      "type": "title",
+      "index": 0,
+      "sentence_idx": 0,
+      "file_name": "Tin_03_1.jpg",
+      "dimensions": "1020x677 r=1.51",
+      "credit": "VNEXPRESS / ĐOÀN CA",
+      "description": "Lê Sỹ Bách ăn mừng bàn thắng mở tỷ số trong trận gặp U17 Bỉ"
+    },
+    {
+      "scene_id": 3,
+      "type": "title",
+      "index": 0,
+      "sentence_idx": 0,
+      "file_name": "Tin_03_2.jpg",
+      "dimensions": "1200x675 r=1.78",
+      "credit": "VNEXPRESS / ĐOÀN CA",
+      "description": "Pha đá phạt góc trực tiếp đi vào lịch sử của Chu Ngọc Nguyễn Lực"
+    },
+    {
+      "scene_id": 3,
+      "type": "sentence",
+      "index": 1,
+      "sentence_idx": 1,
+      "file_name": "Tin_03_3.jpg",
+      "dimensions": "1690x1262 r=1.34",
+      "credit": "THANH NIÊN / VFF",
+      "description": "Lê Sỹ Bách góp mặt trong danh sách Top 10 bàn thắng đẹp nhất vòng bảng"
+    },
+    {
+      "scene_id": 3,
+      "type": "sentence",
+      "index": 2,
+      "sentence_idx": 2,
+      "file_name": "Tin_03_4.jpg",
+      "dimensions": "1020x677 r=1.51",
+      "credit": "VNEXPRESS / ĐOÀN CA",
+      "description": "Cú vô lê giật gót chân trái đầy ngẫu hứng ngay phút thứ tư trận gặp Bỉ"
+    },
+    {
+      "scene_id": 3,
+      "type": "sentence",
+      "index": 3,
+      "sentence_idx": 3,
+      "file_name": "Tin_03_5.jpg",
+      "dimensions": "1200x675 r=1.78",
+      "credit": "VNEXPRESS / ĐOÀN CA",
+      "description": "Bàn thắng của Chu Ngọc Nguyễn Lực bất ngờ trượt Top 10 của FIFA"
+    },
+    {
+      "scene_id": 3,
+      "type": "sentence",
+      "index": 4,
+      "sentence_idx": 4,
+      "file_name": "Tin_03_6.jpg",
+      "dimensions": "1020x680 r=1.50",
+      "credit": "DÂN TRÍ / VFF",
+      "description": "Các tuyển thủ U17 Việt Nam để lại nhiều dấu ấn chuyên môn tại Qatar"
+    },
+    {
+      "scene_id": 4,
+      "type": "title",
+      "index": 0,
+      "sentence_idx": 0,
+      "file_name": "Tin_04_1.jpg",
+      "dimensions": "2285x1563 r=1.46",
+      "credit": "TUỔI TRẺ / FIFA",
+      "description": "U17 Việt Nam duy trì cường độ vận động cao xuyên suốt ba trận vòng bảng"
+    },
+    {
+      "scene_id": 4,
+      "type": "title",
+      "index": 0,
+      "sentence_idx": 0,
+      "file_name": "Tin_04_2.jpg",
+      "dimensions": "1020x680 r=1.50",
+      "credit": "DÂN TRÍ / VFF",
+      "description": "Thầy trò huấn luyện viên Cristiano Roland xếp hạng 29 trên 48 đội về quãng đường chạy"
+    },
+    {
+      "scene_id": 4,
+      "type": "sentence",
+      "index": 1,
+      "sentence_idx": 1,
+      "file_name": "Tin_04_3.jpg",
+      "dimensions": "1200x675 r=1.78",
+      "credit": "VNEXPRESS / ĐOÀN CA",
+      "description": "U17 Việt Nam đạt trung bình 109,9 ki-lô-mét mỗi trận tại Qatar"
+    },
+    {
+      "scene_id": 4,
+      "type": "sentence",
+      "index": 2,
+      "sentence_idx": 2,
+      "file_name": "Tin_04_4.jpg",
+      "dimensions": "2048x1438 r=1.42",
+      "credit": "THANH NIÊN / VFF",
+      "description": "Các cầu thủ trẻ chơi kỷ luật và giữ cự ly đội hình suốt 90 phút"
+    },
+    {
+      "scene_id": 4,
+      "type": "sentence",
+      "index": 3,
+      "sentence_idx": 3,
+      "file_name": "Tin_04_5.jpg",
+      "dimensions": "940x529 r=1.78",
+      "credit": "BING SEARCH",
+      "description": "Thông số chạy của U17 Việt Nam vượt cả Tây Ban Nha lẫn Argentina"
+    },
+    {
+      "scene_id": 4,
+      "type": "sentence",
+      "index": 4,
+      "sentence_idx": 4,
+      "file_name": "Tin_04_6.jpg",
+      "dimensions": "2285x1563 r=1.46",
+      "credit": "TUỔI TRẺ / FIFA",
+      "description": "Nền tảng thể lực cải thiện mở ra kỳ vọng mới cho bóng đá trẻ nước nhà"
+    },
+    {
+      "scene_id": 5,
+      "type": "title",
+      "index": 0,
+      "sentence_idx": 0,
+      "file_name": "Tin_05_1.jpg",
+      "dimensions": "2560x1776 r=1.44",
+      "credit": "THANH NIÊN / VFF",
+      "description": "Huấn luyện viên Cristiano Roland đặt dấu ấn đậm nét cùng lứa cầu thủ 2009"
+    },
+    {
+      "scene_id": 5,
+      "type": "title",
+      "index": 0,
+      "sentence_idx": 0,
+      "file_name": "Tin_05_2.jpg",
+      "dimensions": "2048x1438 r=1.42",
+      "credit": "THANH NIÊN / VFF",
+      "description": "U17 Việt Nam trình diễn lối chơi tự tin dưới sự chỉ đạo của chiến lược gia Brazil"
+    },
+    {
+      "scene_id": 5,
+      "type": "sentence",
+      "index": 1,
+      "sentence_idx": 1,
+      "file_name": "Tin_05_3.jpg",
+      "dimensions": "1020x680 r=1.50",
+      "credit": "DÂN TRÍ / VFF",
+      "description": "Ghế thuyền trưởng U17 Việt Nam khép lại chu kỳ nhiệm vụ sau World Cup"
+    },
+    {
+      "scene_id": 5,
+      "type": "sentence",
+      "index": 2,
+      "sentence_idx": 2,
+      "file_name": "Tin_05_4.jpg",
+      "dimensions": "2560x1776 r=1.44",
+      "credit": "THANH NIÊN / VFF",
+      "description": "Ông Roland vốn thuộc biên chế Trung tâm đào tạo bóng đá trẻ Hà Nội"
+    },
+    {
+      "scene_id": 5,
+      "type": "sentence",
+      "index": 3,
+      "sentence_idx": 3,
+      "file_name": "Tin_05_5.jpg",
+      "dimensions": "1200x813 r=1.48",
+      "credit": "BING SEARCH",
+      "description": "Cựu trung vệ câu lạc bộ Hà Nội trở về công tác đào tạo trẻ cấp câu lạc bộ"
+    },
+    {
+      "scene_id": 5,
+      "type": "sentence",
+      "index": 4,
+      "sentence_idx": 4,
+      "file_name": "Tin_05_6.jpg",
+      "dimensions": "800x450 r=1.78",
+      "credit": "BING SEARCH",
+      "description": "VFF sẽ quyết định phương án nhân sự sau Đại hội tháng 1 năm 2027"
+    },
+    {
+      "scene_id": 6,
+      "type": "title",
+      "index": 0,
+      "sentence_idx": 0,
+      "file_name": "Tin_06_1.jpg",
+      "dimensions": "1200x630 r=1.90",
+      "credit": "TUỔI TRẺ",
+      "description": "Cuộc đua huy chương giữa đoàn TP.HCM và Hà Nội diễn ra sôi nổi tại Đại hội 2026"
+    },
+    {
+      "scene_id": 6,
+      "type": "title",
+      "index": 0,
+      "sentence_idx": 0,
+      "file_name": "Tin_06_2.jpg",
+      "dimensions": "2560x1766 r=1.45",
+      "credit": "THANH NIÊN / ĐỘC LẬP",
+      "description": "Đoàn thể thao TP.HCM liên tiếp gặt hái vàng ở các môn tập thể và thế mạnh"
+    },
+    {
+      "scene_id": 6,
+      "type": "sentence",
+      "index": 1,
+      "sentence_idx": 1,
+      "file_name": "Tin_06_3.jpg",
+      "dimensions": "1200x630 r=1.90",
+      "credit": "TUỔI TRẺ",
+      "description": "Đoàn chủ nhà TP.HCM chạm mốc 133 huy chương vàng tính đến tối 30 tháng 11"
+    },
+    {
+      "scene_id": 6,
+      "type": "sentence",
+      "index": 2,
+      "sentence_idx": 2,
+      "file_name": "Tin_06_4.jpg",
+      "dimensions": "950x633 r=1.50",
+      "credit": "BING SEARCH",
+      "description": "Đội tuyển bắn súng Hà Nội đóng góp bốn huy chương vàng trong ngày 30 tháng 11"
+    },
+    {
+      "scene_id": 6,
+      "type": "sentence",
+      "index": 3,
+      "sentence_idx": 3,
+      "file_name": "Tin_06_5.jpg",
+      "dimensions": "2560x1706 r=1.50",
+      "credit": "TUỔI TRẺ / NHƯ HUY",
+      "description": "Đoàn Quân Đội giữ hạng ba với 62 huy chương vàng, xếp trên Công an Nhân dân"
+    },
+    {
+      "scene_id": 6,
+      "type": "sentence",
+      "index": 4,
+      "sentence_idx": 4,
+      "file_name": "Tin_06_6.jpg",
+      "dimensions": "1200x703 r=1.71",
+      "credit": "VNEXPRESS",
+      "description": "Chiến thắng ở các môn thế mạnh giúp TP.HCM củng cố ngôi đầu bảng tổng sắp"
+    },
+    {
+      "scene_id": 7,
+      "type": "title",
+      "index": 0,
+      "sentence_idx": 0,
+      "file_name": "Tin_07_1.jpg",
+      "dimensions": "2560x1766 r=1.45",
+      "credit": "THANH NIÊN / ĐỘC LẬP",
+      "description": "Trương Thảo My thi đấu bùng nổ giúp bóng rổ nữ TP.HCM áp đảo ở chung kết"
+    },
+    {
+      "scene_id": 7,
+      "type": "title",
+      "index": 0,
+      "sentence_idx": 0,
+      "file_name": "Tin_07_2.jpg",
+      "dimensions": "2560x1766 r=1.45",
+      "credit": "THANH NIÊN / ĐỘC LẬP",
+      "description": "Niềm vui vỡ òa của tuyển bóng rổ nữ TP.HCM với lần thứ tư liên tiếp đoạt HCV"
+    },
+    {
+      "scene_id": 7,
+      "type": "sentence",
+      "index": 1,
+      "sentence_idx": 1,
+      "file_name": "Tin_07_3.jpg",
+      "dimensions": "1200x800 r=1.50",
+      "credit": "VNEXPRESS",
+      "description": "Nhà thi đấu Lãnh Binh Thăng chật kín người hâm mộ tối 30 tháng 11"
+    },
+    {
+      "scene_id": 7,
+      "type": "sentence",
+      "index": 2,
+      "sentence_idx": 2,
+      "file_name": "Tin_07_4.jpg",
+      "dimensions": "2560x1766 r=1.45",
+      "credit": "THANH NIÊN / VNEXPRESS",
+      "description": "Cặp song sinh Thảo My - Thảo Vy cùng Nguyễn Thị Tiểu Duy tạo sức tấn công hủy diệt"
+    },
+    {
+      "scene_id": 7,
+      "type": "sentence",
+      "index": 3,
+      "sentence_idx": 3,
+      "file_name": "Tin_07_5.jpg",
+      "dimensions": "1200x703 r=1.71",
+      "credit": "VNEXPRESS",
+      "description": "Hà Nội nỗ lực bám đuổi ở hiệp ba nhưng không thể ngăn sức mạnh của đội chủ nhà"
+    },
+    {
+      "scene_id": 7,
+      "type": "sentence",
+      "index": 4,
+      "sentence_idx": 4,
+      "file_name": "Tin_07_6.jpg",
+      "dimensions": "2560x1766 r=1.45",
+      "credit": "THANH NIÊN / ĐỘC LẬP",
+      "description": "Bóng rổ nữ TP.HCM khẳng định vị thế số một qua bốn kỳ Đại hội liên tiếp"
+    },
+    {
+      "scene_id": 8,
+      "type": "title",
+      "index": 0,
+      "sentence_idx": 0,
+      "file_name": "Tin_08_1.jpg",
+      "dimensions": "2560x1706 r=1.50",
+      "credit": "THANH NIÊN / HUY VŨ",
+      "description": "Trần Thị Thanh Thúy bật cao đập bóng vượt qua hàng chắn đội Quân Đội"
+    },
+    {
+      "scene_id": 8,
+      "type": "title",
+      "index": 0,
+      "sentence_idx": 0,
+      "file_name": "Tin_08_2.jpg",
+      "dimensions": "2560x1706 r=1.50",
+      "credit": "TUỔI TRẺ / ĐỨC KHUÊ",
+      "description": "Các cô gái Tây Ninh vỡ òa niềm vui sau chiến thắng 3-2 nghẹt thở"
+    },
+    {
+      "scene_id": 8,
+      "type": "sentence",
+      "index": 1,
+      "sentence_idx": 1,
+      "file_name": "Tin_08_3.jpg",
+      "dimensions": "2560x1707 r=1.50",
+      "credit": "TUỔI TRẺ / NHƯ HUY",
+      "description": "Nhà thi đấu Rạch Miễu bùng nổ với màn đối đầu giữa Tây Ninh và Quân Đội"
+    },
+    {
+      "scene_id": 8,
+      "type": "sentence",
+      "index": 2,
+      "sentence_idx": 2,
+      "file_name": "Tin_08_4.jpg",
+      "dimensions": "2560x1706 r=1.50",
+      "credit": "THANH NIÊN / HUY VŨ",
+      "description": "Thanh Thúy dẫn dắt lối chơi giúp Tây Ninh thắng liền hai ván 26-24"
+    },
+    {
+      "scene_id": 8,
+      "type": "sentence",
+      "index": 3,
+      "sentence_idx": 3,
+      "file_name": "Tin_08_5.jpg",
+      "dimensions": "2560x1706 r=1.50",
+      "credit": "THANH NIÊN / TUỔI TRẺ",
+      "description": "Đội Quân Đội phản công mạnh mẽ với sự xuất sắc của Hoàng Thị Kiều Trinh"
+    },
+    {
+      "scene_id": 8,
+      "type": "sentence",
+      "index": 4,
+      "sentence_idx": 4,
+      "file_name": "Tin_08_6.jpg",
+      "dimensions": "2560x1706 r=1.50",
+      "credit": "TUỔI TRẺ / ĐỨC KHUÊ",
+      "description": "Tây Ninh thắng kịch tính 19-17 ở ván năm để giành thắng lợi chung cuộc"
+    },
+    {
+      "scene_id": 9,
+      "type": "title",
+      "index": 0,
+      "sentence_idx": 0,
+      "file_name": "Tin_09_1.jpg",
+      "dimensions": "2560x1685 r=1.52",
+      "credit": "THANH NIÊN",
+      "description": "Cơ thủ Đoàn Minh Kiệt thi đấu thăng hoa trong trận chung kết carom ba băng"
+    },
+    {
+      "scene_id": 9,
+      "type": "title",
+      "index": 0,
+      "sentence_idx": 0,
+      "file_name": "Tin_09_2.jpg",
+      "dimensions": "1024x683 r=1.50",
+      "credit": "BING SEARCH",
+      "description": "Màn so tài đỉnh cao tại nhà thi đấu Nguyễn Du chiều 30 tháng 11"
+    },
+    {
+      "scene_id": 9,
+      "type": "sentence",
+      "index": 1,
+      "sentence_idx": 1,
+      "file_name": "Tin_09_3.jpg",
+      "dimensions": "1551x1017 r=1.53",
+      "credit": "THANH NIÊN / GIA LAI",
+      "description": "Đoàn Minh Kiệt vượt qua Nguyễn Nhất Hòa để mang về tấm HCV cho Bắc Ninh"
+    },
+    {
+      "scene_id": 9,
+      "type": "sentence",
+      "index": 2,
+      "sentence_idx": 2,
+      "file_name": "Tin_09_4.jpg",
+      "dimensions": "1200x772 r=1.55",
+      "credit": "BING SEARCH",
+      "description": "Cơ thủ Bắc Ninh liên tiếp tung ra sê-ri chín và mười điểm để lội ngược dòng"
+    },
+    {
+      "scene_id": 9,
+      "type": "sentence",
+      "index": 3,
+      "sentence_idx": 3,
+      "file_name": "Tin_09_5.jpg",
+      "dimensions": "2560x1685 r=1.52",
+      "credit": "THANH NIÊN",
+      "description": "Minh Kiệt khép lại trận chung kết 40-27 chỉ sau 16 lượt cơ"
+    },
+    {
+      "scene_id": 9,
+      "type": "sentence",
+      "index": 4,
+      "sentence_idx": 4,
+      "file_name": "Tin_09_6.jpg",
+      "dimensions": "2364x1330 r=1.78",
+      "credit": "BING SEARCH",
+      "description": "Hiệu suất 2,5 điểm mỗi lượt cơ khẳng định phong độ ấn tượng của nhà vô địch"
+    },
+    {
+      "scene_id": 10,
+      "type": "title",
+      "index": 0,
+      "sentence_idx": 0,
+      "file_name": "Tin_10_1.jpg",
+      "dimensions": "2048x1536 r=1.33",
+      "credit": "THANH NIÊN / NVCC",
+      "description": "Nữ cung thủ Lộc Thị Đào tỏa sáng rực rỡ tại Đại hội Thể thao toàn quốc 2026"
+    },
+    {
+      "scene_id": 10,
+      "type": "title",
+      "index": 0,
+      "sentence_idx": 0,
+      "file_name": "Tin_10_2.jpg",
+      "dimensions": "1669x1277 r=1.31",
+      "credit": "THANH NIÊN / NVCC",
+      "description": "Lộc Thị Đào khẳng định bản lĩnh trở lại mạnh mẽ trên trường bắn"
+    },
+    {
+      "scene_id": 10,
+      "type": "sentence",
+      "index": 1,
+      "sentence_idx": 1,
+      "file_name": "Tin_10_3.jpg",
+      "dimensions": "2048x1536 r=1.33",
+      "credit": "THANH NIÊN / NVCC",
+      "description": "Kỳ đại hội thành công nhất sự nghiệp của cung thủ Lộc Thị Đào"
+    },
+    {
+      "scene_id": 10,
+      "type": "sentence",
+      "index": 2,
+      "sentence_idx": 2,
+      "file_name": "Tin_10_4.jpg",
+      "dimensions": "1440x810 r=1.78",
+      "credit": "BING SEARCH",
+      "description": "Cô thống trị bốn nội dung giành huy chương vàng và có thêm hai huy chương bạc"
+    },
+    {
+      "scene_id": 10,
+      "type": "sentence",
+      "index": 3,
+      "sentence_idx": 3,
+      "file_name": "Tin_10_5.jpg",
+      "dimensions": "1669x1277 r=1.31",
+      "credit": "THANH NIÊN / NVCC",
+      "description": "Lộc Thị Đào thiết lập kỷ lục đại hội mới ở nội dung bắn cung 60 mét"
+    },
+    {
+      "scene_id": 10,
+      "type": "sentence",
+      "index": 4,
+      "sentence_idx": 4,
+      "file_name": "Tin_10_6.jpg",
+      "dimensions": "2669x1681 r=1.59",
+      "credit": "BING SEARCH",
+      "description": "Bước đệm quan trọng để nữ cung thủ hướng tới đấu trường SEA Games 34"
+    },
+    {
+      "scene_id": 11,
+      "type": "title",
+      "index": 0,
+      "sentence_idx": 0,
+      "file_name": "Tin_11_1.jpg",
+      "dimensions": "2048x1363 r=1.50",
+      "credit": "TUỔI TRẺ / BAT",
+      "description": "Tay vợt cầu lông Thái Lan Pitchamon Opatniputh nhận án cấm thi đấu ba tháng"
+    },
+    {
+      "scene_id": 11,
+      "type": "title",
+      "index": 0,
+      "sentence_idx": 0,
+      "file_name": "Tin_11_2.jpg",
+      "dimensions": "1800x1200 r=1.50",
+      "credit": "BING SEARCH",
+      "description": "Chân chạy Kazakhstan Aiana Bolatbekkyzy cũng vướng nghi án chất cấm"
+    },
+    {
+      "scene_id": 11,
+      "type": "sentence",
+      "index": 1,
+      "sentence_idx": 1,
+      "file_name": "Tin_11_3.jpg",
+      "dimensions": "1280x853 r=1.50",
+      "credit": "BING SEARCH",
+      "description": "Hội đồng Olympic châu Á công bố xử lý các trường hợp vi phạm doping tại Asiad 2026"
+    },
+    {
+      "scene_id": 11,
+      "type": "sentence",
+      "index": 2,
+      "sentence_idx": 2,
+      "file_name": "Tin_11_4.jpg",
+      "dimensions": "2048x1363 r=1.50",
+      "credit": "TUỔI TRẺ / BAT",
+      "description": "Pitchamon dương tính với furosemide trong mẫu thử lấy hồi tháng chín"
+    },
+    {
+      "scene_id": 11,
+      "type": "sentence",
+      "index": 3,
+      "sentence_idx": 3,
+      "file_name": "Tin_11_5.jpg",
+      "dimensions": "2560x1920 r=1.33",
+      "credit": "BING SEARCH",
+      "description": "Tay vợt Thái Lan từng ba lần vượt qua Nguyễn Thùy Linh trong năm 2026"
+    },
+    {
+      "scene_id": 11,
+      "type": "sentence",
+      "index": 4,
+      "sentence_idx": 4,
+      "file_name": "Tin_11_6.jpg",
+      "dimensions": "1920x1189 r=1.61",
+      "credit": "BING SEARCH",
+      "description": "Điền kinh Việt Nam từng nhiều lần so tài cùng đối thủ Kazakhstan ở các cự ly trung bình"
+    },
+    {
+      "scene_id": 12,
+      "type": "title",
+      "index": 0,
+      "sentence_idx": 0,
+      "file_name": "Tin_12_1.jpg",
+      "dimensions": "1400x788 r=1.78",
+      "credit": "BING SEARCH",
+      "description": "Giải vô địch thế giới Free Fire 2026 khép lại đầy kịch tính tại Bangkok"
+    },
+    {
+      "scene_id": 12,
+      "type": "title",
+      "index": 0,
+      "sentence_idx": 0,
+      "file_name": "Tin_12_2.jpg",
+      "dimensions": "1290x860 r=1.50",
+      "credit": "TUỔI TRẺ / GARENA",
+      "description": "Team Flash cũng thi đấu ấn tượng tại vòng chung kết ở Bangkok"
+    },
+    {
+      "scene_id": 12,
+      "type": "sentence",
+      "index": 1,
+      "sentence_idx": 1,
+      "file_name": "Tin_12_3.jpg",
+      "dimensions": "1920x1080 r=1.78",
+      "credit": "BING SEARCH",
+      "description": "Hai đại diện Việt Nam tạo thế áp đảo trước 12 đội mạnh nhất thế giới"
+    },
+    {
+      "scene_id": 12,
+      "type": "sentence",
+      "index": 2,
+      "sentence_idx": 2,
+      "file_name": "Tin_12_4.jpg",
+      "dimensions": "1290x860 r=1.50",
+      "credit": "TUỔI TRẺ / GARENA",
+      "description": "P Esports ghi 160 điểm và dẫn đầu thông số hạ gục sau mười ván"
+    },
+    {
+      "scene_id": 12,
+      "type": "sentence",
+      "index": 3,
+      "sentence_idx": 3,
+      "file_name": "Tin_12_5.jpg",
+      "dimensions": "1548x871 r=1.78",
+      "credit": "BING SEARCH",
+      "description": "Thể thức Champion Rush giúp đại diện Brazil lật ngược thế cờ ở ván cuối"
+    },
+    {
+      "scene_id": 12,
+      "type": "sentence",
+      "index": 4,
+      "sentence_idx": 4,
+      "file_name": "Tin_12_6.jpg",
+      "dimensions": "832x464 r=1.79",
+      "credit": "BING SEARCH",
+      "description": "P Esports nhận 160000 USD tiền thưởng cho vị trí á quân thế giới"
+    },
+    {
+      "scene_id": 13,
+      "type": "title",
+      "index": 0,
+      "sentence_idx": 0,
+      "file_name": "Tin_13_1.jpg",
+      "dimensions": "1200x773 r=1.55",
+      "credit": "TUỔI TRẺ / FIDE",
+      "description": "Javokhir Sindarov và Gukesh Dommaraju trong ván đấu thứ sáu tại Thụy Sĩ"
+    },
+    {
+      "scene_id": 13,
+      "type": "title",
+      "index": 0,
+      "sentence_idx": 0,
+      "file_name": "Tin_13_2.jpg",
+      "dimensions": "1200x800 r=1.50",
+      "credit": "THE GUARDIAN / FIDE",
+      "description": "Nụ cười rạng rỡ của Sindarov sau chiến thắng liên tiếp thứ hai"
+    },
+    {
+      "scene_id": 13,
+      "type": "sentence",
+      "index": 1,
+      "sentence_idx": 1,
+      "file_name": "Tin_13_3.jpg",
+      "dimensions": "1200x773 r=1.55",
+      "credit": "TUỔI TRẺ / FIDE",
+      "description": "Ván sáu chứng kiến bước ngoặt lớn trong cuộc cạnh tranh ngôi Vua cờ 2026"
+    },
+    {
+      "scene_id": 13,
+      "type": "sentence",
+      "index": 2,
+      "sentence_idx": 2,
+      "file_name": "Tin_13_4.jpg",
+      "dimensions": "1000x750 r=1.33",
+      "credit": "BING SEARCH",
+      "description": "Khai cuộc Accelerated Dragon mang lại hiệu quả bất ngờ cho quân Đen"
+    },
+    {
+      "scene_id": 13,
+      "type": "sentence",
+      "index": 3,
+      "sentence_idx": 3,
+      "file_name": "Tin_13_5.jpg",
+      "dimensions": "1200x773 r=1.55",
+      "credit": "TUỔI TRẺ / FIDE",
+      "description": "Đương kim vô địch Gukesh đầu hàng ở nước 25 trước sức ép thời gian"
+    },
+    {
+      "scene_id": 13,
+      "type": "sentence",
+      "index": 4,
+      "sentence_idx": 4,
+      "file_name": "Tin_13_6.jpg",
+      "dimensions": "1200x800 r=1.50",
+      "credit": "THE GUARDIAN / FIDE",
+      "description": "Sindarov chạm một tay vào danh hiệu Vua cờ khi dẫn trước 4-2"
+    },
+    {
+      "scene_id": 14,
+      "type": "title",
+      "index": 0,
+      "sentence_idx": 0,
+      "file_name": "Tin_14_1.jpg",
+      "dimensions": "1020x680 r=1.50",
+      "credit": "DÂN TRÍ / FIFA",
+      "description": "U17 Croatia ăn mừng chiến thắng nghẹt thở trước Uruguay trên chấm luân lưu"
+    },
+    {
+      "scene_id": 14,
+      "type": "title",
+      "index": 0,
+      "sentence_idx": 0,
+      "file_name": "Tin_14_2.jpg",
+      "dimensions": "1020x680 r=1.50",
+      "credit": "DÂN TRÍ / FIFA",
+      "description": "U17 Brazil bùng nổ với năm bàn thắng trong hiệp hai trước Mozambique"
+    },
+    {
+      "scene_id": 14,
+      "type": "sentence",
+      "index": 1,
+      "sentence_idx": 1,
+      "file_name": "Tin_14_3.jpg",
+      "dimensions": "1920x1280 r=1.50",
+      "credit": "BING SEARCH",
+      "description": "Tám đại diện đầu tiên ghi tên vào vòng 1/8 U17 World Cup 2026"
+    },
+    {
+      "scene_id": 14,
+      "type": "sentence",
+      "index": 2,
+      "sentence_idx": 2,
+      "file_name": "Tin_14_4.jpg",
+      "dimensions": "1020x680 r=1.50",
+      "credit": "THANH NIÊN / DÂN TRÍ",
+      "description": "Brazil, Italy, Argentina và Tây Ban Nha đều thắng đậm ở vòng 32 đội"
+    },
+    {
+      "scene_id": 14,
+      "type": "sentence",
+      "index": 3,
+      "sentence_idx": 3,
+      "file_name": "Tin_14_5.jpg",
+      "dimensions": "1200x630 r=1.90",
+      "credit": "BING SEARCH",
+      "description": "U17 Bỉ vượt qua Saudi Arabia 2-0 để đối đầu U17 Italy tại vòng 1/8"
+    },
+    {
+      "scene_id": 14,
+      "type": "sentence",
+      "index": 4,
+      "sentence_idx": 4,
+      "file_name": "Tin_14_6.jpg",
+      "dimensions": "1020x680 r=1.50",
+      "credit": "DÂN TRÍ / FIFA",
+      "description": "Croatia hạ Uruguay 6-5 trên loạt sút 11 mét để hẹn gặp Argentina"
+    },
+    {
+      "scene_id": 15,
+      "type": "title",
+      "index": 0,
+      "sentence_idx": 0,
+      "file_name": "Tin_15_1.jpg",
+      "dimensions": "1600x1066 r=1.50",
+      "credit": "BING SEARCH",
+      "description": "Neymar tỏa sáng giúp Santos đánh bại Vitória với tỷ số 3-2"
+    },
+    {
+      "scene_id": 15,
+      "type": "title",
+      "index": 0,
+      "sentence_idx": 0,
+      "file_name": "Tin_15_2.jpg",
+      "dimensions": "1200x675 r=1.78",
+      "credit": "BING SEARCH",
+      "description": "Tiền đạo 34 tuổi chính thức vượt cột mốc 500 bàn thắng sự nghiệp"
+    },
+    {
+      "scene_id": 15,
+      "type": "sentence",
+      "index": 1,
+      "sentence_idx": 1,
+      "file_name": "Tin_15_3.jpg",
+      "dimensions": "1088x766 r=1.42",
+      "credit": "BING SEARCH",
+      "description": "Dấu mốc đáng nhớ trong sự nghiệp thi đấu lẫy lừng của Neymar"
+    },
+    {
+      "scene_id": 15,
+      "type": "sentence",
+      "index": 2,
+      "sentence_idx": 2,
+      "file_name": "Tin_15_4.jpg",
+      "dimensions": "1200x800 r=1.50",
+      "credit": "BING SEARCH",
+      "description": "Cú sút phạt hàng rào mẫu mực mang về bàn thắng thứ 500 cho siêu sao Brazil"
+    },
+    {
+      "scene_id": 15,
+      "type": "sentence",
+      "index": 3,
+      "sentence_idx": 3,
+      "file_name": "Tin_15_5.jpg",
+      "dimensions": "1200x800 r=1.50",
+      "credit": "BING SEARCH",
+      "description": "Bàn thắng thứ 501 trên chấm phạt đền phút 83 ấn định ba điểm cho Santos"
+    },
+    {
+      "scene_id": 15,
+      "type": "sentence",
+      "index": 4,
+      "sentence_idx": 4,
+      "file_name": "Tin_15_6.jpg",
+      "dimensions": "1440x960 r=1.50",
+      "credit": "BING SEARCH",
+      "description": "Neymar tự hào với thành tích ghi bàn hiếm có đối với một cầu thủ chạy cánh"
+    },
+    {
+      "scene_id": 16,
+      "type": "title",
+      "index": 0,
+      "sentence_idx": 0,
+      "file_name": "Tin_16_1.jpg",
+      "dimensions": "944x531 r=1.78",
+      "credit": "BBC SPORT",
+      "description": "Huấn luyện viên Mauricio Pochettino cùng Harry Maguire và Bruno Fernandes thất thần sau trận thua Brentford 0-4"
+    },
+    {
+      "scene_id": 16,
+      "type": "title",
+      "index": 0,
+      "sentence_idx": 0,
+      "file_name": "Tin_16_2.jpg",
+      "dimensions": "1200x675 r=1.78",
+      "credit": "VNEXPRESS / REUTERS",
+      "description": "Nỗi thất vọng bao trùm Old Trafford khi Manchester United rơi xuống nhóm xuống hạng"
+    },
+    {
+      "scene_id": 16,
+      "type": "sentence",
+      "index": 1,
+      "sentence_idx": 1,
+      "file_name": "Tin_16_3.jpg",
+      "dimensions": "1020x680 r=1.50",
+      "credit": "VNEXPRESS / AP",
+      "description": "Hai thất bại 0-4 liên tiếp đẩy Quỷ đỏ xuống vị trí thứ 19 Ngoại hạng Anh"
+    },
+    {
+      "scene_id": 16,
+      "type": "sentence",
+      "index": 2,
+      "sentence_idx": 2,
+      "file_name": "Tin_16_4.jpg",
+      "dimensions": "868x488 r=1.78",
+      "credit": "BBC SPORT",
+      "description": "Pochettino ví đội bóng như quả cầu tuyết lao dốc và kêu gọi toàn đội đoàn kết"
+    },
+    {
+      "scene_id": 16,
+      "type": "sentence",
+      "index": 3,
+      "sentence_idx": 3,
+      "file_name": "Tin_16_5.jpg",
+      "dimensions": "1200x675 r=1.78",
+      "credit": "VNEXPRESS / AP",
+      "description": "Gary Neville đánh giá hàng thủ Manchester United hiện chỉ ngang tầm hạng Nhất"
+    },
+    {
+      "scene_id": 16,
+      "type": "sentence",
+      "index": 4,
+      "sentence_idx": 4,
+      "file_name": "Tin_16_6.jpg",
+      "dimensions": "969x545 r=1.78",
+      "credit": "BBC SPORT / VNEXPRESS",
+      "description": "Ban lãnh đạo INEOS chuẩn bị tăng quỹ chuyển nhượng tháng 1 để tránh kịch bản rớt hạng"
+    },
+    {
+      "scene_id": 17,
+      "type": "title",
+      "index": 0,
+      "sentence_idx": 0,
+      "file_name": "Tin_17_1.jpg",
+      "dimensions": "1020x657 r=1.55",
+      "credit": "VNEXPRESS / REUTERS",
+      "description": "Pha chạm tay gây tranh cãi dữ dội của Viktor Gyokeres ở phút 96"
+    },
+    {
+      "scene_id": 17,
+      "type": "title",
+      "index": 0,
+      "sentence_idx": 0,
+      "file_name": "Tin_17_2.jpg",
+      "dimensions": "1020x724 r=1.41",
+      "credit": "VNEXPRESS / REUTERS",
+      "description": "Erling Haaland chất vấn trọng tài John Brooks ngay sau tiếng còi mãn cuộc"
+    },
+    {
+      "scene_id": 17,
+      "type": "sentence",
+      "index": 1,
+      "sentence_idx": 1,
+      "file_name": "Tin_17_3.jpg",
+      "dimensions": "1600x900 r=1.78",
+      "credit": "SKY SPORTS",
+      "description": "Manchester City yêu cầu Pro Ref giải trình chính thức năm quyết định tại Emirates"
+    },
+    {
+      "scene_id": 17,
+      "type": "sentence",
+      "index": 2,
+      "sentence_idx": 2,
+      "file_name": "Tin_17_4.jpg",
+      "dimensions": "1200x675 r=1.78",
+      "credit": "VNEXPRESS / REUTERS",
+      "description": "Tình huống từ chối phạt đền ở phút bù giờ cuối khiến nửa xanh thành Manchester phẫn nộ"
+    },
+    {
+      "scene_id": 17,
+      "type": "sentence",
+      "index": 3,
+      "sentence_idx": 3,
+      "file_name": "Tin_17_5.jpg",
+      "dimensions": "1200x799 r=1.50",
+      "credit": "BING SEARCH",
+      "description": "Các pha phạm lỗi với Jeremy Doku và thủ môn Donnarumma cũng được đưa vào đơn khiếu nại"
+    },
+    {
+      "scene_id": 17,
+      "type": "sentence",
+      "index": 4,
+      "sentence_idx": 4,
+      "file_name": "Tin_17_6.jpg",
+      "dimensions": "1020x724 r=1.41",
+      "credit": "VNEXPRESS / REUTERS",
+      "description": "Đội chủ sân Etihad bất bình vì chưa nhận được phản hồi công khai từ ông Howard Webb"
+    },
+    {
+      "scene_id": 18,
+      "type": "title",
+      "index": 0,
+      "sentence_idx": 0,
+      "file_name": "Tin_18_1.jpg",
+      "dimensions": "2048x1152 r=1.78",
+      "credit": "BING SEARCH",
+      "description": "Huấn luyện viên Xabi Alonso vẫn nhận được sự hậu thuẫn từ thượng tầng Chelsea"
+    },
+    {
+      "scene_id": 18,
+      "type": "title",
+      "index": 0,
+      "sentence_idx": 0,
+      "file_name": "Tin_18_2.jpg",
+      "dimensions": "1280x720 r=1.78",
+      "credit": "BING SEARCH",
+      "description": "Chelsea đứng hạng 11 sau chuỗi trận khó khăn tại Ngoại hạng Anh"
+    },
+    {
+      "scene_id": 18,
+      "type": "sentence",
+      "index": 1,
+      "sentence_idx": 1,
+      "file_name": "Tin_18_3.jpg",
+      "dimensions": "976x549 r=1.78",
+      "credit": "BING SEARCH",
+      "description": "Giới chủ Chelsea khẳng định kiên nhẫn với dự án của nhà cầm quân Tây Ban Nha"
+    },
+    {
+      "scene_id": 18,
+      "type": "sentence",
+      "index": 2,
+      "sentence_idx": 2,
+      "file_name": "Tin_18_4.jpg",
+      "dimensions": "1290x800 r=1.61",
+      "credit": "BING SEARCH",
+      "description": "Trận thua Nottingham Forest 2-3 đánh dấu thất bại thứ tư trong năm vòng của Chelsea"
+    },
+    {
+      "scene_id": 18,
+      "type": "sentence",
+      "index": 3,
+      "sentence_idx": 3,
+      "file_name": "Tin_18_5.jpg",
+      "dimensions": "2628x1752 r=1.50",
+      "credit": "BING SEARCH",
+      "description": "Nội bộ đội bóng cần thêm thời gian thích nghi với triết lý của huấn luyện viên mới"
+    },
+    {
+      "scene_id": 18,
+      "type": "sentence",
+      "index": 4,
+      "sentence_idx": 4,
+      "file_name": "Tin_18_6.jpg",
+      "dimensions": "1024x768 r=1.33",
+      "credit": "BING SEARCH",
+      "description": "Đội chủ sân Stamford Bridge quyết tâm chấm dứt vòng lặp thay tướng liên tục"
+    },
+    {
+      "scene_id": 19,
+      "type": "title",
+      "index": 0,
+      "sentence_idx": 0,
+      "file_name": "Tin_19_1.jpg",
+      "dimensions": "1200x960 r=1.25",
+      "credit": "THE GUARDIAN / GETTY",
+      "description": "Lionel Messi thất vọng khi mùa giải 2026 của Inter Miami khép lại ngay vòng một"
+    },
+    {
+      "scene_id": 19,
+      "type": "title",
+      "index": 0,
+      "sentence_idx": 0,
+      "file_name": "Tin_19_2.jpg",
+      "dimensions": "1200x800 r=1.50",
+      "credit": "THE GUARDIAN / MLS",
+      "description": "Columbus Crew tạo địa chấn khi loại nhà đương kim vô địch sau hai lượt trận"
+    },
+    {
+      "scene_id": 19,
+      "type": "sentence",
+      "index": 1,
+      "sentence_idx": 1,
+      "file_name": "Tin_19_3.jpg",
+      "dimensions": "1200x960 r=1.25",
+      "credit": "THE GUARDIAN / GETTY",
+      "description": "Nhà đương kim vô địch MLS bất ngờ dừng bước sớm trước Columbus Crew"
+    },
+    {
+      "scene_id": 19,
+      "type": "sentence",
+      "index": 2,
+      "sentence_idx": 2,
+      "file_name": "Tin_19_4.jpg",
+      "dimensions": "1200x800 r=1.50",
+      "credit": "THE GUARDIAN / MLS",
+      "description": "Bàn thắng phút 90+2 ở trận lượt về đặt dấu chấm hết cho tham vọng của Inter Miami"
+    },
+    {
+      "scene_id": 19,
+      "type": "sentence",
+      "index": 3,
+      "sentence_idx": 3,
+      "file_name": "Tin_19_5.jpg",
+      "dimensions": "1920x1080 r=1.78",
+      "credit": "BING SEARCH",
+      "description": "Messi ghi 26 bàn ở mùa chính nhưng không thể lập công tại loạt đấu play-off"
+    },
+    {
+      "scene_id": 19,
+      "type": "sentence",
+      "index": 4,
+      "sentence_idx": 4,
+      "file_name": "Tin_19_6.jpg",
+      "dimensions": "1200x675 r=1.78",
+      "credit": "BING SEARCH",
+      "description": "Đội bóng bang Florida đối diện nhiều dấu hỏi về công tác chuyển nhượng"
+    },
+    {
+      "scene_id": 20,
+      "type": "title",
+      "index": 0,
+      "sentence_idx": 0,
+      "file_name": "Tin_20_1.jpg",
+      "dimensions": "1280x804 r=1.59",
+      "credit": "BING SEARCH",
+      "description": "Adrien Rabiot ghi bàn duy nhất giúp AC Milan giành trọn ba điểm trên sân Cagliari"
+    },
+    {
+      "scene_id": 20,
+      "type": "title",
+      "index": 0,
+      "sentence_idx": 0,
+      "file_name": "Tin_20_2.jpg",
+      "dimensions": "1200x800 r=1.50",
+      "credit": "BING SEARCH",
+      "description": "Atalanta nối dài phong độ ấn tượng bằng thắng lợi 2-1 trước Lecce"
+    },
+    {
+      "scene_id": 20,
+      "type": "sentence",
+      "index": 1,
+      "sentence_idx": 1,
+      "file_name": "Tin_20_3.jpg",
+      "dimensions": "2560x1200 r=2.13",
+      "credit": "BING SEARCH",
+      "description": "Hai đội khách AC Milan và Atalanta cùng ca khúc khải hoàn rạng sáng 1 tháng 12"
+    },
+    {
+      "scene_id": 20,
+      "type": "sentence",
+      "index": 2,
+      "sentence_idx": 2,
+      "file_name": "Tin_20_4.jpg",
+      "dimensions": "2560x1708 r=1.50",
+      "credit": "BING SEARCH",
+      "description": "Bàn thắng phút thứ tám của Rabiot giúp đội bóng áo sọc đỏ đen giữ sạch lưới rời Sardegna"
+    },
+    {
+      "scene_id": 20,
+      "type": "sentence",
+      "index": 3,
+      "sentence_idx": 3,
+      "file_name": "Tin_20_5.jpg",
+      "dimensions": "1200x800 r=1.50",
+      "credit": "BING SEARCH",
+      "description": "Elif Elmas và Nikola Krstovic tỏa sáng mang về ba điểm cho Atalanta"
+    },
+    {
+      "scene_id": 20,
+      "type": "sentence",
+      "index": 4,
+      "sentence_idx": 4,
+      "file_name": "Tin_20_6.jpg",
+      "dimensions": "1920x1080 r=1.78",
+      "credit": "BING SEARCH",
+      "description": "Cuộc đối đầu giữa Espanyol và Getafe khép lại với kết quả hòa 0-0"
+    },
+    {
+      "scene_id": 21,
+      "type": "title",
+      "index": 0,
+      "sentence_idx": 0,
+      "file_name": "Tin_21_1.jpg",
+      "dimensions": "958x538 r=1.78",
+      "credit": "VNEXPRESS / AL NASSR",
+      "description": "Cristiano Ronaldo Junior tập luyện cùng các ngôi sao đội một Al Nassr"
+    },
+    {
+      "scene_id": 21,
+      "type": "title",
+      "index": 0,
+      "sentence_idx": 0,
+      "file_name": "Tin_21_2.jpg",
+      "dimensions": "958x574 r=1.67",
+      "credit": "VNEXPRESS / AL NASSR",
+      "description": "Khoảnh khắc hai cha con nhà Ronaldo đứng chung sân tập sáng 30 tháng 11"
+    },
+    {
+      "scene_id": 21,
+      "type": "sentence",
+      "index": 1,
+      "sentence_idx": 1,
+      "file_name": "Tin_21_3.jpg",
+      "dimensions": "958x538 r=1.78",
+      "credit": "VNEXPRESS / AL NASSR",
+      "description": "Tiền đạo trẻ 16 tuổi có lần đầu trải nghiệm không khí tập luyện ở đội một"
+    },
+    {
+      "scene_id": 21,
+      "type": "sentence",
+      "index": 2,
+      "sentence_idx": 2,
+      "file_name": "Tin_21_4.jpg",
+      "dimensions": "1851x1234 r=1.50",
+      "credit": "BING SEARCH",
+      "description": "Huấn luyện viên Ange Postecoglou đánh giá cao tiềm năng của Cristianinho"
+    },
+    {
+      "scene_id": 21,
+      "type": "sentence",
+      "index": 3,
+      "sentence_idx": 3,
+      "file_name": "Tin_21_5.jpg",
+      "dimensions": "958x574 r=1.67",
+      "credit": "VNEXPRESS / AL NASSR",
+      "description": "Cậu cả nhà Ronaldo ghi dấu ấn mạnh mẽ trong màu áo U17 Al Nassr"
+    },
+    {
+      "scene_id": 21,
+      "type": "sentence",
+      "index": 4,
+      "sentence_idx": 4,
+      "file_name": "Tin_21_6.jpg",
+      "dimensions": "2480x1653 r=1.50",
+      "credit": "BING SEARCH",
+      "description": "Người hâm mộ kỳ vọng hai cha con sớm có dịp sát cánh ở một trận đấu chính thức"
+    },
+    {
+      "scene_id": 22,
+      "type": "title",
+      "index": 0,
+      "sentence_idx": 0,
+      "file_name": "Tin_22_1.jpg",
+      "dimensions": "1200x960 r=1.25",
+      "credit": "THE GUARDIAN / SAMPICS",
+      "description": "Mario Vuskovic chơi trọn 90 phút ngày tái xuất giúp Hamburg cầm hòa Bayern Munich"
+    },
+    {
+      "scene_id": 22,
+      "type": "title",
+      "index": 0,
+      "sentence_idx": 0,
+      "file_name": "Tin_22_2.jpg",
+      "dimensions": "1000x665 r=1.50",
+      "credit": "BING SEARCH",
+      "description": "Bayern Munich bế tắc rời sân Hamburg trong thế thiếu người"
+    },
+    {
+      "scene_id": 22,
+      "type": "sentence",
+      "index": 1,
+      "sentence_idx": 1,
+      "file_name": "Tin_22_3.jpg",
+      "dimensions": "1200x960 r=1.25",
+      "credit": "THE GUARDIAN / SAMPICS",
+      "description": "Trung vệ Croatia giữ sạch lưới trước hàng công hùng mạnh của Bayern Munich"
+    },
+    {
+      "scene_id": 22,
+      "type": "sentence",
+      "index": 2,
+      "sentence_idx": 2,
+      "file_name": "Tin_22_4.jpg",
+      "dimensions": "1200x670 r=1.79",
+      "credit": "BING SEARCH",
+      "description": "Vuskovic trở lại sân cỏ sau tròn bốn năm vắng bóng kể từ tháng 11 năm 2022"
+    },
+    {
+      "scene_id": 22,
+      "type": "sentence",
+      "index": 3,
+      "sentence_idx": 3,
+      "file_name": "Tin_22_5.jpg",
+      "dimensions": "1200x800 r=1.50",
+      "credit": "BING SEARCH",
+      "description": "Joshua Kimmich nhận thẻ đỏ trực tiếp khiến Bayern chịu sức ép suốt hiệp hai"
+    },
+    {
+      "scene_id": 22,
+      "type": "sentence",
+      "index": 4,
+      "sentence_idx": 4,
+      "file_name": "Tin_22_6.jpg",
+      "dimensions": "1200x960 r=1.25",
+      "credit": "THE GUARDIAN / SAMPICS",
+      "description": "Vuskovic gọi màn tái xuất này là trận đấu ý nghĩa nhất sự nghiệp"
+    },
+    {
+      "scene_id": 23,
+      "type": "title",
+      "index": 0,
+      "sentence_idx": 0,
+      "file_name": "Tin_23_1.jpg",
+      "dimensions": "1620x1080 r=1.50",
+      "credit": "TUỔI TRẺ / KPF",
+      "description": "Huấn luyện viên Park Hang Seo dẫn dắt Kanchanaburi Power thăng hoa tại Thái Lan"
+    },
+    {
+      "scene_id": 23,
+      "type": "title",
+      "index": 0,
+      "sentence_idx": 0,
+      "file_name": "Tin_23_2.jpg",
+      "dimensions": "1020x612 r=1.67",
+      "credit": "VNEXPRESS / DƯƠNG THÀNH VÃN BÁO",
+      "description": "Kỳ thủ 18 tuổi Mạnh Phồn Duệ lần đầu vô địch cờ tướng cá nhân Trung Quốc"
+    },
+    {
+      "scene_id": 23,
+      "type": "title",
+      "index": 0,
+      "sentence_idx": 0,
+      "file_name": "Tin_23_3.jpg",
+      "dimensions": "3840x2159 r=1.78",
+      "credit": "BBC SPORT",
+      "description": "Wu Yize thắng kịch tính Michael Holt 6-5 tại giải snooker UK Championship"
+    },
+    {
+      "scene_id": 23,
+      "type": "sentence",
+      "index": 1,
+      "sentence_idx": 1,
+      "file_name": "Tin_23_4.jpg",
+      "dimensions": "1620x1080 r=1.50",
+      "credit": "TUỔI TRẺ / KPF",
+      "description": "Kanchanaburi Power FC thắng Chiangmai United 3-0 ngày ông Park trở lại"
+    },
+    {
+      "scene_id": 23,
+      "type": "sentence",
+      "index": 2,
+      "sentence_idx": 2,
+      "file_name": "Tin_23_5.jpg",
+      "dimensions": "1020x520 r=1.96",
+      "credit": "VNEXPRESS / DƯƠNG THÀNH VÃN BÁO",
+      "description": "Mạnh Phồn Duệ đánh bại Vương Vũ Bác để lên ngôi Vua cờ tướng Trung Quốc"
+    },
+    {
+      "scene_id": 23,
+      "type": "sentence",
+      "index": 3,
+      "sentence_idx": 3,
+      "file_name": "Tin_23_6.jpg",
+      "dimensions": "2048x1256 r=1.63",
+      "credit": "TUỔI TRẺ / BING SEARCH",
+      "description": "Ba đội PUBG Việt Nam tranh tài ở giải thế giới 1,5 triệu USD"
+    },
+    {
+      "scene_id": 23,
+      "type": "sentence",
+      "index": 4,
+      "sentence_idx": 4,
+      "file_name": "Tin_23_7.jpg",
+      "dimensions": "2000x1333 r=1.50",
+      "credit": "TUỔI TRẺ / HOÀNG TÙNG",
+      "description": "112 vận động viên tranh tài lần đầu tiên ở môn roller Đại hội Thể thao toàn quốc"
+    },
+    {
+      "scene_id": 23,
+      "type": "sentence",
+      "index": 5,
+      "sentence_idx": 5,
+      "file_name": "Tin_23_8.jpg",
+      "dimensions": "1020x680 r=1.50",
+      "credit": "DÂN TRÍ / VFF",
+      "description": "U17 Việt Nam đứng thứ hai Đông Nam Á trong lịch sử U17 World Cup"
+    },
+    {
+      "scene_id": 23,
+      "type": "sentence",
+      "index": 6,
+      "sentence_idx": 6,
+      "file_name": "Tin_23_9.jpg",
+      "dimensions": "1024x576 r=1.78",
+      "credit": "BBC SPORT",
+      "description": "Nhà vô địch Luke Littler chạm trán Christian Kist tại vòng một Darts thế giới"
+    },
+    {
+      "scene_id": 23,
+      "type": "sentence",
+      "index": 7,
+      "sentence_idx": 7,
+      "file_name": "Tin_23_10.jpg",
+      "dimensions": "3840x2159 r=1.78",
+      "credit": "BBC SPORT",
+      "description": "Wu Yize ngược dòng hạ Michael Holt 6-5 tại vòng 32 UK Championship"
+    },
+    {
+      "scene_id": 23,
+      "type": "sentence",
+      "index": 8,
+      "sentence_idx": 8,
+      "file_name": "Tin_23_11.jpg",
+      "dimensions": "800x500 r=1.60",
+      "credit": "BING SEARCH / DÂN TRÍ",
+      "description": "Sabastian Sawe thắng giải World Athletics và Nicolai von Dellingshausen vô địch Australian PGA"
+    },
+    {
+      "scene_id": 23,
+      "type": "sentence",
+      "index": 8,
+      "sentence_idx": 8,
+      "file_name": "Tin_23_12.jpg",
+      "dimensions": "1920x1280 r=1.50",
+      "credit": "BING SEARCH",
+      "description": "Jordie Barrett giành danh hiệu Cầu thủ bóng bầu dục nam xuất sắc nhất năm"
+    }
+  ]
+}

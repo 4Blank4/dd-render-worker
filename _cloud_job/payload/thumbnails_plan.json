@@ -1,0 +1,58 @@
+[
+  {
+    "suffix": "A",
+    "style": "cyber_split",
+    "badge": "BẢN TIN 01.12.2026",
+    "kicker": "NGOẠI HẠNG ANH • KHỦNG HOẢNG",
+    "headline": "MAN UTD BÁO ĐỘNG<br>NGUY CƠ XUỐNG HẠNG",
+    "subtitle": "Pochettino ví đội bóng như quả cầu tuyết • INEOS bơm tiền tháng 1",
+    "footer_tag": "TIN NÓNG • 01.12",
+    "image_file": "outputs/01.12.2026/images/Tin_16_1.jpg",
+    "obj_pos": "center 20%",
+    "filter": "contrast(1.06) saturate(1.1)"
+  },
+  {
+    "suffix": "B",
+    "style": "magazine_bento",
+    "badge": "TOÀN CẢNH 01.12.2026",
+    "kicker": "VUA CỜ • SANTOS • CÚP C1 CHÂU Á",
+    "headline": "SINDAROV HẠ VUA CỜ<br>NEYMAR CÁN MỐC 500",
+    "subtitle": "Sindarov thắng 25 nước • Neymar 501 bàn • CAHN đấu Kashiwa Reysol",
+    "footer_tag": "TIN NÓNG • 01.12",
+    "image_file": "outputs/01.12.2026/images/Tin_13_1.jpg",
+    "cards": [
+      {
+        "file": "outputs/01.12.2026/images/Tin_13_1.jpg",
+        "tag": "SINDAROV HẠ GUKESH 25 NƯỚC",
+        "pos": "center 20%"
+      },
+      {
+        "file": "outputs/01.12.2026/images/Tin_15_1.jpg",
+        "tag": "NEYMAR CÁN MỐC 500 BÀN",
+        "pos": "center 20%"
+      },
+      {
+        "file": "outputs/01.12.2026/images/Tin_01_1.jpg",
+        "tag": "CAHN ĐẤU KASHIWA REYSOL",
+        "pos": "center 22%"
+      }
+    ],
+    "obj_pos": "center 20%",
+    "filter": "contrast(1.06) saturate(1.1)"
+  },
+  {
+    "suffix": "C",
+    "style": "clash_diagonal",
+    "badge": "TÂM ĐIỂM 01.12.2026",
+    "kicker": "CÚP C1 CHÂU Á • MLS PLAYOFFS",
+    "headline": "CAHN ĐẤU KASHIWA<br>MESSI BỊ LOẠI SỚM",
+    "subtitle": "CAHN quyết thắng đại gia Nhật 17h • Inter Miami dừng bước vòng 1",
+    "footer_tag": "TIN NÓNG • 01.12",
+    "image_file": "outputs/01.12.2026/images/Tin_01_1.jpg",
+    "right_image": "outputs/01.12.2026/images/Tin_19_1.jpg",
+    "left_pos": "center 20%",
+    "right_pos": "center 20%",
+    "obj_pos": "center 20%",
+    "filter": "contrast(1.06) saturate(1.08)"
+  }
+]
