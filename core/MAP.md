@@ -478,3 +478,8 @@ Không module nào tự viết lại logic đã có ở đây.
 - **`build_mota_28_11.py`**: Đọc `outputs/28.11.2026/_preview_v2/chapters_28_11.json` (23 chapters từ `00:00` đến `14:01`) và xuất `outputs/28.11.2026/mota.txt` chuẩn đuôi `| Điểm Đọc 28/11` (Option C chuẩn đúng 2 tin khớp 2 ảnh).
 - **`prepare_digest_28_11.py`**: Tạo và kiểm định `outputs/28.11.2026/shorts/digest_specs.json` (21 tin nhanh: 8 tin VN giọng Nữ + 13 tin Quốc tế giọng Nam, thumbnail 9:16 `clash_diagonal` đồng nhất tiêu đề Nam Định hòa CAHN 0-0 & Chelsea thua Forest 2-3, metadata 3 MXH) để chạy `--mode digest_short` trên GitHub Cloud (`Short_Tin_Nhanh_21_Tin.mp4`, `124.900s < 180s`).
 
+### Bộ Công Cụ Sản Xuất Bản Tin Ngày 01.12.2026 (`daily_01_12_data.py`, `prepare_daily_01_12.py`, `build_mota_01_12.py`) — Mới 01.12.2026
+- **`daily_01_12_data.py`**: Dữ liệu kịch bản cô đọng (chuẩn Anti-Bundling `AGENTS.md` 5.8) & `162` slot ảnh HD cho **Intro song giọng (`id=0`, `hide_title=True`, `post_pause_sec=0.75`) + 22 tin chính độc lập (`01..22`, luân phiên Nam/Nữ) + Mục `23. CÁC TIN THỂ THAO KHÁC` (`voice_preset="secondary"`, giọng Nữ Ngọc Huyền điểm 8 tin bên lề)** tổng hợp từ `12:00 30/11` đến `08:15 01/12/2026`.
+- **`prepare_daily_01_12.py`**: Tái sử dụng pipeline `prepare_daily_22_11.py`, tự động cắt viền logo dưới `8%` trên `14` ảnh, dựng 24 Contact Sheets + Overview (`outputs/01.12.2026/qa/`) đạt `162/162` ảnh HD (`0` lỗi, `0` cảnh báo `qa_precheck.py`) và xuất `thumbnails_plan.json` đồng nhất 3 kiểu 16:9 (`cyber_split`, `magazine_bento`, `clash_diagonal`).
+- **`build_mota_01_12.py`**: Đọc `outputs/01.12.2026/_preview_v2/chapters_01_12.json` (24 chapters từ `00:00` đến `15:37`) và xuất `outputs/01.12.2026/mota.txt` chuẩn đuôi `| Điểm Đọc 01/12` qua `publisher.write_mota_16x9()`.
+

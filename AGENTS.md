@@ -140,8 +140,8 @@ Hệ thống sản xuất thống nhất **3 Loại Video chính thức**:
     + Cấm nhắc tới quy trình/công cụ sản xuất: `"giọng đọc"`, `"giọng nam"`, `"giọng nữ"`, `"cảnh quay"`, `"khung hình"`, `"hiệu ứng hiển thị"`, `"hiệu ứng hình ảnh"`, `"render"`, `"thời gian tạo video"`, `"lưu trữ"`, `"TTS"`, `"AI"`, `"lồng tiếng"`.
     + Cấm đưa mốc thời gian kỹ thuật cào tin nội bộ ra nội dung công khai (ví dụ: tuyệt đối **KHÔNG** viết `"cập nhật từ 12 giờ"`, `"từ 12h trưa hôm qua đến sáng nay"`, `"từ 00:01..."` trong lời dẫn hay mô tả vì vô nghĩa với khán giả và thiếu chuyên nghiệp).
   - Luôn diễn đạt theo văn phong **báo chí truyền hình tự nhiên, đi thẳng vào tin tức thể thao** (chỉ giữ mốc thời gian sự kiện thể thao thực tế như *"tối 18/11"*, *"hôm nay 19/11"*, *"rạng sáng mai"*).
-- **★ QUY CHUẨN CHUYỂN TIẾP SAU INTRO (Bắt buộc — Cập nhật 30.11.2026)**:
-  - Cuối phần mở đầu (`Intro`) của cả Video dài 16:9 và Short Tin Nhanh 9:16 bắt buộc có **1 câu dẫn liên kết tự nhiên** sang nội dung chi tiết (qua `core/diemdoc/intro_bridge.py`) kèm **khoảng nghỉ `0.5–1.0s`** (mặc định **`0.75s`**, `post_pause_sec: 0.75` trên `intro_hook.json` và `intro_gap_ms: 750` trên `digest_specs.json`) trước khi vào `Tin 01`, tuyệt đối không nối dồn dập liền mạch không nghỉ.
+- **★ QUY CHUẨN CHUYỂN TIẾP SAU INTRO (Bắt buộc — Cập nhật 01.12.2026)**:
+  - Cuối phần mở đầu (`Intro`) của cả Video dài 16:9 và Short Tin Nhanh 9:16 bắt buộc có **1 câu dẫn liên kết tự nhiên** sang nội dung chi tiết (qua `core/diemdoc/intro_bridge.py`, idempotent 100%, chỉ do **1 giọng duy nhất** đọc đúng 1 lần — tuyệt đối không lặp 2 giọng) kèm **khoảng nghỉ `0.5–1.0s`** (mặc định **`0.75s`**, `post_pause_sec: 0.75` trên `intro_hook.json` và `intro_gap_ms: 750` trên `digest_specs.json`) trước khi vào `Tin 01`, tuyệt đối không nối dồn dập liền mạch không nghỉ.
 
 ### 5.2. Bất Biến Đồng Bộ Video–Audio (Cut Concat — KHÔNG XFADE)
 - **TUYỆT ĐỐI KHÔNG DÙNG XFADE VIDEO**: Khi có voiceover liên tục, xfade làm ngắn video khiến âm thanh và hình ảnh bị lệch dần theo thời gian.
