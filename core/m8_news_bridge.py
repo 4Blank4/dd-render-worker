@@ -917,6 +917,89 @@ def _extract_stat_badge(sent_text: str) -> Optional[Dict[str, str]]:
     return None
 
 
+def _collect_intro_wall_images(
+    items: List[Dict[str, Any]],
+    img_dir: str,
+    img_credits_map: Dict[str, str],
+    fallback_credit: str,
+) -> List[Dict[str, Any]]:
+    """
+    Thu thập tự động 1–2 ảnh HD đại diện từ TOÀN BỘ các bản tin trong ngày (`Tin_01` -> `Tin_N`)
+    để tạo Bức tường 3 dải phim chạy ngược chiều (`Cyber Ribbon Wall`) cho cảnh Mở đầu (`Intro 00`).
+    """
+    wall: List[Dict[str, Any]] = []
+    seen_paths: set[str] = set()
+
+    for o_it in items:
+        try:
+            sc_id = int(o_it.get("id", 0))
+        except (TypeError, ValueError):
+            continue
+        if sc_id <= 0:
+            continue
+        sc_num = f"{sc_id:02d}"
+        cand_files = sorted(
+            glob.glob(os.path.join(img_dir, f"Tin_{sc_num}_*.jpg")),
+            key=lambda p: int(re.search(r"Tin_\d+_(\d+)\.jpg", os.path.basename(p)).group(1))
+            if re.search(r"Tin_\d+_(\d+)\.jpg", os.path.basename(p)) else 0,
+        )
+        if not cand_files:
+            cand_files = sorted(
+                glob.glob(os.path.join(img_dir, f"Tin_{sc_id}_*.jpg")),
+                key=lambda p: int(re.search(r"Tin_\d+_(\d+)\.jpg", os.path.basename(p)).group(1))
+                if re.search(r"Tin_\d+_(\d+)\.jpg", os.path.basename(p)) else 0,
+            )
+        if not cand_files:
+            continue
+
+        # Chọn tối đa 2 ảnh tiêu biểu mỗi tin (ảnh mở đầu _1 và ảnh hành động giữa tin _3 hoặc _2)
+        picks = [cand_files[0]]
+        if len(cand_files) >= 3:
+            picks.append(cand_files[2])
+        elif len(cand_files) == 2:
+            picks.append(cand_files[1])
+
+        raw_grp = str(o_it.get("group") or "").strip().upper()
+        it_fallback_cred = clean_photo_credit(o_it.get("credit") or o_it.get("source")) or fallback_credit
+
+        for p_img in picks:
+            if p_img in seen_paths or not os.path.exists(p_img):
+                continue
+            seen_paths.add(p_img)
+            focal = compute_smart_focal_point(p_img)
+            bname = os.path.basename(p_img)
+            cred = img_credits_map.get(bname, it_fallback_cred)
+            wall.append({
+                "src": p_img,
+                "credit": cred,
+                "obj_pos": focal["obj_pos"],
+                "origin": focal["origin"],
+                "aspect_ratio": focal["aspect_ratio"],
+                "item_id": str(sc_id),
+                "group": raw_grp[:28],
+            })
+
+    # Fallback cho dự án nhỏ chưa có Tin_01..Tin_N
+    if len(wall) < 12 and os.path.isdir(img_dir):
+        for p_img in sorted(glob.glob(os.path.join(img_dir, "*.jpg")))[:36]:
+            if p_img in seen_paths:
+                continue
+            seen_paths.add(p_img)
+            focal = compute_smart_focal_point(p_img)
+            bname = os.path.basename(p_img)
+            wall.append({
+                "src": p_img,
+                "credit": img_credits_map.get(bname, fallback_credit),
+                "obj_pos": focal["obj_pos"],
+                "origin": focal["origin"],
+                "aspect_ratio": focal["aspect_ratio"],
+                "item_id": "0",
+                "group": "",
+            })
+
+    return wall
+
+
 def compute_daily_plan(items: List[Dict[str, Any]], date_str: str, img_dir: str) -> Dict[str, Any]:
     """
     Sinh Kế Hoạch Ngày (Daily Plan) xác định (deterministic) cho toàn bộ tin:
@@ -974,6 +1057,53 @@ def compute_daily_plan(items: List[Dict[str, Any]], date_str: str, img_dir: str)
                     has_plan_json = True
             except Exception:
                 has_plan_json = False
+
+        # Riêng Cảnh Mở Đầu (Intro id=0, chế độ điện ảnh ribbon_wall mặc định):
+        # sử dụng layout chuyên biệt intro_hero (cho các câu mồi) + intro_finale (cho câu dẫn chuyển tiếp cuối),
+        # đồng thời tự động rút ảnh đại diện từ các tin chính nếu Tin_00_* không khai báo riêng.
+        intro_mode_cfg = str(it.get("intro_mode") or "ribbon_wall").strip().lower()
+        if raw_num == 0 and intro_mode_cfg != "legacy":
+            from diemdoc.intro_bridge import is_bridge_sentence
+
+            # Nếu không có Tin_00_*.jpg riêng, tự rút ảnh mở đầu từ các tin chính phân bố đều Việt Nam & Quốc tế
+            has_own_intro_imgs = bool(glob.glob(os.path.join(img_dir, "Tin_00_*.jpg")) or glob.glob(os.path.join(img_dir, "Tin_0_*.jpg")))
+            if not has_own_intro_imgs:
+                all_lead_imgs = sorted(glob.glob(os.path.join(img_dir, "Tin_*_1.jpg")))
+                if all_lead_imgs:
+                    step_stride = max(1, len(all_lead_imgs) // 8)
+                    matched_images = all_lead_imgs[::step_stride][:8]
+
+            item_layouts = []
+            item_img_plan = []
+            cur_ptr = 0
+            for s_idx in range(len(sents)):
+                is_last_bridge = (len(sents) >= 2 and s_idx == len(sents) - 1 and is_bridge_sentence(sents[s_idx]))
+                if has_plan_json:
+                    s_recs = [r for r in p_sent_recs if (r.get("sentence_idx") == s_idx + 1 or r.get("index") == s_idx + 1)]
+                    s_imgs = [os.path.join(img_dir, r["file_name"]) for r in s_recs if os.path.exists(os.path.join(img_dir, r["file_name"]))]
+                else:
+                    s_imgs = []
+
+                if not s_imgs and matched_images:
+                    want_n = 1 if (s_idx == 0 or is_last_bridge) else 2
+                    s_imgs = []
+                    for _ in range(min(want_n, len(matched_images))):
+                        s_imgs.append(matched_images[cur_ptr % len(matched_images)])
+                        cur_ptr += 1
+
+                item_img_plan.append(s_imgs)
+                chosen_layout = "intro_finale" if is_last_bridge else "intro_hero"
+                item_layouts.append(chosen_layout)
+
+            plan_per_item[it_id] = {
+                "layouts": item_layouts,
+                "images": item_img_plan,
+                "matched_images": matched_images,
+            }
+            title_snippet = (it.get("group") or "INTRO RIBBON WALL")[:28]
+            layout_seq = " → ".join(item_layouts)
+            table_rows.append((sc_num, title_snippet, str(len(sents)), layout_seq, str(len(matched_images))))
+            continue
 
         # Kiểm tra xem có đủ ảnh theo cấu trúc Tiêu đề 3 ảnh + Các câu (1-2 ảnh/câu)
         has_title_and_sent_pool = (len(matched_images) >= len(sents) + 3)
@@ -1347,6 +1477,8 @@ def build_news_timeline(day_dir: str, item_id: int | str = "1", format_type: str
             "keywords": kw,
             "images": assigned_images
         }
+        if layout == "intro_finale":
+            s_obj["is_bridge"] = True
         if stat_badge:
             s_obj["stat_badge"] = stat_badge
         if sentence_charts.get(str(i + 1)):
@@ -1368,9 +1500,12 @@ def build_news_timeline(day_dir: str, item_id: int | str = "1", format_type: str
             "cards": []
         })
 
-    # Ticker headlines (chỉ các tin SAU tin hiện tại, bỏ tiền tố TIN XX:)
+    # Ticker headlines (chỉ các tin SAU tin hiện tại, bỏ tiền tố TIN XX:; riêng Intro lấy toàn bộ tin chính)
     ticker_headlines = []
-    subsequent_items = items[item_idx_found + 1:] if item_idx_found >= 0 else []
+    if raw_num == 0:
+        subsequent_items = list(items)
+    else:
+        subsequent_items = items[item_idx_found + 1:] if item_idx_found >= 0 else []
     for o_it in subsequent_items:
         o_title = o_it.get("title", "").strip()
         if o_title:
@@ -1378,7 +1513,7 @@ def build_news_timeline(day_dir: str, item_id: int | str = "1", format_type: str
 
     # Nếu là tin cuối cùng, quay vòng lấy các tin trước đó
     if not ticker_headlines:
-        for o_it in items[:item_idx_found]:
+        for o_it in items[:max(0, item_idx_found)]:
             o_title = o_it.get("title", "").strip()
             if o_title:
                 ticker_headlines.append(o_title.upper())
@@ -1393,8 +1528,18 @@ def build_news_timeline(day_dir: str, item_id: int | str = "1", format_type: str
         except Exception as e:
             warn(f"Không nạp được config/fx.json: {e}")
 
+    intro_mode = ""
+    intro_wall_images: List[Dict[str, Any]] = []
+    if raw_num == 0 and format_type == "long":
+        cfg_imode = str(item.get("intro_mode") or "ribbon_wall").strip().lower()
+        if cfg_imode != "legacy":
+            intro_mode = cfg_imode
+            intro_wall_images = _collect_intro_wall_images(items, img_dir, img_credits_map, photo_credit)
+
     # SFX events
     raw_sfx_events = []
+    if intro_mode == "ribbon_wall":
+        raw_sfx_events.append({"sfx": "whoosh_cinematic_1.mp3", "time": 0.04, "volume": 0.22})
     if item.get("hook"):
         raw_sfx_events.extend([
             {"sfx": "sub_drop_boom.mp3", "time": 0.02, "volume": 0.28},
@@ -1410,6 +1555,12 @@ def build_news_timeline(day_dir: str, item_id: int | str = "1", format_type: str
                 "time": round(s_start, 3),
                 "volume": 0.20
             })
+            if i < len(sentences_data) and sentences_data[i].get("layout") == "intro_finale":
+                raw_sfx_events.append({
+                    "sfx": "bell_ping_highlight.mp3",
+                    "time": round(s_start + 0.30, 3),
+                    "volume": 0.18
+                })
 
     for sent in sentences_data:
         kw_list = [k.lower() for k in sent.get("keywords", [])]
@@ -1463,6 +1614,9 @@ def build_news_timeline(day_dir: str, item_id: int | str = "1", format_type: str
         "credit": photo_credit,
         "news_source": item_news_source,
         "global_offset_sec": float(global_offset_sec),
+        "intro_mode": intro_mode,
+        "intro_wall_images": intro_wall_images,
+        "trailing_pause_sec": round(trailing_pause_sec, 3),
         "fx": fx_cfg,
         "ticker_headlines": ticker_headlines,
         "sfx_events": filtered_sfx,

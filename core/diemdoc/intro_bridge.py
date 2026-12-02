@@ -18,7 +18,7 @@ from typing import Any, Dict, List
 
 sys.dont_write_bytecode = True
 
-DEFAULT_INTRO_BRIDGE = "Ngay sau đây, mời quý vị cùng đến với thông tin chi tiết từng diễn biến đáng chú ý."
+DEFAULT_INTRO_BRIDGE = "Chuyện gì đã thực sự diễn ra, mời quý vị cùng đi ngay vào từng diễn biến chi tiết."
 DEFAULT_INTRO_PRE_BRIDGE_PAUSE_SEC = 0.35
 DEFAULT_INTRO_POST_PAUSE_SEC = 0.75
 
@@ -26,13 +26,23 @@ _SENTENCE_SPLIT_RE = re.compile(r"(?<=[.!?])(?<!\.\.\.)['\")\]»”’]*\s+")
 _BRIDGE_CUE_MARKERS = (
     "ngay sau đây",
     "chi tiết từng",
+    "từng diễn biến chi tiết",
+    "đi ngay vào từng diễn biến",
+    "đi vào chi tiết",
     "chi tiết ngay sau đây",
     "mời quý vị cùng đến",
     "mời quý vị đến với",
+    "mời quý vị cùng đi",
     "cùng điểm qua ngay",
     "cùng bắt đầu ngay",
     "bắt đầu ngay sau đây",
+    "sẽ có ngay sau đây",
 )
+
+# Phát hiện tỷ số lộ kết quả trực tiếp trong lời thoại Mở đầu (VD: 0-5, 4-2, 3-1, 86-64)
+_SPOILER_SCORE_RE = re.compile(r"\b\d{1,3}\s*-\s*\d{1,3}\b")
+# Phát hiện câu chào máy móc dài dòng đầu Intro (khuyến nghị vào thẳng nút thắt sự kiện)
+_LEGACY_GREETING_RE = re.compile(r"^\s*chào\s+mừng\s+quý\s+vị\s+đến\s+với", flags=re.IGNORECASE)
 
 
 def is_bridge_sentence(text: str) -> bool:
@@ -124,4 +134,41 @@ def ensure_intro_bridge(intro: Dict[str, Any]) -> Dict[str, Any]:
     else:
         out["post_pause_sec"] = DEFAULT_INTRO_POST_PAUSE_SEC
 
+    out.setdefault("intro_mode", "ribbon_wall")
     return out
+
+
+def validate_open_loop_intro(intro: Dict[str, Any]) -> List[str]:
+    """
+    Kiểm tra quy chuẩn Thoại Mở Đầu Open-Loop Hook (22–28s, ~60–115 từ, cấm lộ tỷ số):
+    Trả về danh sách cảnh báo nếu Intro phạm lối mòn cũ (dài lê thê hoặc lộ tỷ số trận đấu).
+    Bỏ qua nếu intro đánh dấu `intro_mode == "legacy"` hoặc `allow_intro_spoilers == True`.
+    """
+    issues: List[str] = []
+    if not isinstance(intro, dict):
+        return issues
+    if intro.get("intro_mode") == "legacy" or intro.get("allow_intro_spoilers"):
+        return issues
+
+    summary = str(intro.get("summary") or "").strip()
+    if not summary:
+        return issues
+
+    words = summary.split()
+    if len(words) > 125:
+        issues.append(
+            f"Intro quá dài ({len(words)} từ > 125 từ). Chuẩn Open-Loop Hook cần cô đọng 65–105 từ (~22–28s) để giữ chân khán giả."
+        )
+
+    scores = _SPOILER_SCORE_RE.findall(summary)
+    if scores:
+        issues.append(
+            f"Intro làm lộ tỷ số trực tiếp ({', '.join(scores[:3])}). Chuẩn Open-Loop Hook yêu cầu giấu tỷ số/kết quả để kéo người xem vào chi tiết."
+        )
+
+    if _LEGACY_GREETING_RE.search(summary):
+        issues.append(
+            "Intro mở đầu bằng câu 'Chào mừng quý vị đến với...' lối mòn. Khuyến nghị vào thẳng biến cố/nút thắt sự kiện ngay câu 1."
+        )
+
+    return issues

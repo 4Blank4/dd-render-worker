@@ -690,6 +690,261 @@
     margin-top: 4px;
   }
 
+  /* ── INTRO PHƯƠNG ÁN 1: CYBER RIBBON WALL & HERO SPOTLIGHT (Z-INDEX 20..38) ── */
+  #intro-ribbon-wall {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    overflow: hidden;
+    display: none;
+    perspective: 1400px;
+    background: radial-gradient(circle at 50% 45%, #0c1930 0%, #050811 88%);
+  }
+  #intro-ribbon-plane {
+    position: absolute;
+    top: -64px;
+    left: -160px;
+    width: 2240px;
+    height: 1208px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 22px;
+    transform: rotateZ(-2.2deg) rotateX(4deg);
+    transform-origin: 50% 50%;
+    will-change: transform;
+  }
+  .ribbon-row {
+    width: 100%;
+    overflow: visible;
+    display: flex;
+    align-items: center;
+  }
+  .ribbon-track {
+    display: flex;
+    gap: 20px;
+    width: max-content;
+    will-change: transform;
+  }
+  .ribbon-tile {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    flex-shrink: 0;
+    background: #070d1a;
+    border: 1.5px solid rgba(56, 189, 248, 0.30);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.78);
+  }
+  .ribbon-row.row-0 .ribbon-tile,
+  .ribbon-row.row-2 .ribbon-tile {
+    width: 440px;
+    height: 278px;
+  }
+  .ribbon-row.row-1 .ribbon-tile {
+    width: 470px;
+    height: 298px;
+    border-color: rgba(0, 229, 255, 0.42);
+  }
+  .ribbon-tile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .ribbon-tile::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(6, 9, 17, 0.08) 0%, rgba(6, 9, 17, 0.46) 100%);
+    pointer-events: none;
+  }
+  .ribbon-tile-tag {
+    position: absolute;
+    bottom: 10px;
+    left: 12px;
+    z-index: 3;
+    padding: 3px 10px;
+    border-radius: 5px;
+    background: rgba(6, 11, 22, 0.84);
+    border-left: 3px solid #00E5FF;
+    color: #E2E8F0;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+  }
+  #intro-wall-dimmer {
+    position: absolute;
+    inset: 0;
+    z-index: 22;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 50% 47%, rgba(5, 9, 18, 0.56) 0%, rgba(5, 9, 18, 0.84) 100%);
+    opacity: 0.88;
+  }
+
+  /* Tiền cảnh Intro: Khung Tâm Điểm Phóng Cận (Hero Spotlight) */
+  .layout-intro-hero {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+  }
+  .intro-hero-card {
+    position: absolute;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #060b16;
+    border: 2px solid rgba(0, 229, 255, 0.82);
+    box-shadow: 0 34px 92px rgba(0, 0, 0, 0.94), 0 0 42px rgba(0, 229, 255, 0.28);
+    will-change: transform, opacity, filter;
+  }
+  .intro-hero-card.single {
+    left: 400px;
+    top: 122px;
+    width: 1120px;
+    height: 590px;
+    z-index: 4;
+  }
+  .intro-hero-card.dual-a {
+    left: 136px;
+    top: 132px;
+    width: 880px;
+    height: 504px;
+    z-index: 3;
+  }
+  .intro-hero-card.dual-b {
+    right: 136px;
+    top: 186px;
+    width: 880px;
+    height: 504px;
+    z-index: 5;
+  }
+  .intro-hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    will-change: transform, opacity;
+  }
+  .intro-light-sweep {
+    position: absolute;
+    top: -25%;
+    bottom: -25%;
+    left: 0;
+    width: 48%;
+    background: linear-gradient(
+      105deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.05) 28%,
+      rgba(0, 229, 255, 0.40) 48%,
+      rgba(255, 255, 255, 0.58) 53%,
+      transparent 82%
+    );
+    transform: translateX(-200%) skewX(-18deg);
+    pointer-events: none;
+    z-index: 9;
+  }
+  .intro-teaser-pill {
+    position: absolute;
+    bottom: 160px;
+    left: 136px;
+    z-index: 38;
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 24px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(6, 12, 24, 0.94), rgba(10, 24, 44, 0.90));
+    border: 1.5px solid rgba(0, 229, 255, 0.72);
+    border-left: 5px solid #00E5FF;
+    box-shadow: 0 18px 46px rgba(0, 0, 0, 0.88), 0 0 26px rgba(0, 229, 255, 0.25);
+    backdrop-filter: blur(12px);
+    opacity: 0;
+    visibility: hidden;
+  }
+  .intro-teaser-pill.single-align {
+    left: 400px;
+  }
+  .intro-teaser-kicker {
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: #00E5FF;
+  }
+  .intro-teaser-sep {
+    color: rgba(148, 163, 184, 0.65);
+    font-size: 18px;
+  }
+  .intro-teaser-val {
+    font-family: 'Barlow Condensed', 'Be Vietnam Pro', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: #FFFFFF;
+  }
+
+  /* Nhịp kết Mở Đầu (Finale Speed-Ramp & Brand Lockup) */
+  .layout-intro-finale {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .intro-finale-crest {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 26px 52px;
+    margin-bottom: 34px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, rgba(6, 11, 23, 0.92), rgba(11, 25, 48, 0.88));
+    border: 2px solid rgba(0, 229, 255, 0.85);
+    box-shadow: 0 30px 84px rgba(0, 0, 0, 0.92), 0 0 48px rgba(0, 229, 255, 0.34);
+    backdrop-filter: blur(16px);
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+  }
+  .intro-crest-logo {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #00E5FF;
+    box-shadow: 0 0 22px rgba(0, 229, 255, 0.55);
+    flex-shrink: 0;
+  }
+  .intro-crest-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .intro-crest-title {
+    font-family: 'Barlow Condensed', 'Oswald', sans-serif;
+    font-size: 54px;
+    font-weight: 800;
+    line-height: 1.02;
+    letter-spacing: 2.2px;
+    color: #FFFFFF;
+    text-transform: uppercase;
+    text-shadow: 0 0 24px rgba(0, 229, 255, 0.35);
+  }
+  .intro-crest-sub {
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    color: #00E5FF;
+    text-transform: uppercase;
+  }
+
   /* ── 6. LOWER-THIRD 2 GÓC: NGUỒN TIN (TRÁI) & NGUỒN ẢNH ĐỘNG (PHẢI) (Z-INDEX 100) ── */
   #lower-third-bar {
     position: absolute;
@@ -853,6 +1108,16 @@
 <body>
 
 <div id="stage-viewport">
+  <!-- Bức tường 3 dải phim chạy ngược chiều cho Mở đầu (Intro Phương án 1, z-index 20..22) -->
+  <div id="intro-ribbon-wall">
+    <div id="intro-ribbon-plane">
+      <div class="ribbon-row row-0"><div class="ribbon-track" id="ribbon-track-0"></div></div>
+      <div class="ribbon-row row-1"><div class="ribbon-track" id="ribbon-track-1"></div></div>
+      <div class="ribbon-row row-2"><div class="ribbon-track" id="ribbon-track-2"></div></div>
+    </div>
+    <div id="intro-wall-dimmer"></div>
+  </div>
+
   <!-- Sân khấu nội dung ảnh từng câu (z-index 25) -->
   <div id="scenes-root"></div>
 
@@ -1057,7 +1322,7 @@
     }
   }
 
-  // 3. Render DOM cho 9 Layouts (có Smart Focal Point chống cắt đầu nhân vật)
+  // 3. Render DOM cho 9 Layouts + Chế độ Mở Đầu Điện Ảnh (Intro Ribbon Wall)
   const root = document.getElementById("scenes-root");
   root.innerHTML = "";
 
@@ -1066,6 +1331,43 @@
     const orig = (imObj && (imObj.origin || imObj.obj_pos)) ? (imObj.origin || imObj.obj_pos) : "50% 16%";
     return `object-position:${pos};transform-origin:${orig};${extraCss}`;
   }
+
+  // 3a. Khởi tạo Bức Tường 3 Dải Phim Chạy Ngược Chiều nếu đây là Cảnh Mở Đầu (ribbon_wall)
+  const introMode = (data.intro_mode || "").toLowerCase();
+  const introWallImgs = Array.isArray(data.intro_wall_images) ? data.intro_wall_images : [];
+  const isRibbonIntro = (introMode === "ribbon_wall" && introWallImgs.length >= 4);
+  const ribbonState = { active: false, tracks: [], loopWidths: [], speedFactors: [1.0, 1.14, 1.24], dirs: [-1, 1, -1], rampStartSec: 9999 };
+
+  if (isRibbonIntro) {
+    const wallEl = document.getElementById("intro-ribbon-wall");
+    if (wallEl) wallEl.style.display = "block";
+    const rowBuckets = [[], [], []];
+    introWallImgs.forEach((im, idx) => {
+      rowBuckets[idx % 3].push(im);
+    });
+    const rowStrides = [460, 490, 460]; // width (440 / 470 / 440) + 20px gap
+    for (let r = 0; r < 3; r++) {
+      let baseList = rowBuckets[r].length ? rowBuckets[r].slice() : introWallImgs.slice();
+      while (baseList.length < 8) {
+        baseList = baseList.concat(rowBuckets[r].length ? rowBuckets[r] : introWallImgs);
+      }
+      const doubled = baseList.concat(baseList);
+      const trackEl = document.getElementById(`ribbon-track-${r}`);
+      if (trackEl) {
+        trackEl.innerHTML = doubled.map((im, k) => {
+          const showTag = (im.group && (k % 2 === 0)) ? `<div class="ribbon-tile-tag">${im.group}</div>` : "";
+          return `<div class="ribbon-tile"><img src="${im.src}" style="${_imgPosStyle(im)}">${showTag}</div>`;
+        }).join("");
+        ribbonState.tracks[r] = trackEl;
+        ribbonState.loopWidths[r] = baseList.length * rowStrides[r];
+      }
+    }
+    const finaleSent = sentences.find(s => s.layout === "intro_finale" || s.is_bridge);
+    const totDur = Number(data.total_duration || (sentences.length ? sentences[sentences.length - 1].end : 25.0));
+    ribbonState.rampStartSec = finaleSent ? finaleSent.start : Math.max(0, totDur - 4.0);
+    ribbonState.active = true;
+  }
+  const logoSrcResolved = (document.querySelector(".channel-logo") && document.querySelector(".channel-logo").getAttribute("src")) || "";
 
   sentences.forEach((sent, sIdx) => {
     const stage = document.createElement("div");
@@ -1093,7 +1395,68 @@
       </div>
     ` : "";
 
-    if (sent.layout === "split") {
+    if (sent.layout === "intro_hero") {
+      const teaserHtml = (sent.stat_badge && sent.stat_badge.value) ? `
+        <div class="intro-teaser-pill ${imgs.length <= 1 ? 'single-align' : ''}" id="intro-teaser-${sIdx}">
+          <span class="intro-teaser-kicker">${sent.stat_badge.label || "TÂM ĐIỂM"}</span>
+          <span class="intro-teaser-sep">•</span>
+          <span class="intro-teaser-val">${sent.stat_badge.value}</span>
+        </div>
+      ` : "";
+      if (imgs.length <= 1) {
+        stage.innerHTML = `
+          <div class="layout-intro-hero">
+            <div class="intro-hero-card single" id="intro-card-a-${sIdx}">
+              <div class="corner-bracket top-left"></div>
+              <div class="corner-bracket top-right"></div>
+              <div class="corner-bracket bottom-left"></div>
+              <div class="corner-bracket bottom-right"></div>
+              <div class="intro-light-sweep" id="sweep-a-${sIdx}"></div>
+              <img class="intro-hero-img" id="img-a-${sIdx}" src="${mainImg}" style="${_imgPosStyle(imObj1)}">
+            </div>
+            ${teaserHtml}
+          </div>
+        `;
+      } else {
+        stage.innerHTML = `
+          <div class="layout-intro-hero">
+            <div class="intro-hero-card dual-a" id="intro-card-a-${sIdx}">
+              <div class="corner-bracket top-left"></div>
+              <div class="corner-bracket top-right"></div>
+              <div class="corner-bracket bottom-left"></div>
+              <div class="corner-bracket bottom-right"></div>
+              <div class="intro-light-sweep" id="sweep-a-${sIdx}"></div>
+              <img class="intro-hero-img" id="img-a-${sIdx}" src="${mainImg}" style="${_imgPosStyle(imObj1)}">
+            </div>
+            <div class="intro-hero-card dual-b" id="intro-card-b-${sIdx}" style="opacity:0;visibility:hidden;">
+              <div class="corner-bracket top-left"></div>
+              <div class="corner-bracket top-right"></div>
+              <div class="corner-bracket bottom-left"></div>
+              <div class="corner-bracket bottom-right"></div>
+              <div class="intro-light-sweep" id="sweep-b-${sIdx}"></div>
+              <img class="intro-hero-img" id="img-b-${sIdx}" src="${img2}" style="${_imgPosStyle(imObj2)}">
+              ${imgs.length > 2 ? `<img class="intro-hero-img" id="img-c-${sIdx}" src="${img3}" style="${_imgPosStyle(imObj3, 'position:absolute;inset:0;opacity:0;')}">` : ""}
+              ${img4 ? `<img class="intro-hero-img" id="img-d-${sIdx}" src="${img4}" style="${_imgPosStyle(imObj4, 'position:absolute;inset:0;opacity:0;')}">` : ""}
+            </div>
+            ${teaserHtml}
+          </div>
+        `;
+      }
+    } else if (sent.layout === "intro_finale") {
+      const subLine = (!data.hide_date_chip && dateStr) ? `TOÀN CẢNH BẢN TIN • ${dateStr}` : "TOÀN CẢNH VIỆT NAM & THẾ GIỚI";
+      stage.innerHTML = `
+        <div class="layout-intro-finale">
+          <div class="intro-finale-crest" id="intro-crest-${sIdx}">
+            <div class="intro-light-sweep" id="sweep-crest-${sIdx}"></div>
+            <img class="intro-crest-logo" src="${logoSrcResolved}" alt="Điểm Đọc">
+            <div class="intro-crest-text">
+              <div class="intro-crest-title">ĐIỂM ĐỌC THỂ THAO</div>
+              <div class="intro-crest-sub">${subLine}</div>
+            </div>
+          </div>
+        </div>
+      `;
+    } else if (sent.layout === "split") {
       stage.innerHTML = `
         <div class="layout-split">
           <img class="backdrop-blur" id="bg-${sIdx}" src="${mainImg}">
@@ -1345,8 +1708,11 @@
     const sEnd = sent.end;
 
     // A. Hiện stage của câu với 4 kiểu chuyển cảnh xoay vòng (deterministic)
+    const isIntroLayout = (sent.layout === "intro_hero" || sent.layout === "intro_finale");
     const trType = sIdx === 0 ? "fade" : (sent.transition || stageTransitions[sIdx % stageTransitions.length]);
-    if (trType === "wipe_left") {
+    if (isIntroLayout) {
+      tl.set(stageId, { autoAlpha: 1 }, sStart);
+    } else if (trType === "wipe_left") {
       tl.fromTo(stageId,
         { autoAlpha: 1, clipPath: "inset(0 100% 0 0)" },
         { autoAlpha: 1, clipPath: "inset(0 0% 0 0)", duration: 0.55, ease: "power2.out" },
@@ -1370,11 +1736,103 @@
 
     // B. Ken Burns + trình diễn đầy đủ 1–5 ảnh theo từng layout
     const imgs = sent.images || [];
-    if (imgs.length > 0) {
+    if (imgs.length > 0 && sent.layout !== "intro_finale") {
       _setPhotoCreditAt(sStart, imgs[0].credit);
     }
 
-    if (sent.layout === "triptych") {
+    if (sent.layout === "intro_hero") {
+      // Đảm bảo tường băng ảnh ở độ sâu vừa phải để tôn khung Hero Spotlight
+      tl.to("#intro-wall-dimmer", { opacity: 0.88, duration: 0.32, ease: "power2.out" }, sStart);
+      if (imgs.length <= 1) {
+        tl.fromTo(`#intro-card-a-${sIdx}`,
+          { autoAlpha: 0, scale: 1.13, y: 24 },
+          { autoAlpha: 1, scale: 1.0, y: 0, duration: 0.42, ease: "expo.out" },
+          sStart
+        );
+        tl.fromTo(`#sweep-a-${sIdx}`,
+          { xPercent: -190 },
+          { xPercent: 340, duration: 0.68, ease: "power2.out" },
+          sStart + 0.06
+        );
+        tl.fromTo(`#img-a-${sIdx}`,
+          { scale: 1.0 },
+          { scale: 1.045, duration: sDur, ease: "none" },
+          sStart
+        );
+      } else {
+        tl.fromTo(`#intro-card-a-${sIdx}`,
+          { autoAlpha: 0, scale: 1.13, y: 24, rotation: -1.4 },
+          { autoAlpha: 1, scale: 1.0, y: 0, rotation: -0.6, duration: 0.42, ease: "expo.out" },
+          sStart
+        );
+        tl.fromTo(`#sweep-a-${sIdx}`,
+          { xPercent: -190 },
+          { xPercent: 340, duration: 0.68, ease: "power2.out" },
+          sStart + 0.06
+        );
+        tl.fromTo(`#img-a-${sIdx}`,
+          { scale: 1.0 },
+          { scale: 1.04, duration: sDur, ease: "none" },
+          sStart
+        );
+        const tB = sStart + sDur * 0.44;
+        tl.to(`#intro-card-a-${sIdx}`,
+          { scale: 0.96, filter: "brightness(0.56) saturate(0.86)", duration: 0.40, ease: "power2.out" },
+          tB
+        );
+        tl.fromTo(`#intro-card-b-${sIdx}`,
+          { autoAlpha: 0, scale: 1.13, y: 26, rotation: 1.6 },
+          { autoAlpha: 1, scale: 1.0, y: 0, rotation: 0.7, duration: 0.44, ease: "expo.out" },
+          tB
+        );
+        tl.fromTo(`#sweep-b-${sIdx}`,
+          { xPercent: -190 },
+          { xPercent: 340, duration: 0.68, ease: "power2.out" },
+          tB + 0.06
+        );
+        tl.fromTo(`#img-b-${sIdx}`,
+          { scale: 1.0 },
+          { scale: 1.04, duration: Math.max(0.4, sEnd - tB), ease: "none" },
+          tB
+        );
+        _setPhotoCreditAt(tB, imgs[1].credit);
+        if (imgs.length > 2) {
+          const tC = sStart + sDur * 0.68;
+          tl.fromTo(`#img-c-${sIdx}`, { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1.0, duration: 0.42, ease: "power2.out" }, tC);
+          _setPhotoCreditAt(tC, imgs[2].credit);
+        }
+        if (imgs.length > 3) {
+          const tD = sStart + sDur * 0.83;
+          tl.fromTo(`#img-d-${sIdx}`, { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1.0, duration: 0.42, ease: "power2.out" }, tD);
+          _setPhotoCreditAt(tD, imgs[3].credit);
+        }
+      }
+      if (sent.stat_badge && sent.stat_badge.value) {
+        tl.fromTo(`#intro-teaser-${sIdx}`,
+          { autoAlpha: 0, x: -28 },
+          { autoAlpha: 1, x: 0, duration: 0.38, ease: "power3.out" },
+          sStart + 0.14
+        );
+      }
+    } else if (sent.layout === "intro_finale") {
+      // Mở sáng bức tường 3 dải băng ảnh đang tăng tốc Speed-Ramp + khóa bảng hiệu trung tâm
+      tl.to("#intro-wall-dimmer", { opacity: 0.28, duration: 0.52, ease: "power2.out" }, sStart);
+      _setPhotoCreditAt(sStart, "TOÀN CẢNH BẢN TIN");
+      tl.fromTo(`#intro-crest-${sIdx}`,
+        { autoAlpha: 0, scale: 1.18, y: 18 },
+        { autoAlpha: 1, scale: 1.0, y: 0, duration: 0.46, ease: "expo.out" },
+        sStart + 0.14
+      );
+      tl.fromTo(`#sweep-crest-${sIdx}`,
+        { xPercent: -190 },
+        { xPercent: 340, duration: 0.75, ease: "power2.out" },
+        sStart + 0.22
+      );
+      tl.to(`#intro-crest-${sIdx}`,
+        { scale: 1.022, duration: Math.max(0.5, sDur - 0.6), ease: "none" },
+        sStart + 0.60
+      );
+    } else if (sent.layout === "triptych") {
       tl.fromTo(`#img-a-${sIdx}`, { scale: 1.0 }, { scale: 1.05, duration: sDur, ease: "none" }, sStart);
       tl.fromTo(`#img-b-${sIdx}`, { scale: 1.05 }, { scale: 1.0, duration: sDur, ease: "none" }, sStart);
       tl.fromTo(`#img-c-${sIdx}`, { scale: 1.0 }, { scale: 1.05, duration: sDur, ease: "none" }, sStart);
@@ -1509,8 +1967,8 @@
       }
     }
 
-    // B2. Broadcast Stat Callout HUD (nếu câu có số liệu/tỷ số nổi bật)
-    if (sent.stat_badge && sent.stat_badge.value) {
+    // B2. Broadcast Stat Callout HUD (nếu câu có số liệu/tỷ số nổi bật — bỏ qua trên Intro vì đã dùng intro-teaser-pill)
+    if (sent.stat_badge && sent.stat_badge.value && !isIntroLayout) {
       const hudIn = sStart + Math.min(0.65, sDur * 0.12);
       const hudOut = Math.min(sEnd - 0.35, hudIn + 3.8);
       tl.fromTo(`#stat-hud-${sIdx}`,
@@ -1523,9 +1981,13 @@
       }
     }
 
-    // C. Ẩn stage khi hết câu (trừ câu cuối) với hiệu ứng fade out
+    // C. Ẩn stage khi hết câu (trừ câu cuối) với hiệu ứng rời nhanh (leave accelerates)
     if (sIdx < sentences.length - 1) {
-      tl.to(stageId, { autoAlpha: 0, duration: 0.38, ease: "power1.inOut" }, sEnd - 0.18);
+      if (sent.layout === "intro_hero") {
+        tl.to(stageId, { autoAlpha: 0, scale: 0.95, duration: 0.28, ease: "power2.in" }, Math.max(sStart + 0.4, sEnd - 0.24));
+      } else {
+        tl.to(stageId, { autoAlpha: 0, duration: 0.38, ease: "power1.inOut" }, sEnd - 0.18);
+      }
     }
   });
 
@@ -1589,8 +2051,12 @@
     }
 
     if (!activeChunk) {
+      if (karaokeChunks.length > 0 && sec > karaokeChunks[karaokeChunks.length - 1].end + 0.18) {
+        kBox.style.opacity = "0";
+      }
       return;
     }
+    kBox.style.opacity = "1";
 
     const curSent = sentences[curSentIdx];
     const keywords = (curSent && curSent.keywords) || [];
@@ -1609,11 +2075,39 @@
     }).join("");
   };
 
+  // Hàm tính vị trí trôi 3 dải băng ảnh ngược chiều (seek-safe, tích phân liên tục C1 cho Speed-Ramp)
+  function updateIntroRibbon(sec) {
+    if (!ribbonState.active) return;
+    const vBase = 96.0; // px/giây tốc độ hành trình
+    const rStart = ribbonState.rampStartSec;
+    let baseDist = 0.0;
+    if (sec <= rStart) {
+      baseDist = vBase * Math.max(0, sec);
+    } else {
+      const dt = sec - rStart;
+      const rampDur = 1.6;
+      if (dt <= rampDur) {
+        baseDist = vBase * rStart + vBase * (dt + (0.675 * dt * dt) / rampDur);
+      } else {
+        baseDist = vBase * rStart + vBase * (rampDur * 1.675 + 2.35 * (dt - rampDur));
+      }
+    }
+    for (let r = 0; r < 3; r++) {
+      const trk = ribbonState.tracks[r];
+      const lw = ribbonState.loopWidths[r] || 3680;
+      if (!trk) continue;
+      const d = ((baseDist * ribbonState.speedFactors[r]) % lw + lw) % lw;
+      const tx = ribbonState.dirs[r] < 0 ? -d : (-lw + d);
+      trk.style.transform = `translate3d(${tx.toFixed(2)}px, 0, 0)`;
+    }
+  }
+
   // 7. MÓC NỐI ĐỒNG HỒ ẢO (VIRTUAL CLOCK HOOK)
   window.updateAudioTime = function(sec) {
     if (window.mainTl) {
       window.mainTl.time(sec);
     }
+    updateIntroRibbon(sec);
     window.updateKaraoke(sec);
 
     // Cập nhật Ticker offset (speed: 45px/giây)

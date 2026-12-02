@@ -31,6 +31,7 @@ _ROOT = os.path.dirname(_HERE)
 if _HERE not in sys.path:
     sys.path.insert(0, _HERE)
 
+from diemdoc.intro_bridge import validate_open_loop_intro
 from diemdoc.log import banner, log, ok, warn
 from diemdoc.weekly_coverage import audit_weekly_local_coverage, resolve_weekly_dates
 
@@ -139,6 +140,10 @@ def run_qa(day_str: str) -> Tuple[int, int]:
                     if bad_wk:
                         print(f"[FAIL] {label}.{field} ghi sai khoảng tuần '{bad_wk}' (phải là {w_info['week_range_slash']})")
                         errors += 1
+            if fname == "intro_hook.json" and ("intro_mode" in item or item.get("open_loop")):
+                for iss in validate_open_loop_intro(item):
+                    print(f"[WARN] {label} (Open-Loop Hook): {iss}")
+                    warnings += 1
 
     # 2. Kiểm tra ảnh trong image_plan.json
     plan_p = day_dir / "image_plan.json"
