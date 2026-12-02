@@ -1,0 +1,58 @@
+[
+  {
+    "suffix": "A",
+    "style": "cyber_split",
+    "badge": "BẢN TIN 02.12.2026",
+    "kicker": "CÚP C1 CHÂU Á • LƯỢT 6",
+    "headline": "CAHN THUA ĐẬM 0-5<br>TRƯỚC KASHIWA REYSOL",
+    "subtitle": "Thẻ đỏ phút 21 trên đất Nhật • HLV Polking vẫn tin cửa vào vòng 1/8",
+    "footer_tag": "TIN NÓNG • 02.12",
+    "image_file": "outputs/02.12.2026/images/Tin_01_1.jpg",
+    "obj_pos": "center 20%",
+    "filter": "contrast(1.06) saturate(1.1)"
+  },
+  {
+    "suffix": "B",
+    "style": "magazine_bento",
+    "badge": "TOÀN CẢNH 02.12.2026",
+    "kicker": "CÚP C1 • ĐẠI HỘI 2026 • NGOẠI HẠNG ANH",
+    "headline": "CAHN THUA ĐẬM 0-5<br>TP.HCM ĐOẠT CÚ ĂN BA",
+    "subtitle": "CAHN vỡ trận tại Nhật • Nữ TP.HCM thắng luân lưu 4-2 • Man Utd sa thải Wilcox",
+    "footer_tag": "TIN NÓNG • 02.12",
+    "image_file": "outputs/02.12.2026/images/Tin_01_1.jpg",
+    "cards": [
+      {
+        "file": "outputs/02.12.2026/images/Tin_01_1.jpg",
+        "tag": "CAHN THUA KASHIWA 0-5",
+        "pos": "center 22%"
+      },
+      {
+        "file": "outputs/02.12.2026/images/Tin_03_1.jpg",
+        "tag": "NỮ TP.HCM LẬP CÚ ĂN BA",
+        "pos": "center 20%"
+      },
+      {
+        "file": "outputs/02.12.2026/images/Tin_12_1.jpg",
+        "tag": "MAN UTD SA THẢI WILCOX",
+        "pos": "center 20%"
+      }
+    ],
+    "obj_pos": "center 20%",
+    "filter": "contrast(1.06) saturate(1.1)"
+  },
+  {
+    "suffix": "C",
+    "style": "clash_diagonal",
+    "badge": "TÂM ĐIỂM 02.12.2026",
+    "kicker": "CÚP C1 CHÂU Á • NGOẠI HẠNG ANH",
+    "headline": "CAHN THẢM BẠI 0-5<br>BIẾN ĐỘNG TẠI MAN UTD",
+    "subtitle": "Hoàng Văn Toản thẻ đỏ phút 21 • Jason Wilcox rời ghế giữa bão khủng hoảng",
+    "footer_tag": "TIN NÓNG • 02.12",
+    "image_file": "outputs/02.12.2026/images/Tin_01_1.jpg",
+    "right_image": "outputs/02.12.2026/images/Tin_12_1.jpg",
+    "left_pos": "center 20%",
+    "right_pos": "center 20%",
+    "obj_pos": "center 20%",
+    "filter": "contrast(1.06) saturate(1.08)"
+  }
+]
