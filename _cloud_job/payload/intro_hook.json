@@ -1,0 +1,63 @@
+{
+  "id": 0,
+  "art_id": "intro_00",
+  "group": "TÂM ĐIỂM THỂ THAO 03.12.2026",
+  "title": "",
+  "summary": "Bóng đá Anh và Tây Ban Nha vừa trải qua một đêm bùng nổ cảm xúc đến tận những giây bù giờ cuối cùng. Tại sân cỏ Ngoại hạng Anh, một ông lớn tiếp tục lún sâu vào vũng lầy khủng hoảng, trong khi hai kịch bản lội ngược dòng nghẹt thở làm đảo lộn cuộc đua đầu bảng lẫn nhóm cuối. Ở đấu trường châu Á, các đại diện Việt Nam nhận tin kém vui, còn làng cầu lông thế giới đối mặt nguy cơ tẩy chay giải đồng đội danh giá. Chuyện gì đã thực sự diễn ra, mời quý vị cùng đi ngay vào từng diễn biến chi tiết.",
+  "total_images": 5,
+  "hide_date_chip": false,
+  "source": "Thanh Niên / VnExpress / Tuổi Trẻ / Dân Trí / BBC Sport / Sky Sports / The Guardian",
+  "news_source": "VIỆT NAM & THẾ GIỚI",
+  "credit": "ĐIỂM ĐỌC TỔNG HỢP",
+  "voice": "Song giọng Nữ & Nam",
+  "voice_gender": "mixed",
+  "voice_preset": "mixed",
+  "audio_path": "/Users/phamminhtrieu/Library/CloudStorage/GoogleDrive-pmtrieu.iweb@gmail.com/Drive của tôi/2026/Agent/DD-The-thao/outputs/03.12.2026/audio/audio_intro.wav",
+  "audio_title": "",
+  "image_path": "/Users/phamminhtrieu/Library/CloudStorage/GoogleDrive-pmtrieu.iweb@gmail.com/Drive của tôi/2026/Agent/DD-The-thao/outputs/03.12.2026/images/Tin_00_1.jpg",
+  "hide_title": true,
+  "voice_segments": [
+    {
+      "voice_preset": "secondary",
+      "text": "Bóng đá Anh và Tây Ban Nha vừa trải qua một đêm bùng nổ cảm xúc đến tận những giây bù giờ cuối cùng."
+    },
+    {
+      "voice_preset": "primary",
+      "text": "Tại sân cỏ Ngoại hạng Anh, một ông lớn tiếp tục lún sâu vào vũng lầy khủng hoảng, trong khi hai kịch bản lội ngược dòng nghẹt thở làm đảo lộn cuộc đua đầu bảng lẫn nhóm cuối."
+    },
+    {
+      "voice_preset": "secondary",
+      "text": "Ở đấu trường châu Á, các đại diện Việt Nam nhận tin kém vui, còn làng cầu lông thế giới đối mặt nguy cơ tẩy chay giải đồng đội danh giá."
+    },
+    {
+      "voice_preset": "primary",
+      "text": "Chuyện gì đã thực sự diễn ra, mời quý vị cùng đi ngay vào từng diễn biến chi tiết.",
+      "pre_pause_sec": 0.35,
+      "is_bridge": true
+    }
+  ],
+  "stat_badges": {
+    "1": {
+      "label": "BẢN TIN NGÀY 03.12",
+      "value": "ĐÊM ĐẠI CHIẾN BÙNG NỔ"
+    },
+    "2": {
+      "label": "NGOẠI HẠNG ANH & LA LIGA",
+      "value": "KHỦNG HOẢNG KÉO DÀI • NGƯỢC DÒNG PHÚT BÙ"
+    },
+    "3": {
+      "label": "VIỆT NAM & ĐA MÔN",
+      "value": "THỬ THÁCH CHÂU Á • DẬY SÓNG CẦU LÔNG"
+    }
+  },
+  "image_1": "/Users/phamminhtrieu/Library/CloudStorage/GoogleDrive-pmtrieu.iweb@gmail.com/Drive của tôi/2026/Agent/DD-The-thao/outputs/03.12.2026/images/Tin_00_1.jpg",
+  "image_2": "/Users/phamminhtrieu/Library/CloudStorage/GoogleDrive-pmtrieu.iweb@gmail.com/Drive của tôi/2026/Agent/DD-The-thao/outputs/03.12.2026/images/Tin_00_2.jpg",
+  "image_3": "/Users/phamminhtrieu/Library/CloudStorage/GoogleDrive-pmtrieu.iweb@gmail.com/Drive của tôi/2026/Agent/DD-The-thao/outputs/03.12.2026/images/Tin_00_3.jpg",
+  "image_4": "/Users/phamminhtrieu/Library/CloudStorage/GoogleDrive-pmtrieu.iweb@gmail.com/Drive của tôi/2026/Agent/DD-The-thao/outputs/03.12.2026/images/Tin_00_4.jpg",
+  "image_5": "/Users/phamminhtrieu/Library/CloudStorage/GoogleDrive-pmtrieu.iweb@gmail.com/Drive của tôi/2026/Agent/DD-The-thao/outputs/03.12.2026/images/Tin_00_5.jpg",
+  "post_pause_sec": 0.75,
+  "intro_mode": "coverflow_3d",
+  "open_loop": true,
+  "duration": 22.35,
+  "audio_duration": 22.35
+}
