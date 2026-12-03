@@ -54,7 +54,7 @@ from diemdoc import paths
 from diemdoc.audio import apply_voice_standard, build_sfx_track, measure_loudness, two_pass_loudnorm
 from diemdoc.intro_bridge import DEFAULT_INTRO_POST_PAUSE_SEC, clamp_intro_pause_sec, ensure_intro_bridge
 from diemdoc.log import banner, die, log, ok, step, warn
-from diemdoc.publisher import load_voice_preset, render_thumbnail_9x16, write_mota_9x16
+from diemdoc.publisher import load_voice_preset, render_thumbnail_9x16, write_mota_16x9, write_mota_9x16
 from diemdoc.short_batch import (
     ShortDayContext,
     build_and_publish_short,
@@ -65,7 +65,7 @@ from diemdoc.short_batch import (
 )
 from diemdoc.short_outro import append_short_outro
 from diemdoc.tts_text import prepare
-from m3_voice import render_chunk_vitts, trim_segment_silence
+from m3_voice import DEFAULT_MAX_WORDS_PER_CHUNK, render_chunk_vitts, trim_segment_silence
 from m8_news_bridge import compute_daily_plan, compute_pan_params, export_bridge_project, interpolate_sentence_words
 from renderer import _has_videotoolbox, render_html_engine
 
@@ -110,8 +110,8 @@ def _stage_day_dir(job_dir: Path, manifest: Dict[str, Any]) -> Path:
                 shutil.copytree(item, dest)
             else:
                 shutil.copy2(item, dest)
-    # Sửa đường dẫn tuyệt đối của Mac trong thethao.json / intro_hook.json
-    for jf in ("thethao.json", "intro_hook.json"):
+    # Sửa đường dẫn tuyệt đối của Mac trong các file JSON cấu hình
+    for jf in ("thethao.json", "intro_hook.json", "documentary_spec.json", "thumbnails_plan.json"):
         jp = day_dir / jf
         if jp.exists():
             data = json.loads(jp.read_text(encoding="utf-8"))
@@ -1048,6 +1048,437 @@ def run_digest_short_cloud(day_dir: Path, day_str: str, final_out_dir: Path) -> 
     ok(f"HOÀN TẤT CLOUD DIGEST SHORT -> {out_video.name} | Dur={v_dur:.2f}s | Drift={drift_ms:.2f}ms | I={stats.get('input_i')} LUFS | TP={stats.get('input_tp')} dBTP | Outro={chosen_outro.name if chosen_outro else 'None'}")
 
 
+# ==============================================================================
+# 4. DOCUMENTARY LONG (16:9 CHUYÊN ĐỀ DỮ LIỆU) — SHARD & COMPOSE
+# ==============================================================================
+
+def _build_documentary_scene_project(
+    sc: Dict[str, Any],
+    day_dir: Path,
+    b_dir: Path,
+    model: Any,
+    male_preset: Dict[str, Any],
+    female_preset: Dict[str, Any],
+    tts_cache_dir: Path,
+) -> Tuple[Path, float, List[Dict[str, Any]]]:
+    """Tổng hợp audio song giọng + gán timing chuẩn từng beat cho 1 chương tài liệu 16:9."""
+    segments = sc.get("segments") or []
+    if not segments:
+        die(f"Scene {sc.get('scene_id')} thiếu segments!")
+
+    combined = AudioSegment.silent(duration=0, frame_rate=44100).set_channels(2)
+    seg_timings: List[Dict[str, Any]] = []
+    all_karaoke: List[Dict[str, Any]] = []
+
+    for s_idx, seg_spec in enumerate(segments):
+        spk = seg_spec.get("speaker", "primary")
+        preset = male_preset if spk == "primary" else female_preset
+        text = str(seg_spec.get("text") or "").strip()
+        if not text:
+            continue
+
+        seg_audio = _synth_text_chunks(model, text, preset, tts_cache_dir).set_frame_rate(44100).set_channels(2)
+        seg_audio = apply_voice_standard(trim_segment_silence(seg_audio).set_frame_rate(44100).set_channels(2))
+
+        seg_start = len(combined) / 1000.0
+        combined += seg_audio
+        seg_end = len(combined) / 1000.0
+        seg_dur = max(0.1, seg_end - seg_start)
+
+        seg_timings.append({
+            "idx": s_idx,
+            "beat": seg_spec.get("beat"),
+            "start": round(seg_start, 3),
+            "end": round(seg_end, 3),
+            "speaker": spk,
+        })
+
+        # Tạo chunk Karaoke 10-11 từ để hiển thị sắc nét dạng tài liệu 16:9
+        words = interpolate_sentence_words(text, seg_start, seg_dur)
+        for wi in range(0, len(words), 11):
+            w_slice = words[wi : wi + 11]
+            if w_slice:
+                all_karaoke.append({
+                    "start": w_slice[0]["start"],
+                    "end": w_slice[-1]["end"],
+                    "speaker": spk,
+                    "text": " ".join(w["word"] for w in w_slice),
+                    "words": w_slice,
+                })
+
+        is_last = (s_idx == len(segments) - 1)
+        default_pause = 0.55 if is_last else 0.34
+        pause_sec = float(seg_spec.get("pause_after_sec", default_pause))
+        pause_ms = max(0, int(round(pause_sec * 1000)))
+        if pause_ms > 0:
+            combined += AudioSegment.silent(duration=pause_ms, frame_rate=44100).set_channels(2)
+
+    audio_dir = day_dir / "audio"
+    audio_dir.mkdir(parents=True, exist_ok=True)
+    sc_id = int(sc["scene_id"])
+    wav_out = audio_dir / f"doc_scene_{sc_id:02d}.wav"
+    combined.export(str(wav_out), format="wav")
+    scene_dur = round(len(combined) / 1000.0, 3)
+
+    # Quy đổi timing cho từng visual beat dựa trên `segment.beat` (hoặc chia đều nếu không gán)
+    raw_beats = [dict(b) for b in (sc.get("beats") or [])]
+    n_beats = len(raw_beats)
+    if n_beats == 0:
+        die(f"Scene {sc_id} không có beats!")
+
+    beat_starts: List[float] = []
+    for bi in range(n_beats):
+        matched = [st for st in seg_timings if st.get("beat") == bi]
+        if matched:
+            beat_starts.append(matched[0]["start"])
+        elif bi == 0:
+            beat_starts.append(0.0)
+        else:
+            beat_starts.append(round((bi / n_beats) * scene_dur, 3))
+    if beat_starts:
+        beat_starts[0] = 0.0
+    for bi in range(1, n_beats):
+        if beat_starts[bi] <= beat_starts[bi - 1] + 0.5:
+            beat_starts[bi] = round(min(scene_dur - 0.5 * (n_beats - bi), beat_starts[bi - 1] + 2.0), 3)
+
+    sfx_events: List[Dict[str, Any]] = []
+    for bi, b in enumerate(raw_beats):
+        b_st = beat_starts[bi]
+        b_en = beat_starts[bi + 1] if (bi + 1) < n_beats else scene_dur
+        b["start"] = round(b_st, 3)
+        b["end"] = round(b_en, 3)
+        if b.get("sfx"):
+            sfx_events.append({"sfx": b["sfx"], "time": round(b_st + 0.08, 3), "volume": 0.25})
+        elif bi > 0:
+            sfx_events.append({"sfx": "whoosh_cinematic_short.mp3", "time": round(b_st, 3), "volume": 0.18})
+
+    tl_obj = {
+        "schema_version": "1.0.0",
+        "format": "long",
+        "template": "long_documentary_dataviz.html",
+        "dimensions": [1920, 1080],
+        "fps": 30,
+        "output_filename": f"doc_scene_{sc_id:02d}.mp4",
+        "total_duration": scene_dur,
+        "audio_path": str(wav_out),
+        "chapter_title": sc.get("chapter_title", f"CHƯƠNG {sc_id:02d}"),
+        "chapter_tag": sc.get("chapter_tag", "HỒ SƠ DỮ LIỆU"),
+        "beats": raw_beats,
+        "sfx_events": sfx_events,
+    }
+    b_dir.mkdir(parents=True, exist_ok=True)
+    (b_dir / "video_timeline.json").write_text(json.dumps(tl_obj, ensure_ascii=False, indent=2), encoding="utf-8")
+    (b_dir / "word_timestamps.json").write_text(json.dumps({"karaoke_chunks": all_karaoke}, ensure_ascii=False, indent=2), encoding="utf-8")
+    return wav_out, scene_dur, sfx_events
+
+
+def run_documentary_long_shard(
+    day_dir: Path, day_str: str, shard_index: int, total_shards: int, out_dir: Path, workers: int = 2
+) -> None:
+    from vieneu import Vieneu
+
+    spec_p = day_dir / "documentary_spec.json"
+    if not spec_p.exists():
+        die(f"Không tìm thấy documentary_spec.json trong {day_dir}")
+    spec = json.loads(spec_p.read_text(encoding="utf-8"))
+    scenes = spec.get("scenes") or []
+    my_scenes = [sc for i, sc in enumerate(scenes) if i % total_shards == shard_index]
+
+    banner(
+        f"CLOUD DOCUMENTARY SHARD {shard_index + 1}/{total_shards} — {day_str}",
+        f"Số chương xử lý: {len(my_scenes)} | Workers={workers}",
+    )
+
+    tag = day_str.replace(".", "_")
+    work_root = Path(paths.WORK) / f"cloud_doc_{tag}_s{shard_index}"
+    tts_cache_dir = Path(paths.WORK) / f"tts_cache_doc_{tag}"
+    bridges_dir = work_root / "bridges"
+    tts_cache_dir.mkdir(parents=True, exist_ok=True)
+    bridges_dir.mkdir(parents=True, exist_ok=True)
+
+    male_preset = load_voice_preset("primary")
+    female_preset = load_voice_preset("secondary")
+    model = Vieneu(mode="v3turbo")
+
+    render_jobs: List[Tuple[int, str, Path, Path, float, List[Dict[str, Any]]]] = []
+    for sc in my_scenes:
+        sc_id = int(sc["scene_id"])
+        b_dir = bridges_dir / f"scene_{sc_id:02d}"
+        step(f"[Shard {shard_index}] Tổng hợp ViTTS cho Scene #{sc_id:02d}: {sc.get('chapter_title')}...")
+        wav_p, sc_dur, sfx_ev = _build_documentary_scene_project(
+            sc, day_dir, b_dir, model, male_preset, female_preset, tts_cache_dir
+        )
+        ok(f"[Shard {shard_index}] Scene #{sc_id:02d} audio = {sc_dur:.2f}s")
+        render_jobs.append((sc_id, sc.get("chapter_title", f"Scene {sc_id}"), b_dir, wav_p, sc_dur, sfx_ev))
+
+    def _render_doc_job(job: Tuple[int, str, Path, Path, float, List[Dict[str, Any]]]) -> Dict[str, Any]:
+        sc_id, title, b_dir, wav_p, sc_dur, sfx_ev = job
+        step(f"[Shard {shard_index}] Render HTML DataViz Scene #{sc_id:02d} ({title})...")
+        mp4 = render_html_engine(
+            project_dir=str(b_dir),
+            template="long_documentary_dataviz.html",
+            scene_number=None,
+            fps=30,
+            preview=False,
+            use_cache=False,
+            force=True,
+            format_override="long",
+            video_only_output=True,
+            jpeg_quality=88,
+            hw_encode=True,
+        )
+        if not mp4 or not os.path.exists(mp4):
+            die(f"Render thất bại cho Scene #{sc_id:02d}")
+        shard_chunks = out_dir / "chunks"
+        shard_audio = out_dir / "audio"
+        shard_chunks.mkdir(parents=True, exist_ok=True)
+        shard_audio.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(mp4, shard_chunks / f"chunk_{sc_id:02d}.mp4")
+        shutil.copy2(wav_p, shard_audio / wav_p.name)
+        return {
+            "id": sc_id,
+            "chunk_mp4": f"chunks/chunk_{sc_id:02d}.mp4",
+            "audio_wav": f"audio/{wav_p.name}",
+            "duration": sc_dur,
+            "sfx_events": sfx_ev,
+        }
+
+    results: List[Dict[str, Any]] = []
+    with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, workers)) as ex:
+        for res in ex.map(_render_doc_job, render_jobs):
+            results.append(res)
+
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / f"shard_{shard_index:02d}.json").write_text(
+        json.dumps({"shard_index": shard_index, "items": results}, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+    ok(f"HOÀN TẤT DOCUMENTARY SHARD {shard_index}: {len(results)} scenes")
+
+
+def run_documentary_long_compose(day_dir: Path, day_str: str, shards_root: Path, final_out_dir: Path) -> None:
+    banner(f"CLOUD COMPOSE DOCUMENTARY 16:9 — {day_str}")
+    spec_p = day_dir / "documentary_spec.json"
+    spec = json.loads(spec_p.read_text(encoding="utf-8"))
+    scenes = spec.get("scenes") or []
+
+    tag = day_str.replace(".", "_")
+    work_root = Path(paths.WORK) / f"cloud_doc_compose_{tag}"
+    chunks_dir = work_root / "chunks"
+    chunks_dir.mkdir(parents=True, exist_ok=True)
+    audio_dir = day_dir / "audio"
+    audio_dir.mkdir(parents=True, exist_ok=True)
+
+    shard_records: Dict[int, Tuple[Path, Path, List[Dict[str, Any]], float]] = {}
+    for sf in sorted(shards_root.rglob("shard_*.json")):
+        s_base = sf.parent
+        s_data = json.loads(sf.read_text(encoding="utf-8"))
+        for rec in s_data.get("items", []):
+            sc_id = int(rec["id"])
+            c_mp4 = s_base / rec["chunk_mp4"]
+            a_wav = s_base / rec["audio_wav"]
+            shutil.copy2(a_wav, audio_dir / a_wav.name)
+            shard_records[sc_id] = (c_mp4, audio_dir / a_wav.name, rec.get("sfx_events") or [], float(rec.get("duration", 0.0)))
+
+    target_timescale = "15360"
+    use_hw = _has_videotoolbox()
+    v_enc_args = ["-c:v", "h264_videotoolbox", "-b:v", "2600k", "-maxrate", "3600k", "-bufsize", "5400k", "-pix_fmt", "yuv420p"] if use_hw else [
+        "-c:v", "libx264", "-preset", "fast", "-crf", "20", "-maxrate", "3600k", "-bufsize", "5400k", "-pix_fmt", "yuv420p"
+    ]
+
+    mid_vid_parts: List[Path] = []
+    mid_aud_parts: List[Path] = []
+    mid_sfx_events: List[Dict[str, Any]] = []
+    chapters: List[Dict[str, Any]] = []
+    mid_t = 0.0
+
+    for sc in scenes:
+        sc_id = int(sc["scene_id"])
+        if sc_id not in shard_records:
+            die(f"Thiếu shard Scene #{sc_id:02d}!")
+        mp4_p, wav_p, sfx_ev, _ = shard_records[sc_id]
+        v_out = chunks_dir / f"seg_{sc_id:02d}_v.mp4"
+        a_out = chunks_dir / f"seg_{sc_id:02d}_a.wav"
+        _run_ffmpeg(
+            ["ffmpeg", "-y", "-i", str(mp4_p), "-an", "-c:v", "copy", "-video_track_timescale", target_timescale, str(v_out)],
+            f"Lỗi tách video chunk {sc_id}",
+        )
+        vd = _probe_dur(str(v_out), "v:0")
+        _run_ffmpeg(
+            [
+                "ffmpeg", "-y", "-i", str(wav_p),
+                "-af", f"aresample=44100,aformat=channel_layouts=stereo,apad,atrim=0:{vd:.6f}",
+                "-ac", "2", "-ar", "44100", "-c:a", "pcm_s16le", str(a_out),
+            ],
+            f"Lỗi chuẩn hóa audio chunk {sc_id}",
+        )
+        for ev in sfx_ev:
+            ev_t = float(ev.get("time", 0.0))
+            if 0.0 <= ev_t < vd - 0.1:
+                mid_sfx_events.append({
+                    "file": ev.get("sfx") or ev.get("file") or "whoosh_cinematic_short.mp3",
+                    "time": round(mid_t + ev_t, 3),
+                    "type": "card",
+                })
+        mm, ss = divmod(int(round(mid_t)), 60)
+        chapters.append({"time": f"{mm:02d}:{ss:02d}", "seconds": round(mid_t, 3), "label": sc.get("chapter_label") or sc.get("chapter_title")})
+        mid_vid_parts.append(v_out)
+        mid_aud_parts.append(a_out)
+        mid_t += vd
+
+    # Tùy chọn ghép Outro cuối video (Cold Open không ghép Intro.mp4 đầu video)
+    outro_pair = None
+    outro_bumper = ROOT / "logo" / "Outro.mp4"
+    if spec.get("append_outro", True) and outro_bumper.exists():
+        ov = chunks_dir / "999_outro_v.mp4"
+        oa = chunks_dir / "999_outro_a.wav"
+        _run_ffmpeg(
+            [
+                "ffmpeg", "-y", "-i", str(outro_bumper), "-an",
+                "-vf", "scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2,fps=30,format=yuv420p",
+                *v_enc_args, "-r", "30", "-video_track_timescale", target_timescale, str(ov),
+            ],
+            "Lỗi tách Outro",
+        )
+        od = _probe_dur(str(ov), "v:0")
+        _run_ffmpeg(
+            [
+                "ffmpeg", "-y", "-i", str(outro_bumper), "-vn",
+                "-af", f"aresample=44100,aformat=channel_layouts=stereo,loudnorm=I=-14.0:TP=-1.5:LRA=11.0,apad,atrim=0:{od:.6f}",
+                "-ac", "2", "-ar", "44100", "-c:a", "pcm_s16le", str(oa),
+            ],
+            "Lỗi tách audio Outro",
+        )
+        outro_pair = (ov, oa)
+
+    all_vid_parts = mid_vid_parts + ([outro_pair[0]] if outro_pair else [])
+    v_list = chunks_dir / "v_concat.txt"
+    a_mid_list = chunks_dir / "a_mid_concat.txt"
+    _write_concat_list(all_vid_parts, v_list)
+    _write_concat_list(mid_aud_parts, a_mid_list)
+
+    master_v = work_root / "master_video.mp4"
+    mid_voice = work_root / "mid_voice.wav"
+    _run_ffmpeg(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(v_list), "-c", "copy", str(master_v)], "Lỗi concat video")
+    _run_ffmpeg(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(a_mid_list), "-c:a", "pcm_s16le", str(mid_voice)], "Lỗi concat audio")
+
+    bgm_name = spec.get("bgm", "bgm_editorial_4_investigative.mp3")
+    bgm_path = ROOT / "assets" / "bgm" / bgm_name
+    if not bgm_path.exists():
+        bgm_path = ROOT / "assets" / "bgm" / "bgm_editorial_2_momentum.mp3"
+    sfx_wav_path, _ = build_sfx_track(mid_sfx_events, mid_t, str(work_root / "mid_sfx.wav"))
+    mid_premix = work_root / "mid_premix.wav"
+    fade_out_st = max(0.0, mid_t - 2.5)
+    if sfx_wav_path and os.path.exists(sfx_wav_path):
+        _run_ffmpeg(
+            [
+                "ffmpeg", "-y", "-i", str(mid_voice), "-stream_loop", "-1", "-i", str(bgm_path), "-i", str(sfx_wav_path),
+                "-filter_complex", (
+                    f"[1:a]aresample=44100,aformat=channel_layouts=stereo,volume=0.055,"
+                    f"afade=t=in:st=0:d=1.2,afade=t=out:st={fade_out_st:.6f}:d=2.5,atrim=0:{mid_t:.6f}[bg];"
+                    f"[2:a]aresample=44100,aformat=channel_layouts=stereo,volume=0.36,atrim=0:{mid_t:.6f}[sx];"
+                    f"[0:a]aresample=44100,aformat=channel_layouts=stereo[fg];"
+                    f"[fg][bg][sx]amix=inputs=3:duration=first:normalize=0,atrim=0:{mid_t:.6f}[m]"
+                ),
+                "-map", "[m]", "-ac", "2", "-ar", "44100", "-c:a", "pcm_s16le", str(mid_premix),
+            ],
+            "Lỗi trộn BGM + SFX",
+        )
+    else:
+        _run_ffmpeg(
+            [
+                "ffmpeg", "-y", "-i", str(mid_voice), "-stream_loop", "-1", "-i", str(bgm_path),
+                "-filter_complex", (
+                    f"[1:a]aresample=44100,aformat=channel_layouts=stereo,volume=0.055,"
+                    f"afade=t=in:st=0:d=1.2,afade=t=out:st={fade_out_st:.6f}:d=2.5,atrim=0:{mid_t:.6f}[bg];"
+                    f"[0:a]aresample=44100,aformat=channel_layouts=stereo[fg];"
+                    f"[fg][bg]amix=inputs=2:duration=first:normalize=0,atrim=0:{mid_t:.6f}[m]"
+                ),
+                "-map", "[m]", "-ac", "2", "-ar", "44100", "-c:a", "pcm_s16le", str(mid_premix),
+            ],
+            "Lỗi trộn BGM",
+        )
+
+    mid_ln = work_root / "mid_loudnorm.wav"
+    if not two_pass_loudnorm(str(mid_premix), str(mid_ln), target_i=-14.0, target_tp=-1.5, target_lra=11.0):
+        shutil.copy2(mid_premix, mid_ln)
+    mid_exact = work_root / "mid_exact.wav"
+    _run_ffmpeg(
+        ["ffmpeg", "-y", "-i", str(mid_ln), "-af", f"aresample=44100,aformat=channel_layouts=stereo,apad,atrim=0:{mid_t:.6f}", "-ac", "2", "-ar", "44100", "-c:a", "pcm_s16le", str(mid_exact)],
+        "Lỗi căn audio thân",
+    )
+
+    all_aud_parts = [mid_exact] + ([outro_pair[1]] if outro_pair else [])
+    a_full_list = chunks_dir / "a_full_concat.txt"
+    _write_concat_list(all_aud_parts, a_full_list)
+    full_master_wav = work_root / "full_master.wav"
+    _run_ffmpeg(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(a_full_list), "-c", "copy", str(full_master_wav)], "Lỗi ghép master audio")
+
+    total_v = _probe_dur(str(master_v), "v:0")
+    out_name = spec.get("out_video_name", f"Chuyen-De-{tag}.mp4")
+    out_mp4 = day_dir / out_name
+    tmp_out = work_root / f"{out_name}.tmp.mp4"
+    _run_ffmpeg(
+        [
+            "ffmpeg", "-y", "-i", str(master_v), "-i", str(full_master_wav),
+            "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy",
+            "-af", f"apad,atrim=0:{total_v:.6f}",
+            "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-ac", "2",
+            "-t", f"{total_v:.6f}", "-movflags", "+faststart", str(tmp_out),
+        ],
+        "Lỗi xuất MP4",
+    )
+    shutil.copy2(tmp_out, out_mp4)
+
+    preview_dir = day_dir / "_preview_v2"
+    preview_dir.mkdir(parents=True, exist_ok=True)
+    (preview_dir / "documentary_chapters.json").write_text(
+        json.dumps({"day": day_str, "total_content_end_sec": round(mid_t, 3), "chapters": chapters}, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+
+    if (day_dir / "thumbnails_plan.json").exists():
+        try:
+            rel_out_arg = os.path.relpath(str(day_dir), str(ROOT / "outputs"))
+            render_thumbnails(rel_out_arg)
+        except Exception as e:
+            warn(f"Không thể render thumbnails_plan.json: {e}")
+
+    seo = spec.get("seo") or {}
+    if seo.get("titles_abc"):
+        write_mota_16x9(
+            out_path=day_dir / "mota.txt",
+            titles_abc=seo["titles_abc"],
+            chapters=[(c["time"], c["label"]) for c in chapters],
+            video_type="thematic_long",
+            intro_paragraphs=seo.get("intro_paragraphs"),
+            highlight_bullets=seo.get("highlight_bullets"),
+            sources_line=seo.get("sources_line"),
+            hashtags=seo.get("hashtags"),
+            day_str="",
+        )
+
+    final_out_dir.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(out_mp4, final_out_dir / out_mp4.name)
+    for f_name in ("documentary_spec.json", "thumbnail.jpg", "thumbnail_A.jpg", "thumbnail_B.jpg", "thumbnail_C.jpg", "mota.txt"):
+        fp = day_dir / f_name
+        if fp.exists():
+            shutil.copy2(fp, final_out_dir / f_name)
+    for sub in ("audio", "_preview_v2"):
+        sp = day_dir / sub
+        if sp.exists():
+            dest_sub = final_out_dir / sub
+            if dest_sub.exists():
+                shutil.rmtree(dest_sub)
+            shutil.copytree(sp, dest_sub)
+
+    vd_final = _probe_dur(str(out_mp4), "v:0")
+    ad_final = _probe_dur(str(out_mp4), "a:0")
+    drift_ms = abs(vd_final - ad_final) * 1000.0
+    final_stats = measure_loudness(str(out_mp4)) or {}
+    ok(f"HOÀN TẤT DOCUMENTARY 16:9 -> {out_mp4.name} | Dur={vd_final:.2f}s | Drift={drift_ms:.2f}ms | I={final_stats.get('input_i')} LUFS | TP={final_stats.get('input_tp')} dBTP")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Cloud Worker cho GitHub Actions (DD-The-thao)")
     parser.add_argument("--job-dir", default="_cloud_job", help="Thư mục chứa job_manifest.json và payload/")
@@ -1094,6 +1525,11 @@ def main() -> None:
                     dest = out_dir / rel
                     dest.parent.mkdir(parents=True, exist_ok=True)
                     shutil.copy2(item, dest)
+    elif mode == "documentary_long":
+        if args.role == "shard":
+            run_documentary_long_shard(day_dir, day_str, args.shard_index, args.total_shards, out_dir, workers=args.workers)
+        else:
+            run_documentary_long_compose(day_dir, day_str, Path(args.shards_dir).resolve(), out_dir)
     else:
         die(f"Chế độ mode không hợp lệ: {mode}")
 

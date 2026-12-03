@@ -184,6 +184,7 @@ def stage_job_payload(day_str: str, mode: str, is_orther: bool) -> Tuple[Path, D
         "manual_overrides.json",
         "shorts_spec.json",
         "digest_specs.json",
+        "documentary_spec.json",
     ):
         src = day_dir / jf
         if src.exists():
@@ -437,10 +438,10 @@ def main() -> None:
     parser.add_argument("--init-repo", action="store_true", help="Khởi tạo & đồng bộ bộ khung Engine lên GitHub Repo")
     parser.add_argument("--cleanup-only", action="store_true", help="Xóa sạch dữ liệu trong _cloud_job/ trên GitHub")
     parser.add_argument("--day", help="Ngày sản xuất định dạng DD.MM.YYYY (VD: 20.11.2026)")
-    parser.add_argument("--mode", choices=["daily_long", "short_batch", "digest_short"], default="daily_long",
-                        help="Loại video cần xử lý trên GitHub (daily_long | short_batch | digest_short)")
+    parser.add_argument("--mode", choices=["daily_long", "short_batch", "digest_short", "documentary_long"], default="daily_long",
+                        help="Loại video cần xử lý trên GitHub (daily_long | short_batch | digest_short | documentary_long)")
     parser.add_argument("--orther", action="store_true", help="Dùng thư mục outputs/Orther/<DD.MM.YYYY>/ (cho video Shorts/chuyên đề lẻ)")
-    parser.add_argument("--shards", type=int, default=0, help="Số máy ảo GitHub chạy song song (mặc định: 8 cho daily_long, 3 cho short_batch, 1 cho digest_short)")
+    parser.add_argument("--shards", type=int, default=0, help="Số máy ảo GitHub chạy song song (mặc định: 8 cho daily_long, 4 cho documentary_long, 3 cho short_batch, 1 cho digest_short)")
     parser.add_argument("--workers", type=int, default=2, help="Số luồng Playwright trên mỗi máy ảo GitHub (mặc định: 2)")
     parser.add_argument("--skip-qa", action="store_true", help="Bỏ qua bước kiểm tra qa_precheck.py trên máy trước khi gửi")
     parser.add_argument("--skip-extras", action="store_true", help="Chỉ tải Thumbnail/Mô tả và Video chính (.mp4), bỏ qua tải file âm thanh thô (.wav)")
@@ -472,6 +473,8 @@ def main() -> None:
     if shards <= 0:
         if args.mode == "daily_long":
             shards = int(cfg.get("default_shards_daily", 8))
+        elif args.mode == "documentary_long":
+            shards = 4
         elif args.mode == "short_batch":
             shards = int(cfg.get("default_shards_short", 3))
         else:
