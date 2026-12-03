@@ -197,9 +197,38 @@
     inset: 0;
     width: 100%;
     height: 100%;
-    object-fit: cover;
     opacity: 0;
+    overflow: hidden;
     transform-origin: center center;
+    background: #070B14;
+  }
+  .montage-slide-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform-origin: center center;
+  }
+  .montage-slide-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: blur(26px) brightness(0.42) saturate(1.1);
+    transform: scale(1.16);
+    z-index: 1;
+  }
+  .montage-slide-fg {
+    position: relative;
+    z-index: 2;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain !important;
+    transform-origin: center center;
+    filter: drop-shadow(0 18px 44px rgba(0, 0, 0, 0.72));
   }
   .montage-bars {
     position: absolute;
@@ -232,6 +261,7 @@
     right: 64px;
     bottom: 148px;
     z-index: 25;
+    overflow: hidden;
   }
 
   .beat-layer {
@@ -339,7 +369,7 @@
     border: 1px solid var(--border-subtle);
     background: #0A101E;
   }
-  .archival-wrap img {
+  .archival-wrap > img {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -350,8 +380,9 @@
   .archival-vignette {
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(7, 11, 20, 0.0) 0%, rgba(7, 11, 20, 0.0) 56%, rgba(7, 11, 20, 0.84) 100%);
+    background: linear-gradient(180deg, rgba(7, 11, 20, 0.0) 0%, rgba(7, 11, 20, 0.0) 58%, rgba(7, 11, 20, 0.84) 100%);
     pointer-events: none;
+    z-index: 4;
   }
   .archival-panel {
     position: absolute;
@@ -363,6 +394,7 @@
     background: rgba(7, 11, 20, 0.72);
     border: 1px solid rgba(148, 163, 184, 0.22);
     backdrop-filter: blur(8px);
+    transform-origin: left bottom;
     z-index: 5;
   }
   .archival-kicker {
@@ -1133,6 +1165,8 @@
   const beats = Array.isArray(DATA.beats) ? DATA.beats : [];
   const chunks = Array.isArray(WORDS.karaoke_chunks) ? WORDS.karaoke_chunks : [];
   const totalDur = Math.max(0.1, Number(DATA.total_duration || 10));
+  const mScene = String(DATA.output_filename || '').match(/(\d+)/);
+  const SCENE_SEED = mScene ? parseInt(mScene[1], 10) : 0;
 
   const esc = (s) => String(s == null ? '' : s)
     .replace(/&/g, '&amp;').replace(/</g, '&lt;')
@@ -1170,34 +1204,96 @@
 
   function buildMontageHTML(beat, defaultPos = 'center 20%') {
     const slides = getSlides(beat);
-    const imgsHtml = slides.map((sl, si) => `
-      <img class="montage-slide" data-slide="${si}" src="${esc(sl.image)}" style="object-position:${esc(sl.obj_pos || defaultPos)}; opacity:${si === 0 ? 1 : 0}" alt="">`).join('');
+    const imgsHtml = slides.map((sl, si) => {
+      const inner = sl.is_portrait
+        ? `<img class="montage-slide-bg" src="${esc(sl.image)}" alt="">
+           <img class="montage-slide-fg" data-zoom="1" src="${esc(sl.image)}" style="object-position:${esc(sl.obj_pos || 'center 18%')}" alt="">`
+        : `<img class="montage-slide-img" data-zoom="1" src="${esc(sl.image)}" style="object-position:${esc(sl.obj_pos || defaultPos)}" alt="">`;
+      return `<div class="montage-slide" data-slide="${si}" style="opacity:${si === 0 ? 1 : 0}">${inner}</div>`;
+    }).join('');
     const barsHtml = slides.length > 1
       ? `<div class="montage-bars">${slides.map((_, si) => `<div class="montage-seg"><div class="montage-seg-fill" data-seg="${si}"></div></div>`).join('')}</div>`
       : '';
     return `<div class="montage-frame">${imgsHtml}${barsHtml}</div>`;
   }
 
-  function updateMontage(el, beat, p) {
+  function updateMontage(el, beat, p, beatIdx = 0) {
     const slides = getSlides(beat);
     if (!slides.length) return beat.credit || '';
     const n = slides.length;
     const rawIdx = p * n;
     const activeIdx = Math.min(n - 1, Math.floor(rawIdx));
     const localP = clamp(rawIdx - activeIdx, 0, 1);
-    const fadeP = easeOutCubic(clamp(localP / 0.08, 0, 1));
+    const transDur = 0.14;
+    const inTrans = activeIdx > 0 && localP < transDur;
+    const trP = inTrans ? easeInOutCubic(localP / transDur) : 1;
+    const fx = (beatIdx + activeIdx) % 6;
 
-    const slideImgs = el.querySelectorAll('.montage-slide');
-    slideImgs.forEach((img, si) => {
-      let op = 0;
-      if (si === activeIdx) op = (si === 0 ? 1 : fadeP);
-      else if (si === activeIdx - 1 && localP < 0.09) op = 1;
-      img.style.opacity = String(op);
-      const slP = si === activeIdx ? localP : (si < activeIdx ? 1 : 0);
-      const dir = Number((slides[si] && slides[si].zoom_dir) || (si % 2 === 0 ? 1 : -1));
-      const sc = dir > 0 ? (1.02 + 0.08 * slP) : (1.10 - 0.07 * slP);
-      const tx = (dir > 0 ? -1 : 1) * 14 * slP;
-      img.style.transform = `scale(${sc.toFixed(4)}) translateX(${tx.toFixed(2)}px)`;
+    const slideDivs = el.querySelectorAll('.montage-slide');
+    slideDivs.forEach((div, si) => {
+      div.style.clipPath = '';
+      div.style.transform = '';
+      div.style.filter = '';
+      div.style.zIndex = '0';
+      div.style.opacity = '0';
+
+      if (si === activeIdx) {
+        div.style.zIndex = '3';
+        if (!inTrans) {
+          div.style.opacity = '1';
+        } else if (fx === 0) {
+          // wipe_right
+          div.style.opacity = '1';
+          div.style.clipPath = `inset(0 ${((1 - trP) * 100).toFixed(2)}% 0 0)`;
+        } else if (fx === 1) {
+          // slide_push_left
+          div.style.opacity = '1';
+          div.style.transform = `translateX(${((1 - trP) * 100).toFixed(2)}%)`;
+        } else if (fx === 2) {
+          // zoom_burst
+          div.style.opacity = String(easeOutCubic(trP).toFixed(4));
+          div.style.transform = `scale(${(1.22 - 0.22 * trP).toFixed(4)})`;
+        } else if (fx === 3) {
+          // iris_reveal
+          div.style.opacity = '1';
+          div.style.clipPath = `circle(${(trP * 78).toFixed(2)}% at 50% 45%)`;
+        } else if (fx === 4) {
+          // curtain_vertical
+          const pct = ((1 - trP) * 50).toFixed(2);
+          div.style.opacity = '1';
+          div.style.clipPath = `inset(${pct}% 0 ${pct}% 0)`;
+        } else {
+          // whip_pan_up
+          div.style.opacity = String(clamp(trP * 1.4, 0, 1).toFixed(4));
+          div.style.transform = `translateY(${((1 - trP) * 28).toFixed(2)}%)`;
+        }
+      } else if (inTrans && si === activeIdx - 1) {
+        div.style.zIndex = '1';
+        if (fx === 1) {
+          div.style.opacity = '1';
+          div.style.transform = `translateX(${(-trP * 32).toFixed(2)}%) scale(${(1 - 0.04 * trP).toFixed(4)})`;
+        } else if (fx === 2) {
+          div.style.opacity = String((1 - 0.55 * trP).toFixed(4));
+          div.style.transform = `scale(${(1 + 0.10 * trP).toFixed(4)})`;
+        } else if (fx === 5) {
+          div.style.opacity = String((1 - 0.45 * trP).toFixed(4));
+          div.style.transform = `translateY(${(-trP * 14).toFixed(2)}%)`;
+        } else {
+          div.style.opacity = '1';
+        }
+      }
+
+      const zoomEl = div.querySelector('[data-zoom="1"]');
+      if (zoomEl) {
+        const slP = si === activeIdx ? localP : (si < activeIdx ? 1 : 0);
+        const dir = Number((slides[si] && slides[si].zoom_dir) || (si % 2 === 0 ? 1 : -1));
+        const isPort = Boolean(slides[si] && slides[si].is_portrait);
+        const sc = isPort
+          ? (dir > 0 ? (1.00 + 0.05 * slP) : (1.05 - 0.04 * slP))
+          : (dir > 0 ? (1.02 + 0.08 * slP) : (1.10 - 0.07 * slP));
+        const tx = isPort ? 0 : ((dir > 0 ? -1 : 1) * 14 * slP);
+        zoomEl.style.transform = `scale(${sc.toFixed(4)}) translateX(${tx.toFixed(2)}px)`;
+      }
     });
 
     const segs = el.querySelectorAll('.montage-seg-fill');
@@ -1558,18 +1654,90 @@
     });
   }
 
-  function updateBeatAnimation(item, t) {
+  function applyBeatEnter(el, bFx, trIn) {
+    el.style.zIndex = '4';
+    el.style.clipPath = '';
+    el.style.transform = '';
+    if (bFx === 0) {
+      // push_left
+      el.style.opacity = '1';
+      el.style.transform = `translateX(${((1 - trIn) * 100).toFixed(2)}%)`;
+    } else if (bFx === 1) {
+      // wipe_curtain
+      el.style.opacity = '1';
+      el.style.clipPath = `inset(0 ${((1 - trIn) * 100).toFixed(2)}% 0 0)`;
+    } else if (bFx === 2) {
+      // zoom_through
+      el.style.opacity = String(easeOutCubic(trIn).toFixed(4));
+      el.style.transform = `scale(${(1.12 - 0.12 * trIn).toFixed(4)})`;
+    } else if (bFx === 3) {
+      // rise_reveal
+      el.style.opacity = String(clamp(trIn * 1.35, 0, 1).toFixed(4));
+      el.style.transform = `translateY(${((1 - trIn) * 18).toFixed(2)}%)`;
+    } else {
+      // shutter_split
+      const pct = ((1 - trIn) * 50).toFixed(2);
+      el.style.opacity = '1';
+      el.style.clipPath = `inset(${pct}% 0 ${pct}% 0)`;
+    }
+  }
+
+  function applyBeatExit(el, nextBFx, trOut) {
+    el.style.zIndex = '2';
+    el.style.clipPath = '';
+    el.style.transform = '';
+    if (nextBFx === 0) {
+      el.style.opacity = String((1 - 0.35 * trOut).toFixed(4));
+      el.style.transform = `translateX(${(-trOut * 38).toFixed(2)}%)`;
+    } else if (nextBFx === 1) {
+      el.style.opacity = String((1 - 0.25 * trOut).toFixed(4));
+      el.style.transform = `scale(${(1 - 0.04 * trOut).toFixed(4)})`;
+    } else if (nextBFx === 2) {
+      el.style.opacity = String((1 - trOut).toFixed(4));
+      el.style.transform = `scale(${(1 + 0.08 * trOut).toFixed(4)})`;
+    } else if (nextBFx === 3) {
+      el.style.opacity = String((1 - 0.70 * trOut).toFixed(4));
+      el.style.transform = `translateY(${(-trOut * 10).toFixed(2)}%)`;
+    } else {
+      el.style.opacity = String((1 - 0.30 * trOut).toFixed(4));
+    }
+  }
+
+  function updateBeatAnimation(item, beatIdx, totalBeats, t) {
     const { beat, el } = item;
+    const isLast = beatIdx >= totalBeats - 1;
+    const trBeatDur = 0.48;
     const dur = Math.max(0.2, beat.end - beat.start);
     const localT = t - beat.start;
     const p = clamp(localT / dur, 0, 1);
 
-    const fadeIn = easeOutCubic(clamp(localT / 0.45, 0, 1));
-    const fadeOut = easeOutCubic(clamp((beat.end - t) / 0.40, 0, 1));
-    const vis = (t >= beat.start && t <= beat.end);
-    el.style.visibility = vis ? 'visible' : 'hidden';
-    el.style.opacity = vis ? String(Math.min(fadeIn, fadeOut)) : '0';
-    if (!vis) return null;
+    const vis = (t >= beat.start && t <= (isLast ? beat.end : beat.end + trBeatDur));
+    if (!vis) {
+      el.style.visibility = 'hidden';
+      el.style.opacity = '0';
+      el.style.transform = '';
+      el.style.clipPath = '';
+      el.style.zIndex = '0';
+      return null;
+    }
+    el.style.visibility = 'visible';
+
+    const fxSeed = SCENE_SEED * 2 + beatIdx;
+    if (beatIdx > 0 && localT < trBeatDur) {
+      const trIn = easeOutCubic(clamp(localT / trBeatDur, 0, 1));
+      applyBeatEnter(el, fxSeed % 5, trIn);
+    } else if (!isLast && t > beat.end) {
+      const trOut = easeInOutCubic(clamp((t - beat.end) / trBeatDur, 0, 1));
+      applyBeatExit(el, (fxSeed + 1) % 5, trOut);
+    } else {
+      el.style.zIndex = '3';
+      el.style.transform = '';
+      el.style.clipPath = '';
+      let op = 1;
+      if (beatIdx === 0 && localT < 0.45) op = easeOutCubic(clamp(localT / 0.45, 0, 1));
+      if (isLast && t > beat.end - 0.40) op = Math.min(op, easeOutCubic(clamp((beat.end - t) / 0.40, 0, 1)));
+      el.style.opacity = String(op.toFixed(4));
+    }
 
     const kind = beat.type || 'archival_spotlight';
     let liveCredit = beat.credit || (beat.right && beat.right.credit) || (beat.left && beat.left.credit) || '';
@@ -1586,11 +1754,67 @@
         vs.style.transform = `translate(-50%, -50%) scale(${pop.toFixed(4)})`;
       }
     } else if (kind === 'archival_spotlight') {
-      liveCredit = updateMontage(el, beat, p) || liveCredit;
+      liveCredit = updateMontage(el, beat, p, fxSeed) || liveCredit;
       const pan = el.querySelector('.archival-panel');
+      const vig = el.querySelector('.archival-vignette');
       if (pan) {
-        const e = easeOutCubic(clamp(localT / 0.55, 0, 1));
-        pan.style.transform = `translateY(${((1 - e) * 16).toFixed(1)}px)`;
+        const holdEnd = Math.min(Number(beat.panel_hold_sec || 6.0), Math.max(2.5, dur - 1.5));
+        const exitDur = 0.85;
+        const autoHide = beat.panel_auto_hide !== false && dur > 3.2;
+        if (localT < 0.55) {
+          const e = easeOutCubic(clamp(localT / 0.55, 0, 1));
+          pan.style.visibility = 'visible';
+          pan.style.opacity = String(e.toFixed(4));
+          pan.style.transform = `translateY(${((1 - e) * 16).toFixed(1)}px)`;
+          pan.style.clipPath = '';
+          pan.style.filter = '';
+          if (vig) vig.style.opacity = '1';
+        } else if (!autoHide || localT <= holdEnd) {
+          pan.style.visibility = 'visible';
+          pan.style.opacity = '1';
+          pan.style.transform = '';
+          pan.style.clipPath = '';
+          pan.style.filter = '';
+          if (vig) vig.style.opacity = '1';
+        } else if (localT < holdEnd + exitDur) {
+          const xp = easeInOutCubic(clamp((localT - holdEnd) / exitDur, 0, 1));
+          const pFx = fxSeed % 5;
+          pan.style.visibility = 'visible';
+          pan.style.clipPath = '';
+          pan.style.filter = '';
+          pan.style.transform = '';
+          if (pFx === 0) {
+            // slide_left_blur
+            pan.style.opacity = String((1 - xp).toFixed(4));
+            pan.style.transform = `translateX(${(-xp * 84).toFixed(1)}px)`;
+            pan.style.filter = `blur(${(xp * 8).toFixed(1)}px)`;
+          } else if (pFx === 1) {
+            // collapse_down
+            pan.style.opacity = String((1 - xp).toFixed(4));
+            pan.style.transform = `translateY(${(xp * 44).toFixed(1)}px) scale(${(1 - 0.14 * xp).toFixed(3)})`;
+          } else if (pFx === 2) {
+            // clip_wipe_left
+            pan.style.opacity = '1';
+            pan.style.clipPath = `inset(0 ${(xp * 100).toFixed(1)}% 0 0)`;
+          } else if (pFx === 3) {
+            // zoom_dissolve
+            pan.style.opacity = String((1 - xp).toFixed(4));
+            pan.style.transform = `scale(${(1 - 0.24 * xp).toFixed(3)})`;
+            pan.style.filter = `blur(${(xp * 6).toFixed(1)}px)`;
+          } else {
+            // fold_vertical
+            pan.style.opacity = String((1 - 0.85 * xp).toFixed(4));
+            pan.style.transform = `perspective(800px) rotateX(${(xp * 75).toFixed(1)}deg) translateY(${(xp * 18).toFixed(1)}px)`;
+          }
+          if (vig) vig.style.opacity = String((1 - 0.55 * xp).toFixed(3));
+        } else {
+          pan.style.visibility = 'hidden';
+          pan.style.opacity = '0';
+          pan.style.transform = '';
+          pan.style.clipPath = '';
+          pan.style.filter = '';
+          if (vig) vig.style.opacity = '0.45';
+        }
       }
     } else if (kind === 'era_timeline') {
       const nodes = el.querySelectorAll('.tl-node');
@@ -1606,7 +1830,7 @@
         cd.style.opacity = String(e);
         cd.style.transform = `translateY(${((1 - e) * 14).toFixed(1)}px)`;
       });
-      liveCredit = updateMontage(el, beat, p) || liveCredit;
+      liveCredit = updateMontage(el, beat, p, fxSeed) || liveCredit;
     } else if (kind === 'bar_chart_race') {
       updateBarRace(el, beat, p);
     } else if (kind === 'trophy_cabinet') {
@@ -1622,7 +1846,7 @@
         const suffix = numEl.dataset.suffix || '';
         numEl.textContent = `${Math.round(target * countP)}${suffix}`;
       });
-      liveCredit = updateMontage(el, beat, p) || liveCredit;
+      liveCredit = updateMontage(el, beat, p, fxSeed) || liveCredit;
     } else if (kind === 'milestone_bars') {
       const fills = el.querySelectorAll('.ms-fill');
       const barP = easeOutCubic(clamp(p / 0.48, 0, 1));
@@ -1637,7 +1861,7 @@
         sp.style.opacity = String(e);
         sp.style.transform = `translateY(${((1 - e) * 14).toFixed(1)}px)`;
       });
-      liveCredit = updateMontage(el, beat, p) || liveCredit;
+      liveCredit = updateMontage(el, beat, p, fxSeed) || liveCredit;
     } else if (kind === 'career_trajectory') {
       const svg = el.querySelector('[data-role="svg"]');
       const line = svg && svg.querySelector('[data-role="line"]');
@@ -1715,8 +1939,9 @@
     let curBeat = beats[0] || null;
     let curCredit = '';
     for (let i = 0; i < beatEls.length; i++) {
-      const crRet = updateBeatAnimation(beatEls[i], t);
-      if (t >= beatEls[i].beat.start && t <= beatEls[i].beat.end) {
+      const crRet = updateBeatAnimation(beatEls[i], i, beatEls.length, t);
+      const isLast = i >= beatEls.length - 1;
+      if (t >= beatEls[i].beat.start && (isLast ? t <= beatEls[i].beat.end : t < beatEls[i].beat.end)) {
         curBeat = beatEls[i].beat;
         if (crRet) curCredit = crRet;
       }

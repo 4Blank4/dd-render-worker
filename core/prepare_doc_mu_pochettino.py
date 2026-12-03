@@ -90,7 +90,7 @@ BAR_RACE_SERIES = [
 
 DOCUMENTARY_SPEC = {
     "day": DAY_STR,
-    "out_video_name": "MU-Di-San-Huy-Hoang-Va-Ky-Luc-105-Nam-Pochettino-2.mp4",
+    "out_video_name": "MU-Di-San-Huy-Hoang-Va-Ky-Luc-105-Nam-Pochettino-3.mp4",
     "bgm": "bgm_editorial_4_investigative.mp3",
     "append_outro": True,
     "seo": {
@@ -261,7 +261,7 @@ DOCUMENTARY_SPEC = {
                     "icon": "star",
                     "slides": [
                         {"image": "images/holy_trinity_statue.jpg", "credit": "WIKIMEDIA COMMONS", "obj_pos": "center 25%", "zoom_dir": -1},
-                        {"image": "images/george_best.jpg", "credit": "WIKIMEDIA ARCHIVE", "obj_pos": "center 18%", "zoom_dir": 1},
+                        {"image": "images/george_best.jpg", "credit": "WIKIMEDIA ARCHIVE", "obj_pos": "center 18%", "zoom_dir": 1, "is_portrait": True},
                         {"image": "images/sir_matt_busby_statue.jpg", "credit": "WIKIMEDIA COMMONS", "obj_pos": "center 20%", "zoom_dir": -1},
                     ],
                     "kicker": "BỘ BA THÁNH THẦN",
@@ -357,8 +357,8 @@ DOCUMENTARY_SPEC = {
                     "zoom_dir": 1,
                     "icon": "trophy",
                     "slides": [
-                        {"image": "images/sir_alex_ferguson.jpg", "credit": "WIKIMEDIA COMMONS", "obj_pos": "center 18%", "zoom_dir": 1},
-                        {"image": "images/sir_alex_statue_ot.jpg", "credit": "WIKIMEDIA COMMONS", "obj_pos": "center 20%", "zoom_dir": -1},
+                        {"image": "images/sir_alex_ferguson.jpg", "credit": "WIKIMEDIA COMMONS", "obj_pos": "center 18%", "zoom_dir": 1, "is_portrait": True},
+                        {"image": "images/sir_alex_statue_ot.jpg", "credit": "WIKIMEDIA COMMONS", "obj_pos": "center 20%", "zoom_dir": -1, "is_portrait": True},
                         {"image": "images/old_trafford_gold.jpg", "credit": "WIKIMEDIA COMMONS", "obj_pos": "center 40%", "zoom_dir": 1},
                     ],
                     "kicker": "HUẤN LUYỆN VIÊN VĨ ĐẠI NHẤT",
@@ -374,7 +374,7 @@ DOCUMENTARY_SPEC = {
                     "zoom_dir": -1,
                     "icon": "star",
                     "slides": [
-                        {"image": "images/paul_scholes.jpg", "credit": "WIKIMEDIA COMMONS", "obj_pos": "center 15%", "zoom_dir": 1},
+                        {"image": "images/paul_scholes.jpg", "credit": "WIKIMEDIA COMMONS", "obj_pos": "center 15%", "zoom_dir": 1, "is_portrait": True},
                         {"image": "images/stretford_end.jpg", "credit": "WIKIMEDIA COMMONS", "obj_pos": "center 40%", "zoom_dir": -1},
                         {"image": "images/old_trafford_gold.jpg", "credit": "WIKIMEDIA COMMONS", "obj_pos": "center 40%", "zoom_dir": 1},
                     ],
@@ -466,7 +466,7 @@ DOCUMENTARY_SPEC = {
                     "slides": [
                         {"image": "images/treble_1999.jpg", "credit": "WIKIMEDIA ARCHIVE", "obj_pos": "center 35%", "zoom_dir": 1},
                         {"image": "images/camp_nou_stadium.jpg", "credit": "WIKIMEDIA COMMONS", "obj_pos": "center 40%", "zoom_dir": -1},
-                        {"image": "images/ucl_trophy_hands.jpg", "credit": "WIKIMEDIA COMMONS", "obj_pos": "center 25%", "zoom_dir": 1},
+                        {"image": "images/ucl_trophy_hands.jpg", "credit": "WIKIMEDIA COMMONS", "obj_pos": "center 25%", "zoom_dir": 1, "is_portrait": True},
                     ],
                     "kicker": "ĐỈNH CAO CAMP NOU • 26/05/1999",
                     "title": "102 giây điên rồ hoàn tất Cú ăn ba vĩ đại nhất lịch sử",
@@ -481,7 +481,7 @@ DOCUMENTARY_SPEC = {
                     "sfx": "chimes_reveal.mp3",
                     "slides": [
                         {"image": "images/premier_league_trophy.jpg", "credit": "WIKIMEDIA COMMONS", "obj_pos": "center 20%", "zoom_dir": 1},
-                        {"image": "images/ucl_trophy_hands.jpg", "credit": "WIKIMEDIA COMMONS", "obj_pos": "center 25%", "zoom_dir": -1},
+                        {"image": "images/ucl_trophy_hands.jpg", "credit": "WIKIMEDIA COMMONS", "obj_pos": "center 25%", "zoom_dir": -1, "is_portrait": True},
                         {"image": "images/wembley_stadium.jpg", "credit": "WIKIMEDIA COMMONS", "obj_pos": "center 35%", "zoom_dir": 1},
                     ],
                     "spotlight": {
@@ -580,8 +580,8 @@ DOCUMENTARY_SPEC = {
                     "obj_pos": "center 12%",
                     "slides": [
                         {"image": "images/wayne_rooney.jpg", "credit": "WIKIMEDIA COMMONS", "obj_pos": "center 12%", "zoom_dir": 1},
-                        {"image": "images/paul_scholes.jpg", "credit": "WIKIMEDIA COMMONS", "obj_pos": "center 15%", "zoom_dir": -1},
-                        {"image": "images/george_best.jpg", "credit": "WIKIMEDIA ARCHIVE", "obj_pos": "center 18%", "zoom_dir": 1},
+                        {"image": "images/paul_scholes.jpg", "credit": "WIKIMEDIA COMMONS", "obj_pos": "center 15%", "zoom_dir": -1, "is_portrait": True},
+                        {"image": "images/george_best.jpg", "credit": "WIKIMEDIA ARCHIVE", "obj_pos": "center 18%", "zoom_dir": 1, "is_portrait": True},
                     ],
                     "bars": [
                         {"name": "Wayne Rooney", "meta": "(2004–2017 • Chân sút số 1)", "value": 253, "max": 265, "color": "#e66767", "display": "253 bàn"},
@@ -619,7 +619,7 @@ DOCUMENTARY_SPEC = {
                     "zoom_dir": -1,
                     "icon": "shield",
                     "slides": [
-                        {"image": "images/rio_ferdinand.jpg", "credit": "WIKIMEDIA ARCHIVE", "obj_pos": "center 18%", "zoom_dir": 1},
+                        {"image": "images/rio_ferdinand.jpg", "credit": "WIKIMEDIA ARCHIVE", "obj_pos": "center 18%", "zoom_dir": 1, "is_portrait": True},
                         {"image": "images/old_trafford_aerial.jpg", "credit": "WIKIMEDIA COMMONS", "obj_pos": "center 35%", "zoom_dir": -1},
                         {"image": "images/stretford_end.jpg", "credit": "WIKIMEDIA COMMONS", "obj_pos": "center 40%", "zoom_dir": 1},
                     ],
@@ -743,7 +743,7 @@ DOCUMENTARY_SPEC = {
                     "icon": "alert",
                     "slides": [
                         {"image": "images/poch_tactics.jpg", "credit": "SKY SPORTS", "obj_pos": "center 20%", "zoom_dir": -1},
-                        {"image": "images/poch_match.jpg", "credit": "SKY SPORTS", "obj_pos": "center 18%", "zoom_dir": 1},
+                        {"image": "images/poch_match.jpg", "credit": "SKY SPORTS", "obj_pos": "center 18%", "zoom_dir": 1, "is_portrait": True},
                         {"image": "images/mu_newcastle_6.jpg", "credit": "SKY SPORTS", "obj_pos": "center 25%", "zoom_dir": -1},
                     ],
                     "kicker": "ĐIỂM NGHẼN TẠI OLD TRAFFORD",
