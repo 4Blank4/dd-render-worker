@@ -140,6 +140,10 @@ Hệ thống sản xuất thống nhất **3 Loại Video chính thức**:
     + Cấm nhắc tới quy trình/công cụ sản xuất: `"giọng đọc"`, `"giọng nam"`, `"giọng nữ"`, `"cảnh quay"`, `"khung hình"`, `"hiệu ứng hiển thị"`, `"hiệu ứng hình ảnh"`, `"render"`, `"thời gian tạo video"`, `"lưu trữ"`, `"TTS"`, `"AI"`, `"lồng tiếng"`.
     + Cấm đưa mốc thời gian kỹ thuật cào tin nội bộ ra nội dung công khai (ví dụ: tuyệt đối **KHÔNG** viết `"cập nhật từ 12 giờ"`, `"từ 12h trưa hôm qua đến sáng nay"`, `"từ 00:01..."` trong lời dẫn hay mô tả vì vô nghĩa với khán giả và thiếu chuyên nghiệp).
   - Luôn diễn đạt theo văn phong **báo chí truyền hình tự nhiên, đi thẳng vào tin tức thể thao** (chỉ giữ mốc thời gian sự kiện thể thao thực tế như *"tối 18/11"*, *"hôm nay 19/11"*, *"rạng sáng mai"*).
+- **★ QUY CHUẨN TÊN GỌI CLB & THỰC THỂ THEO BÁO CHÍ PHỔ THÔNG (Bắt buộc — Cập nhật 03.12.2026)**:
+  - Mọi tên câu lạc bộ, đội tuyển, giải đấu khi viết trong kịch bản, tiêu đề, thumbnail và mô tả **bắt buộc viết theo văn phong báo chí thể thao phổ thông tự nhiên (dễ đọc, dễ nhìn)**, tuyệt đối **không** tự chèn dấu gạch nối theo kiểu văn bản hành chính/đăng ký chính thức:
+    + Chuẩn bắt buộc: viết **`"Thể Công Viettel"`**, tuyệt đối **KHÔNG** viết `"Thể Công - Viettel"` hay `"Thể công - Viettel"`.
+    + Tương tự với các đội bóng/thực thể khác: ưu tiên cách gọi gọn, mượt mà chuẩn báo chí Việt Nam (như `"CLB Công an Hà Nội"` / `"CAHN"`, `"Thép Xanh Nam Định"`, `"Becamex TP.HCM"`, `"Hoàng Anh Gia Lai"`...) để giọng đọc trôi chảy và chữ hiển thị đẹp mắt.
 - **★ QUY CHUẨN MỞ ĐẦU VIDEO 16:9 (`INTRO 00`): LUÂN PHIÊN 2 PHƯƠNG ÁN `SHUTTER_TRAILER` / `COVERFLOW_3D` & THOẠI OPEN-LOOP HOOK (Bắt buộc — Cập nhật 02.12.2026)**:
   - **1. Hiển thị Mở đầu Điện ảnh (Mỗi ngày chọn luân phiên 1 trong 2 phương án qua `pick_daily_intro_mode()`)**:
     + Kho ảnh mở đầu `_collect_intro_wall_images()` trong `core/m8_news_bridge.py` tự động rút tối đa **3 ảnh HD khác nhau không trùng MD5 từ toàn bộ các bản tin trong ngày (`Tin_01` → `Tin_N`)**, xếp xen kẽ từng đợt (`wave 1 -> 2 -> 3`, ~`55–72` ảnh) để mọi ảnh chạy lướt liên tiếp không bị lặp cùng một trận đấu.
@@ -216,6 +220,10 @@ Hệ thống sản xuất thống nhất **3 Loại Video chính thức**:
 3. **Bắt buộc quét song song Báo Việt Nam & Báo Thể Thao Thế Giới (`config/sources.json`)**:
    - Mọi tác vụ tìm kiếm & lên kế hoạch tin tức **bắt buộc** khai thác đồng thời cả **báo Việt Nam** (`Thanh Niên`, `VnExpress`, `Tuổi Trẻ`, `Dân Trí`...) VÀ **báo Thể thao Thế giới** (`BBC Sport`, `BBC Football`, `ESPN`, `Sky Sports`, `The Guardian Sport`, kết hợp tìm kiếm bổ sung cho F1, MotoGP, UFC/Boxing, NBA, ATP/WTA, Golf, Rugby, Cricket, BWF...).
    - Khi tổng hợp số liệu/tỷ số từ web search, **bắt buộc đối chứng chéo** với bài báo gốc quốc tế (`BBC Sport` / `ESPN` / `The Guardian` / `Sky Sports`) để bảo đảm 100% chính xác tỷ số, người ghi bàn và bối cảnh trước khi trình Chủ kênh.
+4. **★ QUY CHUẨN SẮP XẾP THỨ TỰ TIN: THẾ GIỚI & TIN NÓNG TRƯỚC — VIỆT NAM SAU (Bắt buộc — Cập nhật 03.12.2026)**:
+   - Áp dụng thống nhất cho cả **Video dài 16:9** và **Short Tin Nhanh (`digest_short` 9:16)**:
+     + **Ưu tiên đưa cụm tin Bóng đá & Thể thao Thế giới lên trước**, sau đó mới chuyển sang cụm tin **Thể thao Việt Nam & Khu vực**.
+     + Trong mỗi cụm (đặc biệt ở nhóm tin mở đầu sau Intro), **ưu tiên xếp các tin nóng, kịch tính, gây chú ý mạnh nhất lên đầu** nhằm tối ưu tỷ lệ giữ chân khán giả ngay từ những giây đầu tiên.
 
 ### 5.9. Quy Tắc Mặc Định Thực Thi Sản Xuất (Bắt Buộc — Không Hỏi Lại, cập nhật 24.11.2026)
 1. **Mặc định chạy bằng GitHub Cloud (`core/cloud_runner.py`)**:
