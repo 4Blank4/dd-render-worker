@@ -1052,6 +1052,31 @@ def run_digest_short_cloud(day_dir: Path, day_str: str, final_out_dir: Path) -> 
 # 4. DOCUMENTARY LONG (16:9 CHUYÊN ĐỀ DỮ LIỆU) — SHARD & COMPOSE
 # ==============================================================================
 
+_DOC_IMG_KEYS = ("image", "bg_image", "hero_image", "src", "path", "file_url", "avatar", "left_avatar")
+
+
+def _resolve_doc_images(obj: Any, day_dir: Path) -> Any:
+    """Chuyển mọi đường dẫn ảnh tương đối/cũ trong beat về đường dẫn tuyệt đối tồn tại trong `day_dir`."""
+    if isinstance(obj, dict):
+        out = {}
+        for k, v in obj.items():
+            if k in _DOC_IMG_KEYS and isinstance(v, str) and not v.startswith(("http://", "https://", "file://", "data:")):
+                cand1 = day_dir / v
+                cand2 = day_dir / "images" / Path(v).name
+                if cand1.exists():
+                    out[k] = str(cand1.resolve())
+                elif cand2.exists():
+                    out[k] = str(cand2.resolve())
+                else:
+                    out[k] = v
+            else:
+                out[k] = _resolve_doc_images(v, day_dir)
+        return out
+    if isinstance(obj, list):
+        return [_resolve_doc_images(x, day_dir) for x in obj]
+    return obj
+
+
 def _build_documentary_scene_project(
     sc: Dict[str, Any],
     day_dir: Path,
@@ -1163,7 +1188,7 @@ def _build_documentary_scene_project(
         "audio_path": str(wav_out),
         "chapter_title": sc.get("chapter_title", f"CHƯƠNG {sc_id:02d}"),
         "chapter_tag": sc.get("chapter_tag", "HỒ SƠ DỮ LIỆU"),
-        "beats": raw_beats,
+        "beats": _resolve_doc_images(raw_beats, day_dir),
         "sfx_events": sfx_events,
     }
     b_dir.mkdir(parents=True, exist_ok=True)

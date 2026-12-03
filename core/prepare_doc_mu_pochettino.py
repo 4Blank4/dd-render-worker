@@ -191,6 +191,11 @@ DOCUMENTARY_SPEC = {
                     "speaker": "primary",
                     "text": "Để hiểu vì sao cú trượt dốc ấy gây chấn động khắp thế giới, chúng ta hãy đặt thực tại khắc nghiệt hôm nay cạnh những trang sử vàng mà câu lạc bộ từng viết nên.",
                 },
+                {
+                    "beat": 1,
+                    "speaker": "primary",
+                    "text": "Bởi đằng sau vị trí áp chót đáng báo động lúc này, là cả một gia tài danh hiệu đồ sộ hiếm có trong lịch sử bóng đá châu Âu.",
+                },
             ],
         },
         # ══════════════════════════════════════════════════════════════════════
@@ -290,6 +295,16 @@ DOCUMENTARY_SPEC = {
                     "speaker": "primary",
                     "text": "Di sản ấy định hình trọn vẹn DNA của câu lạc bộ, đó là lối chơi phóng khoáng, tinh thần không bỏ cuộc và niềm tự hào về lò đào tạo trẻ.",
                 },
+                {
+                    "beat": 2,
+                    "speaker": "primary",
+                    "text": "Từ Nobby Stiles đến Duncan Edwards, từng thế hệ Busby Babes đã gieo vào lòng người hâm mộ niềm tin rằng, Quỷ đỏ luôn biết cách đứng dậy từ vực sâu.",
+                },
+                {
+                    "beat": 2,
+                    "speaker": "secondary",
+                    "text": "Và chính nền tảng tinh thần bất khuất từ thập niên 1960 đó, đã trở thành điểm tựa để câu lạc bộ bước vào kỷ nguyên rực rỡ nhất cuối thế kỷ 20.",
+                },
             ],
         },
         # ══════════════════════════════════════════════════════════════════════
@@ -387,6 +402,16 @@ DOCUMENTARY_SPEC = {
                     "speaker": "secondary",
                     "text": "Những cái tên như Ryan Giggs, Paul Scholes, David Beckham, Gary Neville và Nicky Butt trở thành xương sống, giúp câu lạc bộ thống trị suốt nhiều năm.",
                 },
+                {
+                    "beat": 2,
+                    "speaker": "primary",
+                    "text": "Không dừng lại ở giải quốc nội, sự kết hợp giữa kinh nghiệm và sức trẻ ấy đã biến Old Trafford thành pháo đài bất khả chiến bại, nơi mọi đối thủ lớn đều phải e dè.",
+                },
+                {
+                    "beat": 2,
+                    "speaker": "primary",
+                    "text": "Từ mùa giải 1992-1993 mở màn cho kỷ nguyên mới, Manchester United liên tiếp thiết lập những tiêu chuẩn mới về tốc độ, bản lĩnh và chiều sâu đội hình.",
+                },
             ],
         },
         # ══════════════════════════════════════════════════════════════════════
@@ -480,6 +505,16 @@ DOCUMENTARY_SPEC = {
                     "beat": 1,
                     "speaker": "primary",
                     "text": "Mỗi bước chạy tại Old Trafford khi ấy đều mang sức nặng của kỳ vọng vô địch, chứ chưa bao giờ tồn tại khái niệm hài lòng với nửa dưới bảng xếp hạng.",
+                },
+                {
+                    "beat": 1,
+                    "speaker": "secondary",
+                    "text": "Trong giai đoạn rực rỡ đó, hàng tiền đạo với Dwight Yorke, Andy Cole, Ruud van Nistelrooy rồi Robin van Persie thay nhau bùng nổ, ghi dấu những mùa giải huyền thoại.",
+                },
+                {
+                    "beat": 1,
+                    "speaker": "primary",
+                    "text": "Bất cứ danh hiệu nào tại nước Anh hay châu Âu, Manchester United khi ấy đều bước vào với tâm thế của kẻ chinh phục số một.",
                 },
             ],
         },
@@ -584,6 +619,16 @@ DOCUMENTARY_SPEC = {
                     "beat": 2,
                     "speaker": "secondary",
                     "text": "Những con số biết nói ấy chính là lý do khiến người hâm mộ toàn cầu càng đau lòng, khi chứng kiến đội bóng trượt dài suốt nhiều năm hậu kỷ nguyên Ferguson.",
+                },
+                {
+                    "beat": 2,
+                    "speaker": "primary",
+                    "text": "Trong khung gỗ, những huyền thoại như Peter Schmeichel rồi Edwin van der Sar, đều góp phần tạo nên hai thế hệ vô địch châu Âu cách nhau gần một thập kỷ.",
+                },
+                {
+                    "beat": 2,
+                    "speaker": "primary",
+                    "text": "Chính sự kế thừa liên tục từ huấn luyện viên tới các thủ lĩnh trên sân cỏ, mới giữ cho cỗ máy chiến thắng ấy vận hành trơn tru suốt hơn hai mươi năm.",
                 },
             ],
         },
@@ -695,6 +740,16 @@ DOCUMENTARY_SPEC = {
                     "speaker": "primary",
                     "text": "Ba thất bại liên tiếp trước Liverpool, Brentford rồi Newcastle là lời cảnh báo tàn nhẫn rằng, một triết lý tốt không thể vận hành trên đôi chân đã kiệt quệ tâm lý.",
                 },
+                {
+                    "beat": 2,
+                    "speaker": "secondary",
+                    "text": "Dẫu vậy, giới chuyên môn vẫn ghi nhận sự kiên định của Pochettino trong phòng thay đồ, khi ông thẳng thắn yêu cầu các học trò nâng chuẩn kỷ luật tập luyện.",
+                },
+                {
+                    "beat": 2,
+                    "speaker": "primary",
+                    "text": "Câu hỏi lớn nhất bây giờ không nằm ở việc ông có đủ giỏi hay không, mà là liệu Old Trafford có đủ kiên nhẫn để chờ triết lý ấy kịp bén rễ.",
+                },
             ],
         },
         # ══════════════════════════════════════════════════════════════════════
@@ -804,6 +859,11 @@ DOCUMENTARY_SPEC = {
                     "text": "Truyền thông Anh cảnh báo đây là lần đầu tiên sau hơn nửa thế kỷ, Manchester United thực sự đứng trước áp lực sinh tồn của một cuộc đua trụ hạng.",
                 },
                 {
+                    "beat": 2,
+                    "speaker": "primary",
+                    "text": "Nhiều cây bút kỳ cựu tại Sky Sports cũng nhấn mạnh, người hâm mộ sẵn sàng tha thứ cho thất bại về tỷ số, nếu thấy tập thể ấy chiến đấu vì danh dự màu áo.",
+                },
+                {
                     "beat": 3,
                     "speaker": "primary",
                     "text": "Từ đỉnh cao 20 chức vô địch Anh tới thực tại hạng 19 đầy báo động, khoảng cách ấy là bài học đắt giá cho bất kỳ đế chế bóng đá nào.",
@@ -811,7 +871,7 @@ DOCUMENTARY_SPEC = {
                 {
                     "beat": 3,
                     "speaker": "primary",
-                    "text": "Chiếc áo đỏ mang nặng lịch sử không thể tự cứu đội bóng giữa cơn bão dữ dội hiện tại.",
+                    "text": "Chiếc áo đỏ mang nặng lịch sử không thể tự cứu đội bóng giữa cơn bão dữ dội hiện tại, mọi sự hồi sinh đều phải bắt đầu từ thay đổi thật sự bên trong.",
                 },
                 {
                     "beat": 3,
@@ -839,7 +899,7 @@ THUMBNAILS_PLAN = [
     {
         "suffix": "B",
         "style": "magazine_bento",
-        "image_file": "images/treble_1999.jpg",
+        "image_file": "images/sir_alex_ferguson.jpg",
         "cards": [
             {"file": "images/sir_alex_ferguson.jpg", "tag": "SIR ALEX 38 CÚP", "pos": "center 18%"},
             {"file": "images/poch_match.jpg", "tag": "POCHETTINO 0/3", "pos": "center 18%"},
@@ -851,9 +911,9 @@ THUMBNAILS_PLAN = [
         "line2": "VÌ SAO SA LẦY?",
         "subtitle": "BIỂU ĐỒ KỶ LỤC • POCHETTINO • BÁO CHÍ ANH",
         "badge": "PHÂN TÍCH SÂU",
-        "tag_a": "40% LỊCH SỬ • 20% HL-CT",
+        "tag_a": "DI SẢN QUỶ ĐỎ",
         "tag_b": "ĐIỂM ĐỌC",
-        "obj_pos": "center 25%",
+        "obj_pos": "center 18%",
     },
     {
         "suffix": "C",
@@ -932,13 +992,13 @@ def validate_documentary(spec: dict, thumbs: list) -> None:
         assert len(full_t) <= 100, f"Title #{idx} dài {len(full_t)} > 100: {full_t}"
         print(f"  Title {idx} ({len(full_t):2d} chars): {full_t}")
 
-    est_sec = total_words / 3.72 + 20.0  # ~3.72 w/s tài liệu + pauses + Outro
+    est_sec = total_words / 4.22 + 12.0  # Dựa trên tốc độ đo thực tế ViTTS Cloud + pauses + Outro
     print(f"\nTổng từ: {total_words} (Nam={speaker_words['primary']}w, Nữ={speaker_words['secondary']}w)")
     print(f"Ước lượng thời lượng: ~{est_sec:.1f}s (~{est_sec/60:.2f} phút)")
     for sid, title, w in chapter_words:
         pct = (w / max(1, total_words)) * 100
         print(f"  - Scene {sid}: {w:4d} từ ({pct:4.1f}%) | {title}")
-    assert 1950 <= total_words <= 2400, f"Tổng từ {total_words} nằm ngoài ngưỡng ~10 phút (1950..2400)"
+    assert 2400 <= total_words <= 2750, f"Tổng từ {total_words} nằm ngoài ngưỡng ~10 phút (2400..2750)"
 
 
 def main() -> None:
