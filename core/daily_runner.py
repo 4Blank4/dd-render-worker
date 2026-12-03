@@ -56,7 +56,7 @@ from diemdoc.intro_bridge import DEFAULT_INTRO_POST_PAUSE_SEC, clamp_intro_pause
 from diemdoc.log import banner, die, log, ok, step, warn
 from diemdoc.publisher import load_voice_preset, write_mota_16x9
 from diemdoc.tts_text import prepare
-from m3_voice import build_chunks_from_text, render_chunk_vitts, trim_segment_silence
+from m3_voice import DEFAULT_MAX_WORDS_PER_CHUNK, build_chunks_from_text, render_chunk_vitts, trim_segment_silence
 from m8_news_bridge import compute_daily_plan, export_bridge_project
 from qa_precheck import run_qa
 from renderer import _has_videotoolbox, render_html_engine
@@ -96,7 +96,7 @@ def _run_ffmpeg(cmd: List[str], err_msg: str) -> None:
 
 def _synth_text_chunks(model, text: str, preset: Dict[str, Any], cache_dir: Path) -> AudioSegment:
     tts_str, _ = prepare(text.strip())
-    chunks = build_chunks_from_text(tts_str, max_words_per_chunk=60, inter_sentence_pause=0.25)
+    chunks = build_chunks_from_text(tts_str, max_words_per_chunk=DEFAULT_MAX_WORDS_PER_CHUNK, inter_sentence_pause=0.25)
     out = AudioSegment.silent(duration=0, frame_rate=44100).set_channels(2)
     for ch in chunks:
         if ch.get("type") == "pause":

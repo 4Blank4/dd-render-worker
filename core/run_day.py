@@ -1109,7 +1109,7 @@ def step1b_map_images_to_json(day_str: str, day_dir: str, items_draft: List[Dict
 def synthesize_text(model: Any, text: str, voice: str, speed: float, pitch: float, cache_dir: str,
                     manual_overrides: Optional[Dict[str, str]] = None, force: bool = False) -> AudioSegment:
     clean_text, _ = prepare(text, manual_overrides=manual_overrides)
-    chunks = build_chunks_from_text(clean_text, max_words_per_chunk=60, inter_sentence_pause=0.25)
+    chunks = build_chunks_from_text(clean_text, max_words_per_chunk=32, inter_sentence_pause=0.25)
     combined = AudioSegment.empty()
     for c in chunks:
         if c.get("type") == "pause":

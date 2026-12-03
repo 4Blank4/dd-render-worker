@@ -945,6 +945,287 @@
     text-transform: uppercase;
   }
 
+  /* ── INTRO PHƯƠNG ÁN 2: FAST-CUT DRUMROLL & SPLIT-SHUTTER (Z-INDEX 20..28) ── */
+  #intro-shutter-stage {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    overflow: hidden;
+    display: none;
+    background: radial-gradient(circle at 50% 45%, #0c1930 0%, #050811 88%);
+  }
+  #intro-drumroll-stage {
+    position: absolute;
+    inset: 108px 64px 158px 64px;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 2px solid rgba(0, 229, 255, 0.78);
+    box-shadow: 0 28px 82px rgba(0, 0, 0, 0.94), 0 0 40px rgba(0, 229, 255, 0.28);
+    background: #060b16;
+  }
+  .drum-frame {
+    position: absolute;
+    inset: 0;
+    display: none;
+    will-change: transform;
+  }
+  .drum-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .drum-frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(5, 9, 18, 0.14) 0%, rgba(5, 9, 18, 0.52) 100%);
+  }
+  .shutter-scanline-bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 4px;
+    z-index: 6;
+    background: linear-gradient(90deg, transparent 0%, #00E5FF 25%, #FFFFFF 50%, #00E5FF 75%, transparent 100%);
+    box-shadow: 0 0 26px rgba(0, 229, 255, 0.95);
+    will-change: transform;
+  }
+  #intro-shutter-grid {
+    position: absolute;
+    inset: 108px 56px 158px 56px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    opacity: 0;
+  }
+  .shutter-col {
+    position: relative;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #070d1a;
+    border: 1.5px solid rgba(0, 229, 255, 0.42);
+    box-shadow: 0 20px 54px rgba(0, 0, 0, 0.88);
+  }
+  .shutter-track {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    will-change: transform;
+  }
+  .shutter-tile {
+    position: relative;
+    width: 100%;
+    height: 400px;
+    border-radius: 10px;
+    overflow: hidden;
+    flex-shrink: 0;
+    background: #060b16;
+  }
+  .shutter-tile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .shutter-tile::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(6, 9, 17, 0.08) 0%, rgba(6, 9, 17, 0.48) 100%);
+  }
+  .shutter-tile-tag {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    z-index: 3;
+    padding: 3px 10px;
+    border-radius: 5px;
+    background: rgba(6, 11, 22, 0.86);
+    border-left: 3px solid #00E5FF;
+    color: #E2E8F0;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+  }
+  #intro-shutter-dimmer {
+    position: absolute;
+    inset: 0;
+    z-index: 23;
+    pointer-events: none;
+    background: radial-gradient(circle at 50% 48%, rgba(5, 9, 18, 0.25) 0%, rgba(5, 9, 18, 0.82) 100%);
+    opacity: 0.22;
+  }
+  .shutter-center-hud {
+    position: absolute;
+    left: 72px;
+    right: 72px;
+    top: 50%;
+    margin-top: -34px;
+    height: 68px;
+    z-index: 28;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 0 28px;
+    border-radius: 14px;
+    background: rgba(6, 11, 23, 0.90);
+    border: 1.5px solid rgba(0, 229, 255, 0.70);
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.90), 0 0 28px rgba(0, 229, 255, 0.24);
+    backdrop-filter: blur(12px);
+    opacity: 0;
+  }
+  .shutter-eq {
+    display: flex;
+    align-items: flex-end;
+    gap: 5px;
+    height: 28px;
+    flex-shrink: 0;
+  }
+  .eq-bar {
+    width: 5px;
+    height: 14px;
+    border-radius: 3px;
+    background: linear-gradient(180deg, #00E5FF, #38BDF8);
+    box-shadow: 0 0 8px rgba(0, 229, 255, 0.55);
+  }
+  #shutter-hud-text {
+    font-family: 'Barlow Condensed', 'Be Vietnam Pro', sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: 0.9px;
+    text-transform: uppercase;
+    color: #FFFFFF;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .shutter-hud-badge {
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+    color: #060b16;
+    background: #00E5FF;
+    padding: 6px 14px;
+    border-radius: 6px;
+    flex-shrink: 0;
+  }
+
+  /* ── INTRO PHƯƠNG ÁN 3: 3D COVERFLOW TUNNEL (Z-INDEX 20..24) ── */
+  #intro-coverflow-stage {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    overflow: hidden;
+    display: none;
+    perspective: 1500px;
+    transform-style: preserve-3d;
+    background: radial-gradient(circle at 50% 42%, #0d1d38 0%, #050811 86%);
+  }
+  .coverflow-grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0, 229, 255, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 229, 255, 0.045) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse at 50% 48%, rgba(0, 0, 0, 0.9) 25%, transparent 80%);
+    pointer-events: none;
+  }
+  .coverflow-floor-glow {
+    position: absolute;
+    bottom: 135px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1240px;
+    height: 190px;
+    background: radial-gradient(ellipse, rgba(0, 229, 255, 0.30) 0%, transparent 72%);
+    pointer-events: none;
+  }
+  #coverflow-cards-host {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    will-change: opacity;
+  }
+  .cf-card {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 840px;
+    height: 468px;
+    margin: -252px 0 0 -420px;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #070c17;
+    border: 2px solid rgba(56, 189, 248, 0.32);
+    box-shadow: 0 30px 82px rgba(0, 0, 0, 0.92);
+    will-change: transform, opacity, filter;
+  }
+  .cf-card.is-center {
+    border-color: rgba(0, 229, 255, 0.94);
+    box-shadow: 0 34px 96px rgba(0, 0, 0, 0.96), 0 0 46px rgba(0, 229, 255, 0.38);
+  }
+  .cf-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .cf-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(5, 9, 18, 0.08) 0%, rgba(5, 9, 18, 0.42) 100%);
+    pointer-events: none;
+  }
+  .cf-card-badge {
+    position: absolute;
+    top: 16px;
+    left: 18px;
+    z-index: 4;
+    padding: 5px 14px;
+    border-radius: 7px;
+    background: rgba(6, 11, 22, 0.88);
+    border-left: 4px solid #00E5FF;
+    color: #FFFFFF;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 0.9px;
+    text-transform: uppercase;
+    max-width: 86%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    opacity: 0.72;
+  }
+  .cf-card.is-center .cf-card-badge {
+    opacity: 1;
+    color: #00E5FF;
+  }
+  .intro-teaser-pill.cf-align {
+    top: 118px;
+    bottom: auto;
+    left: 0;
+    right: 0;
+    margin-left: auto;
+    margin-right: auto;
+    width: fit-content;
+    max-width: 1280px;
+  }
+
   /* ── 6. LOWER-THIRD 2 GÓC: NGUỒN TIN (TRÁI) & NGUỒN ẢNH ĐỘNG (PHẢI) (Z-INDEX 100) ── */
   #lower-third-bar {
     position: absolute;
@@ -1116,6 +1397,35 @@
       <div class="ribbon-row row-2"><div class="ribbon-track" id="ribbon-track-2"></div></div>
     </div>
     <div id="intro-wall-dimmer"></div>
+  </div>
+
+  <!-- Sân khấu Mở Đầu Phương án 2: Fast-Cut Drumroll & Split-Shutter (z-index 20..28) -->
+  <div id="intro-shutter-stage">
+    <div id="intro-drumroll-stage">
+      <div class="shutter-scanline-bar" id="shutter-scanline"></div>
+    </div>
+    <div id="intro-shutter-grid">
+      <div class="shutter-col"><div class="shutter-track" id="shutter-track-0"></div></div>
+      <div class="shutter-col"><div class="shutter-track" id="shutter-track-1"></div></div>
+      <div class="shutter-col"><div class="shutter-track" id="shutter-track-2"></div></div>
+      <div class="shutter-col"><div class="shutter-track" id="shutter-track-3"></div></div>
+    </div>
+    <div id="intro-shutter-dimmer"></div>
+    <div class="shutter-center-hud" id="shutter-center-hud">
+      <div class="shutter-eq" id="shutter-eq">
+        <div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div>
+        <div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div>
+      </div>
+      <div id="shutter-hud-text">TOÀN CẢNH THỂ THAO 24 GIỜ QUA</div>
+      <div class="shutter-hud-badge">TOÀN CẢNH HÔM NAY</div>
+    </div>
+  </div>
+
+  <!-- Sân khấu Mở Đầu Phương án 3: 3D Coverflow Tunnel (z-index 20..24) -->
+  <div id="intro-coverflow-stage">
+    <div class="coverflow-grid-bg"></div>
+    <div class="coverflow-floor-glow"></div>
+    <div id="coverflow-cards-host"></div>
   </div>
 
   <!-- Sân khấu nội dung ảnh từng câu (z-index 25) -->
@@ -1332,11 +1642,20 @@
     return `object-position:${pos};transform-origin:${orig};${extraCss}`;
   }
 
-  // 3a. Khởi tạo Bức Tường 3 Dải Phim Chạy Ngược Chiều nếu đây là Cảnh Mở Đầu (ribbon_wall)
+  // 3a. Khởi tạo sân khấu Mở Đầu Điện Ảnh theo `intro_mode` (ribbon_wall | shutter_trailer | coverflow_3d)
   const introMode = (data.intro_mode || "").toLowerCase();
   const introWallImgs = Array.isArray(data.intro_wall_images) ? data.intro_wall_images : [];
+  const finaleSent = sentences.find(s => s.layout === "intro_finale" || s.is_bridge);
+  const totIntroDur = Number(data.total_duration || (sentences.length ? sentences[sentences.length - 1].end : 25.0));
+  const sharedRampStartSec = finaleSent ? finaleSent.start : Math.max(0, totIntroDur - 4.0);
+
   const isRibbonIntro = (introMode === "ribbon_wall" && introWallImgs.length >= 4);
-  const ribbonState = { active: false, tracks: [], loopWidths: [], speedFactors: [1.0, 1.14, 1.24], dirs: [-1, 1, -1], rampStartSec: 9999 };
+  const isShutterIntro = (introMode === "shutter_trailer" && introWallImgs.length >= 4);
+  const isCoverflowIntro = (introMode === "coverflow_3d" && introWallImgs.length >= 4);
+
+  const ribbonState = { active: false, tracks: [], loopWidths: [], speedFactors: [1.0, 1.14, 1.24], dirs: [-1, 1, -1], rampStartSec: sharedRampStartSec };
+  const shutterState = { active: false, drumFrames: [], drumImgs: [], drumEl: null, gridEl: null, scanEl: null, hudEl: null, hudTextEl: null, eqBars: [], tracks: [], loopHeights: [], dirs: [-1, 1, -1, 1], rampStartSec: sharedRampStartSec, sentHud: [], beatCredits: [] };
+  const coverflowState = { active: false, hostEl: null, cards: [], imgs: [], rampStartSec: sharedRampStartSec };
 
   if (isRibbonIntro) {
     const wallEl = document.getElementById("intro-ribbon-wall");
@@ -1362,10 +1681,78 @@
         ribbonState.loopWidths[r] = baseList.length * rowStrides[r];
       }
     }
-    const finaleSent = sentences.find(s => s.layout === "intro_finale" || s.is_bridge);
-    const totDur = Number(data.total_duration || (sentences.length ? sentences[sentences.length - 1].end : 25.0));
-    ribbonState.rampStartSec = finaleSent ? finaleSent.start : Math.max(0, totDur - 4.0);
     ribbonState.active = true;
+  } else if (isShutterIntro) {
+    const shEl = document.getElementById("intro-shutter-stage");
+    if (shEl) shEl.style.display = "block";
+    shutterState.drumEl = document.getElementById("intro-drumroll-stage");
+    shutterState.gridEl = document.getElementById("intro-shutter-grid");
+    shutterState.scanEl = document.getElementById("shutter-scanline");
+    shutterState.hudEl = document.getElementById("shutter-center-hud");
+    shutterState.hudTextEl = document.getElementById("shutter-hud-text");
+    shutterState.eqBars = Array.from(document.querySelectorAll("#shutter-eq .eq-bar"));
+
+    // Drumroll: chọn 10 ảnh tiêu biểu trải đều Việt Nam & Quốc tế
+    const drumPick = [];
+    const stride = Math.max(1, Math.floor(introWallImgs.length / 10));
+    for (let i = 0; i < introWallImgs.length && drumPick.length < 10; i += stride) {
+      drumPick.push(introWallImgs[i]);
+    }
+    while (drumPick.length < 10) {
+      drumPick.push(introWallImgs[drumPick.length % introWallImgs.length]);
+    }
+    if (shutterState.drumEl) {
+      const scanHtml = `<div class="shutter-scanline-bar" id="shutter-scanline"></div>`;
+      const framesHtml = drumPick.map((im, idx) =>
+        `<div class="drum-frame" id="drum-frame-${idx}"><img src="${im.src}" style="${_imgPosStyle(im)}"></div>`
+      ).join("");
+      shutterState.drumEl.innerHTML = framesHtml + scanHtml;
+      shutterState.scanEl = document.getElementById("shutter-scanline");
+      shutterState.drumFrames = drumPick.map((_, idx) => document.getElementById(`drum-frame-${idx}`));
+      shutterState.drumImgs = drumPick;
+    }
+
+    // 4 Cột Màn Trập (mỗi cột chứa >= 8 ảnh nối vòng)
+    const colBuckets = [[], [], [], []];
+    introWallImgs.forEach((im, idx) => { colBuckets[idx % 4].push(im); });
+    const tileStride = 414; // 400px height + 14px gap
+    for (let c = 0; c < 4; c++) {
+      let baseCol = colBuckets[c].length ? colBuckets[c].slice() : introWallImgs.slice();
+      while (baseCol.length < 8) {
+        baseCol = baseCol.concat(colBuckets[c].length ? colBuckets[c] : introWallImgs);
+      }
+      const doubledCol = baseCol.concat(baseCol);
+      const trkEl = document.getElementById(`shutter-track-${c}`);
+      if (trkEl) {
+        trkEl.innerHTML = doubledCol.map((im) => {
+          const tag = im.group ? `<div class="shutter-tile-tag">${im.group}</div>` : "";
+          return `<div class="shutter-tile"><img src="${im.src}" style="${_imgPosStyle(im)}">${tag}</div>`;
+        }).join("");
+        shutterState.tracks[c] = trkEl;
+        shutterState.loopHeights[c] = baseCol.length * tileStride;
+      }
+    }
+    shutterState.sentHud = sentences.map(s => ({
+      start: s.start,
+      end: s.end,
+      text: (s.stat_badge && s.stat_badge.value) ? s.stat_badge.value : "TOÀN CẢNH THỂ THAO 24 GIỜ QUA"
+    }));
+    shutterState.beatCredits = colBuckets[0].length ? colBuckets[0] : introWallImgs;
+    shutterState.active = true;
+  } else if (isCoverflowIntro) {
+    const cfEl = document.getElementById("intro-coverflow-stage");
+    if (cfEl) cfEl.style.display = "block";
+    const hostEl = document.getElementById("coverflow-cards-host");
+    if (hostEl) {
+      hostEl.innerHTML = introWallImgs.map((im, idx) => {
+        const badge = im.group ? `<div class="cf-card-badge">${im.group}</div>` : "";
+        return `<div class="cf-card" id="cf-card-${idx}"><img src="${im.src}" style="${_imgPosStyle(im)}">${badge}</div>`;
+      }).join("");
+      coverflowState.hostEl = hostEl;
+      coverflowState.cards = introWallImgs.map((_, idx) => document.getElementById(`cf-card-${idx}`));
+      coverflowState.imgs = introWallImgs;
+      coverflowState.active = true;
+    }
   }
   const logoSrcResolved = (document.querySelector(".channel-logo") && document.querySelector(".channel-logo").getAttribute("src")) || "";
 
@@ -1396,51 +1783,64 @@
     ` : "";
 
     if (sent.layout === "intro_hero") {
-      const teaserHtml = (sent.stat_badge && sent.stat_badge.value) ? `
-        <div class="intro-teaser-pill ${imgs.length <= 1 ? 'single-align' : ''}" id="intro-teaser-${sIdx}">
-          <span class="intro-teaser-kicker">${sent.stat_badge.label || "TÂM ĐIỂM"}</span>
-          <span class="intro-teaser-sep">•</span>
-          <span class="intro-teaser-val">${sent.stat_badge.value}</span>
-        </div>
-      ` : "";
-      if (imgs.length <= 1) {
-        stage.innerHTML = `
-          <div class="layout-intro-hero">
-            <div class="intro-hero-card single" id="intro-card-a-${sIdx}">
-              <div class="corner-bracket top-left"></div>
-              <div class="corner-bracket top-right"></div>
-              <div class="corner-bracket bottom-left"></div>
-              <div class="corner-bracket bottom-right"></div>
-              <div class="intro-light-sweep" id="sweep-a-${sIdx}"></div>
-              <img class="intro-hero-img" id="img-a-${sIdx}" src="${mainImg}" style="${_imgPosStyle(imObj1)}">
-            </div>
-            ${teaserHtml}
+      if (isShutterIntro) {
+        stage.innerHTML = `<div class="layout-intro-hero"></div>`;
+      } else if (isCoverflowIntro) {
+        const cfTeaser = (sent.stat_badge && sent.stat_badge.value) ? `
+          <div class="intro-teaser-pill cf-align" id="intro-teaser-${sIdx}">
+            <span class="intro-teaser-kicker">${sent.stat_badge.label || "TÂM ĐIỂM"}</span>
+            <span class="intro-teaser-sep">•</span>
+            <span class="intro-teaser-val">${sent.stat_badge.value}</span>
           </div>
-        `;
+        ` : "";
+        stage.innerHTML = `<div class="layout-intro-hero">${cfTeaser}</div>`;
       } else {
-        stage.innerHTML = `
-          <div class="layout-intro-hero">
-            <div class="intro-hero-card dual-a" id="intro-card-a-${sIdx}">
-              <div class="corner-bracket top-left"></div>
-              <div class="corner-bracket top-right"></div>
-              <div class="corner-bracket bottom-left"></div>
-              <div class="corner-bracket bottom-right"></div>
-              <div class="intro-light-sweep" id="sweep-a-${sIdx}"></div>
-              <img class="intro-hero-img" id="img-a-${sIdx}" src="${mainImg}" style="${_imgPosStyle(imObj1)}">
-            </div>
-            <div class="intro-hero-card dual-b" id="intro-card-b-${sIdx}" style="opacity:0;visibility:hidden;">
-              <div class="corner-bracket top-left"></div>
-              <div class="corner-bracket top-right"></div>
-              <div class="corner-bracket bottom-left"></div>
-              <div class="corner-bracket bottom-right"></div>
-              <div class="intro-light-sweep" id="sweep-b-${sIdx}"></div>
-              <img class="intro-hero-img" id="img-b-${sIdx}" src="${img2}" style="${_imgPosStyle(imObj2)}">
-              ${imgs.length > 2 ? `<img class="intro-hero-img" id="img-c-${sIdx}" src="${img3}" style="${_imgPosStyle(imObj3, 'position:absolute;inset:0;opacity:0;')}">` : ""}
-              ${img4 ? `<img class="intro-hero-img" id="img-d-${sIdx}" src="${img4}" style="${_imgPosStyle(imObj4, 'position:absolute;inset:0;opacity:0;')}">` : ""}
-            </div>
-            ${teaserHtml}
+        const teaserHtml = (sent.stat_badge && sent.stat_badge.value) ? `
+          <div class="intro-teaser-pill ${imgs.length <= 1 ? 'single-align' : ''}" id="intro-teaser-${sIdx}">
+            <span class="intro-teaser-kicker">${sent.stat_badge.label || "TÂM ĐIỂM"}</span>
+            <span class="intro-teaser-sep">•</span>
+            <span class="intro-teaser-val">${sent.stat_badge.value}</span>
           </div>
-        `;
+        ` : "";
+        if (imgs.length <= 1) {
+          stage.innerHTML = `
+            <div class="layout-intro-hero">
+              <div class="intro-hero-card single" id="intro-card-a-${sIdx}">
+                <div class="corner-bracket top-left"></div>
+                <div class="corner-bracket top-right"></div>
+                <div class="corner-bracket bottom-left"></div>
+                <div class="corner-bracket bottom-right"></div>
+                <div class="intro-light-sweep" id="sweep-a-${sIdx}"></div>
+                <img class="intro-hero-img" id="img-a-${sIdx}" src="${mainImg}" style="${_imgPosStyle(imObj1)}">
+              </div>
+              ${teaserHtml}
+            </div>
+          `;
+        } else {
+          stage.innerHTML = `
+            <div class="layout-intro-hero">
+              <div class="intro-hero-card dual-a" id="intro-card-a-${sIdx}">
+                <div class="corner-bracket top-left"></div>
+                <div class="corner-bracket top-right"></div>
+                <div class="corner-bracket bottom-left"></div>
+                <div class="corner-bracket bottom-right"></div>
+                <div class="intro-light-sweep" id="sweep-a-${sIdx}"></div>
+                <img class="intro-hero-img" id="img-a-${sIdx}" src="${mainImg}" style="${_imgPosStyle(imObj1)}">
+              </div>
+              <div class="intro-hero-card dual-b" id="intro-card-b-${sIdx}" style="opacity:0;visibility:hidden;">
+                <div class="corner-bracket top-left"></div>
+                <div class="corner-bracket top-right"></div>
+                <div class="corner-bracket bottom-left"></div>
+                <div class="corner-bracket bottom-right"></div>
+                <div class="intro-light-sweep" id="sweep-b-${sIdx}"></div>
+                <img class="intro-hero-img" id="img-b-${sIdx}" src="${img2}" style="${_imgPosStyle(imObj2)}">
+                ${imgs.length > 2 ? `<img class="intro-hero-img" id="img-c-${sIdx}" src="${img3}" style="${_imgPosStyle(imObj3, 'position:absolute;inset:0;opacity:0;')}">` : ""}
+                ${img4 ? `<img class="intro-hero-img" id="img-d-${sIdx}" src="${img4}" style="${_imgPosStyle(imObj4, 'position:absolute;inset:0;opacity:0;')}">` : ""}
+              </div>
+              ${teaserHtml}
+            </div>
+          `;
+        }
       }
     } else if (sent.layout === "intro_finale") {
       const subLine = (!data.hide_date_chip && dateStr) ? `TOÀN CẢNH BẢN TIN • ${dateStr}` : "TOÀN CẢNH VIỆT NAM & THẾ GIỚI";
@@ -1741,73 +2141,76 @@
     }
 
     if (sent.layout === "intro_hero") {
-      // Đảm bảo tường băng ảnh ở độ sâu vừa phải để tôn khung Hero Spotlight
-      tl.to("#intro-wall-dimmer", { opacity: 0.88, duration: 0.32, ease: "power2.out" }, sStart);
-      if (imgs.length <= 1) {
-        tl.fromTo(`#intro-card-a-${sIdx}`,
-          { autoAlpha: 0, scale: 1.13, y: 24 },
-          { autoAlpha: 1, scale: 1.0, y: 0, duration: 0.42, ease: "expo.out" },
-          sStart
-        );
-        tl.fromTo(`#sweep-a-${sIdx}`,
-          { xPercent: -190 },
-          { xPercent: 340, duration: 0.68, ease: "power2.out" },
-          sStart + 0.06
-        );
-        tl.fromTo(`#img-a-${sIdx}`,
-          { scale: 1.0 },
-          { scale: 1.045, duration: sDur, ease: "none" },
-          sStart
-        );
-      } else {
-        tl.fromTo(`#intro-card-a-${sIdx}`,
-          { autoAlpha: 0, scale: 1.13, y: 24, rotation: -1.4 },
-          { autoAlpha: 1, scale: 1.0, y: 0, rotation: -0.6, duration: 0.42, ease: "expo.out" },
-          sStart
-        );
-        tl.fromTo(`#sweep-a-${sIdx}`,
-          { xPercent: -190 },
-          { xPercent: 340, duration: 0.68, ease: "power2.out" },
-          sStart + 0.06
-        );
-        tl.fromTo(`#img-a-${sIdx}`,
-          { scale: 1.0 },
-          { scale: 1.04, duration: sDur, ease: "none" },
-          sStart
-        );
-        const tB = sStart + sDur * 0.44;
-        tl.to(`#intro-card-a-${sIdx}`,
-          { scale: 0.96, filter: "brightness(0.56) saturate(0.86)", duration: 0.40, ease: "power2.out" },
-          tB
-        );
-        tl.fromTo(`#intro-card-b-${sIdx}`,
-          { autoAlpha: 0, scale: 1.13, y: 26, rotation: 1.6 },
-          { autoAlpha: 1, scale: 1.0, y: 0, rotation: 0.7, duration: 0.44, ease: "expo.out" },
-          tB
-        );
-        tl.fromTo(`#sweep-b-${sIdx}`,
-          { xPercent: -190 },
-          { xPercent: 340, duration: 0.68, ease: "power2.out" },
-          tB + 0.06
-        );
-        tl.fromTo(`#img-b-${sIdx}`,
-          { scale: 1.0 },
-          { scale: 1.04, duration: Math.max(0.4, sEnd - tB), ease: "none" },
-          tB
-        );
-        _setPhotoCreditAt(tB, imgs[1].credit);
-        if (imgs.length > 2) {
-          const tC = sStart + sDur * 0.68;
-          tl.fromTo(`#img-c-${sIdx}`, { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1.0, duration: 0.42, ease: "power2.out" }, tC);
-          _setPhotoCreditAt(tC, imgs[2].credit);
-        }
-        if (imgs.length > 3) {
-          const tD = sStart + sDur * 0.83;
-          tl.fromTo(`#img-d-${sIdx}`, { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1.0, duration: 0.42, ease: "power2.out" }, tD);
-          _setPhotoCreditAt(tD, imgs[3].credit);
+      if (isRibbonIntro) {
+        tl.to("#intro-wall-dimmer", { opacity: 0.88, duration: 0.32, ease: "power2.out" }, sStart);
+      }
+      if (!isShutterIntro && !isCoverflowIntro) {
+        if (imgs.length <= 1) {
+          tl.fromTo(`#intro-card-a-${sIdx}`,
+            { autoAlpha: 0, scale: 1.13, y: 24 },
+            { autoAlpha: 1, scale: 1.0, y: 0, duration: 0.42, ease: "expo.out" },
+            sStart
+          );
+          tl.fromTo(`#sweep-a-${sIdx}`,
+            { xPercent: -190 },
+            { xPercent: 340, duration: 0.68, ease: "power2.out" },
+            sStart + 0.06
+          );
+          tl.fromTo(`#img-a-${sIdx}`,
+            { scale: 1.0 },
+            { scale: 1.045, duration: sDur, ease: "none" },
+            sStart
+          );
+        } else {
+          tl.fromTo(`#intro-card-a-${sIdx}`,
+            { autoAlpha: 0, scale: 1.13, y: 24, rotation: -1.4 },
+            { autoAlpha: 1, scale: 1.0, y: 0, rotation: -0.6, duration: 0.42, ease: "expo.out" },
+            sStart
+          );
+          tl.fromTo(`#sweep-a-${sIdx}`,
+            { xPercent: -190 },
+            { xPercent: 340, duration: 0.68, ease: "power2.out" },
+            sStart + 0.06
+          );
+          tl.fromTo(`#img-a-${sIdx}`,
+            { scale: 1.0 },
+            { scale: 1.04, duration: sDur, ease: "none" },
+            sStart
+          );
+          const tB = sStart + sDur * 0.44;
+          tl.to(`#intro-card-a-${sIdx}`,
+            { scale: 0.96, filter: "brightness(0.56) saturate(0.86)", duration: 0.40, ease: "power2.out" },
+            tB
+          );
+          tl.fromTo(`#intro-card-b-${sIdx}`,
+            { autoAlpha: 0, scale: 1.13, y: 26, rotation: 1.6 },
+            { autoAlpha: 1, scale: 1.0, y: 0, rotation: 0.7, duration: 0.44, ease: "expo.out" },
+            tB
+          );
+          tl.fromTo(`#sweep-b-${sIdx}`,
+            { xPercent: -190 },
+            { xPercent: 340, duration: 0.68, ease: "power2.out" },
+            tB + 0.06
+          );
+          tl.fromTo(`#img-b-${sIdx}`,
+            { scale: 1.0 },
+            { scale: 1.04, duration: Math.max(0.4, sEnd - tB), ease: "none" },
+            tB
+          );
+          _setPhotoCreditAt(tB, imgs[1].credit);
+          if (imgs.length > 2) {
+            const tC = sStart + sDur * 0.68;
+            tl.fromTo(`#img-c-${sIdx}`, { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1.0, duration: 0.42, ease: "power2.out" }, tC);
+            _setPhotoCreditAt(tC, imgs[2].credit);
+          }
+          if (imgs.length > 3) {
+            const tD = sStart + sDur * 0.83;
+            tl.fromTo(`#img-d-${sIdx}`, { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1.0, duration: 0.42, ease: "power2.out" }, tD);
+            _setPhotoCreditAt(tD, imgs[3].credit);
+          }
         }
       }
-      if (sent.stat_badge && sent.stat_badge.value) {
+      if (!isShutterIntro && sent.stat_badge && sent.stat_badge.value) {
         tl.fromTo(`#intro-teaser-${sIdx}`,
           { autoAlpha: 0, x: -28 },
           { autoAlpha: 1, x: 0, duration: 0.38, ease: "power3.out" },
@@ -1815,8 +2218,13 @@
         );
       }
     } else if (sent.layout === "intro_finale") {
-      // Mở sáng bức tường 3 dải băng ảnh đang tăng tốc Speed-Ramp + khóa bảng hiệu trung tâm
-      tl.to("#intro-wall-dimmer", { opacity: 0.28, duration: 0.52, ease: "power2.out" }, sStart);
+      if (isRibbonIntro) {
+        tl.to("#intro-wall-dimmer", { opacity: 0.28, duration: 0.52, ease: "power2.out" }, sStart);
+      } else if (isShutterIntro) {
+        tl.to("#intro-shutter-dimmer", { opacity: 0.64, duration: 0.45, ease: "power2.out" }, sStart);
+      } else if (isCoverflowIntro) {
+        tl.to("#coverflow-cards-host", { opacity: 0.38, duration: 0.50, ease: "power2.out" }, sStart);
+      }
       _setPhotoCreditAt(sStart, "TOÀN CẢNH BẢN TIN");
       tl.fromTo(`#intro-crest-${sIdx}`,
         { autoAlpha: 0, scale: 1.18, y: 18 },
@@ -2102,12 +2510,156 @@
     }
   }
 
+  // Phương án 2: Fast-Cut Drumroll (0..1.80s) -> 4 Cột Màn Trập Snap-Settle (từ 1.80s trở đi)
+  function updateIntroShutter(sec) {
+    if (!shutterState.active) return;
+    const creditEl = document.getElementById("lt-photo-credit");
+    if (sec < 1.80) {
+      if (shutterState.drumEl) {
+        shutterState.drumEl.style.opacity = "1";
+        shutterState.drumEl.style.display = "block";
+      }
+      if (shutterState.gridEl) shutterState.gridEl.style.opacity = "0";
+      if (shutterState.hudEl) shutterState.hudEl.style.opacity = "0";
+
+      const idx = Math.min(9, Math.max(0, Math.floor(sec / 0.18)));
+      const localP = (sec % 0.18) / 0.18;
+      const zoom = 1.06 - 0.06 * localP;
+      shutterState.drumFrames.forEach((f, i) => {
+        if (!f) return;
+        if (i === idx) {
+          f.style.display = "block";
+          f.style.transform = `scale(${zoom.toFixed(4)})`;
+        } else {
+          f.style.display = "none";
+        }
+      });
+      if (shutterState.scanEl) {
+        const yPct = (sec / 1.80) * 814;
+        shutterState.scanEl.style.transform = `translateY(${yPct.toFixed(1)}px)`;
+      }
+      if (creditEl && shutterState.drumImgs[idx]) {
+        const cr = (shutterState.drumImgs[idx].credit || "TƯ LIỆU").toUpperCase();
+        creditEl.innerText = cr.startsWith("📷") ? cr : `📷 ẢNH: ${cr}`;
+      }
+      return;
+    }
+
+    // Giai đoạn 4 Cột Màn Trập
+    if (shutterState.drumEl) shutterState.drumEl.style.display = "none";
+    if (shutterState.gridEl) shutterState.gridEl.style.opacity = "1";
+
+    const beatSec = 1.80;
+    const tGrid = sec - beatSec;
+    const beatIdx = Math.floor(tGrid / beatSec);
+    const bt = tGrid - beatIdx * beatSec;
+    const snapDur = 0.38;
+    const prog = bt <= snapDur
+      ? (1.0 - Math.pow(2.0, -10.0 * Math.min(1, bt / snapDur))) * 402.0
+      : 402.0 + ((bt - snapDur) / (beatSec - snapDur)) * 12.0;
+
+    const tileStride = 414.0;
+    for (let c = 0; c < 4; c++) {
+      const trk = shutterState.tracks[c];
+      const lh = shutterState.loopHeights[c] || 3312;
+      if (!trk) continue;
+      const colShift = beatIdx * tileStride + prog + c * 92;
+      const d = ((colShift % lh) + lh) % lh;
+      const ty = shutterState.dirs[c] < 0 ? -d : (-lh + d);
+      trk.style.transform = `translate3d(0, ${ty.toFixed(2)}px, 0)`;
+    }
+
+    // Dải băng HUD trung tâm kèm 7 vạch Equalizer động (tắt dần trước intro_finale)
+    if (shutterState.hudEl) {
+      if (sec < shutterState.rampStartSec - 0.12) {
+        const introFade = Math.min(1.0, (sec - 1.80) / 0.30);
+        shutterState.hudEl.style.opacity = introFade.toFixed(3);
+        const curS = shutterState.sentHud.find(s => sec >= s.start && sec < s.end) || shutterState.sentHud[0];
+        if (curS && shutterState.hudTextEl) shutterState.hudTextEl.textContent = curS.text;
+        shutterState.eqBars.forEach((b, i) => {
+          const h = 10 + 18 * (0.5 + 0.5 * Math.sin(sec * 18.0 + i * 0.95));
+          b.style.height = `${h.toFixed(1)}px`;
+        });
+      } else {
+        shutterState.hudEl.style.opacity = "0";
+      }
+    }
+
+    if (creditEl && shutterState.beatCredits.length && sec < shutterState.rampStartSec) {
+      const bImg = shutterState.beatCredits[beatIdx % shutterState.beatCredits.length];
+      if (bImg) {
+        const cr = (bImg.credit || "TƯ LIỆU").toUpperCase();
+        creditEl.innerText = cr.startsWith("📷") ? cr : `📷 ẢNH: ${cr}`;
+      }
+    }
+  }
+
+  // Phương án 3: Đường Hầm Thẻ 3D Coverflow Tunnel (seek-safe 100%)
+  function updateIntroCoverflow(sec) {
+    if (!coverflowState.active) return;
+    const totalCards = coverflowState.cards.length;
+    if (!totalCards) return;
+
+    const rStart = coverflowState.rampStartSec;
+    let ph = 0.0;
+    if (sec <= rStart) {
+      ph = Math.max(0, sec) * 2.15;
+    } else {
+      const basePh = rStart * 2.15;
+      const dt = Math.min(1.2, Math.max(0, sec - rStart));
+      const tNorm = dt / 1.2;
+      const easeSweep = tNorm < 0.5 ? 4 * tNorm * tNorm * tNorm : 1 - Math.pow(-2 * tNorm + 2, 3) / 2;
+      ph = basePh + easeSweep * 6.5;
+    }
+
+    // Khép vòng vô tận nếu tổng thẻ nhỏ hơn playhead
+    const centerRaw = ((Math.round(ph) % totalCards) + totalCards) % totalCards;
+    coverflowState.cards.forEach((card, idx) => {
+      if (!card) return;
+      // Chọn delta tuần hoàn ngắn nhất quanh phMod
+      const phMod = ((ph % totalCards) + totalCards) % totalCards;
+      let delta = idx - phMod;
+      if (delta > totalCards / 2) delta -= totalCards;
+      if (delta < -totalCards / 2) delta += totalCards;
+
+      const absD = Math.abs(delta);
+      if (absD > 3.6) {
+        card.style.display = "none";
+        return;
+      }
+      card.style.display = "block";
+      const tx = delta * 430.0;
+      const tz = -absD * 210.0;
+      const ry = Math.max(-38.0, Math.min(38.0, -delta * 26.0));
+      const sc = absD < 0.01 ? 1.06 : Math.max(0.76, 1.06 - absD * 0.10);
+      const br = Math.max(0.35, 1.0 - absD * 0.25);
+      const op = absD <= 2.6 ? 1.0 : Math.max(0.0, 1.0 - (absD - 2.6));
+      card.style.transform = `translate3d(${tx.toFixed(1)}px, 0, ${tz.toFixed(1)}px) rotateY(${ry.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
+      card.style.filter = `brightness(${br.toFixed(3)})`;
+      card.style.opacity = op.toFixed(3);
+      card.style.zIndex = String(100 - Math.round(absD * 10));
+      if (absD < 0.45 && sec < rStart) {
+        card.classList.add("is-center");
+      } else {
+        card.classList.remove("is-center");
+      }
+    });
+
+    const creditEl = document.getElementById("lt-photo-credit");
+    if (creditEl && sec < rStart && coverflowState.imgs[centerRaw]) {
+      const cr = (coverflowState.imgs[centerRaw].credit || "TƯ LIỆU").toUpperCase();
+      creditEl.innerText = cr.startsWith("📷") ? cr : `📷 ẢNH: ${cr}`;
+    }
+  }
+
   // 7. MÓC NỐI ĐỒNG HỒ ẢO (VIRTUAL CLOCK HOOK)
   window.updateAudioTime = function(sec) {
     if (window.mainTl) {
       window.mainTl.time(sec);
     }
     updateIntroRibbon(sec);
+    updateIntroShutter(sec);
+    updateIntroCoverflow(sec);
     window.updateKaraoke(sec);
 
     // Cập nhật Ticker offset (speed: 45px/giây)

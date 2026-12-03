@@ -545,7 +545,7 @@ def main() -> None:
     render_overview_sheet(overview_records, len(thethao_entries), QA_DIR / "contact_overview.jpg")
 
     if intro_entry is not None:
-        intro_entry = ensure_intro_bridge(intro_entry)
+        intro_entry = ensure_intro_bridge(intro_entry, day_str=DAY_STR)
         (OUT_DIR / "intro_hook.json").write_text(
             json.dumps(intro_entry, ensure_ascii=False, indent=2), encoding="utf-8"
         )

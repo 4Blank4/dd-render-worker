@@ -45,7 +45,9 @@ from diemdoc.log import banner, die, log, ok, step, warn
 from diemdoc.timeline import load_timeline
 from diemdoc.tts_text import prepare
 
-CODE_VERSION = "v4.1_diemdoc_nocut"
+CODE_VERSION = "v4.2_diemdoc_clause32"
+DEFAULT_MAX_WORDS_PER_CHUNK = 32
+DEFAULT_CLAUSE_PAUSE_SEC = 0.08
 
 
 def _split_into_sentences(text: str) -> List[str]:
@@ -62,13 +64,13 @@ def _split_into_sentences(text: str) -> List[str]:
     return sentences if sentences else ([text.strip()] if text.strip() else [])
 
 
-def _split_long_sentence(sentence: str, max_words: int = 60) -> List[str]:
+def _split_long_sentence(sentence: str, max_words: int = DEFAULT_MAX_WORDS_PER_CHUNK) -> List[str]:
     """
-    Tách câu dài (>max_words từ) tại các ranh giới cú pháp an toàn:
+    Tách câu dài (>max_words từ) tại các dấu ngắt nhịp ngắn hoặc ranh giới cú pháp tự nhiên:
     1. Dấu hai chấm (:), chấm phẩy (;), gạch ngang (—, -)
-    2. Dấu phẩy (,)
-    3. Liên từ phụ thuộc / đẳng lập (đồng thời, và, nhưng, trong khi, bởi vì)
-    Tuyệt đối không cắt ngang cụm từ hoặc chém đôi từ ngữ.
+    2. Dấu phẩy (,) — giữ nguyên dấu phẩy cuối phân mảnh để ViTTS giữ đúng ngữ điệu vế câu
+    3. Liên từ phụ thuộc / đẳng lập (trong khi, đồng thời, khiến, nhưng, bởi vì, tuy nhiên, qua đó, giúp, và)
+    Tuyệt đối không cắt ngang từ ghép.
     """
     words = sentence.split()
     if len(words) <= max_words:
@@ -78,10 +80,11 @@ def _split_long_sentence(sentence: str, max_words: int = 60) -> List[str]:
     for sep in [";", " — ", " - "]:
         if sep in sentence:
             parts = sentence.split(sep)
-            if all(len(p.split()) <= max_words for p in parts if p.strip()):
-                return [p.strip() + (sep if sep == ";" else "") for p in parts if p.strip()]
+            clean_parts = [p.strip() + (sep if sep == ";" else "") for p in parts if p.strip()]
+            if clean_parts and all(len(p.split()) <= max_words + 4 for p in clean_parts):
+                return clean_parts
 
-    # 2. Thử tách theo dấu phẩy
+    # 2. Thử tách theo dấu phẩy (gom tối đa ~max_words từ mỗi vế)
     comma_parts = sentence.split(",")
     if len(comma_parts) > 1:
         chunks = []
@@ -99,31 +102,57 @@ def _split_long_sentence(sentence: str, max_words: int = 60) -> List[str]:
                 cur = cp_str
         if cur:
             chunks.append(cur)
-        if all(len(c.split()) <= max_words + 15 for c in chunks):
-            return chunks
+        # Nếu vế sau khi tách dấu phẩy vẫn quá dài (không có phẩy ở vế cuối), tách tiếp vế đó theo liên từ
+        refined: List[str] = []
+        for ch in chunks:
+            if len(ch.split()) > max_words + 6:
+                refined.extend(_split_long_sentence(ch, max_words=max_words) if "," not in ch.rstrip(",") else _split_by_conjunctions(ch, max_words))
+            else:
+                refined.append(ch)
+        if refined:
+            return refined
 
     # 3. Thử tách tại liên từ tự nhiên
-    conjunctions = [" đồng thời ", " và ", " nhưng ", " trong khi ", " bởi vì "]
-    for conj in conjunctions:
-        if conj in sentence:
-            idx = sentence.find(conj)
-            left = sentence[:idx].strip()
-            right = sentence[idx:].strip()
-            if len(left.split()) <= max_words + 10 and len(right.split()) <= max_words + 10:
-                return [left, right]
+    conj_res = _split_by_conjunctions(sentence, max_words)
+    if len(conj_res) > 1:
+        return conj_res
 
     # 4. Fallback: Tách tại khoảng trắng giữa câu
     mid = len(words) // 2
-    return [" ".join(words[:mid]), " ".join(words[mid:])]
+    return [" ".join(words[:mid]) + ",", " ".join(words[mid:])]
 
 
-def build_chunks_from_text(raw_text: str, max_words_per_chunk: int = 60, inter_sentence_pause: float = 0.25) -> List[Dict[str, Any]]:
+def _split_by_conjunctions(text: str, max_words: int = DEFAULT_MAX_WORDS_PER_CHUNK) -> List[str]:
+    """Tách văn bản tại ranh giới liên từ tiếng Việt tự nhiên nếu không có dấu phẩy."""
+    words = text.split()
+    if len(words) <= max_words + 6:
+        return [text]
+    conjunctions = [
+        " trong khi ", " đồng thời ", " khiến ", " tuy nhiên ", " bởi vì ",
+        " qua đó ", " nhưng ", " giúp ", " còn ", " và ",
+    ]
+    for conj in conjunctions:
+        if conj in text:
+            idx = text.find(conj)
+            left = text[:idx].strip().rstrip(",")
+            right = text[idx:].strip()
+            if len(left.split()) >= 6 and len(right.split()) >= 6:
+                return [left + ",", right]
+    return [text]
+
+
+def build_chunks_from_text(
+    raw_text: str,
+    max_words_per_chunk: int = DEFAULT_MAX_WORDS_PER_CHUNK,
+    inter_sentence_pause: float = 0.25,
+    inter_clause_pause: float = DEFAULT_CLAUSE_PAUSE_SEC,
+) -> List[Dict[str, Any]]:
     """
     Phân tích văn bản kịch bản thành các chunk TTS tự nhiên:
     - Bóc tách các thẻ [PAUSE x.xs]
-    - Giữ nguyên vẹn từng câu hoàn chỉnh (<= max_words_per_chunk từ) để ViTTS phát âm tự nhiên 100%
-    - Bổ sung khoảng thở tự nhiên (0.25s) giữa các câu để giọng đọc có nhịp điệu chuyên nghiệp
-    - Trả về danh sách dict {type: 'speech'|'pause', text: str, pause_sec: float}
+    - Giữ nguyên vẹn câu ngắn (<= max_words_per_chunk từ); câu dài tự động tách theo dấu phẩy/liên từ
+      kèm khoảng lấy hơi nhẹ `inter_clause_pause` (0.08s) để ViTTS không tự khựng ngang giữa từ ghép.
+    - Bổ sung khoảng thở tự nhiên (0.25s) giữa các câu hoàn chỉnh.
     """
     pattern = r'\[PAUSE\s+([0-9.]+)s?\]'
     parts = re.split(pattern, raw_text)
@@ -145,13 +174,15 @@ def build_chunks_from_text(raw_text: str, max_words_per_chunk: int = 60, inter_s
         sentences = _split_into_sentences(text_block)
         for s in sentences:
             sub_s_list = _split_long_sentence(s, max_words=max_words_per_chunk)
-            for sub_s in sub_s_list:
+            for sub_idx, sub_s in enumerate(sub_s_list):
                 s_str = sub_s.strip()
                 if not s_str:
                     continue
                 chunks.append({"type": "speech", "text": s_str, "pause_sec": 0.0})
-                # Bổ sung khoảng thở tự nhiên nếu câu kết thúc bằng dấu chấm / chấm than / chấm hỏi
-                if inter_sentence_pause > 0 and s_str[-1] in ".!?":
+                is_last_sub = (sub_idx == len(sub_s_list) - 1)
+                if not is_last_sub and inter_clause_pause > 0:
+                    chunks.append({"type": "pause", "text": "", "pause_sec": inter_clause_pause})
+                elif is_last_sub and inter_sentence_pause > 0 and s_str[-1] in ".!?":
                     chunks.append({"type": "pause", "text": "", "pause_sec": inter_sentence_pause})
 
     # Dọn khoảng pause thừa ở cuối cùng của đoạn text nếu có
@@ -330,7 +361,7 @@ def run_voice_pipeline(project_name: str, scene_filter: int | None = None,
     speed = speed_override or chosen.get("speed", 1.12)
     pitch = chosen.get("pitch", 0.93)
     temperature = chosen.get("temperature", 0.6)
-    max_words_per_chunk = vcfg.get("max_words_per_chunk", 60)
+    max_words_per_chunk = vcfg.get("max_words_per_chunk", DEFAULT_MAX_WORDS_PER_CHUNK)
 
     banner(f"M3 — VOICE ({voice_name} | spd={speed} | pch={pitch})", project_name)
 

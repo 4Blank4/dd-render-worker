@@ -48,6 +48,39 @@ BANNED_PUBLIC_RE = re.compile(
 
 # Số kiểu 1.400, 32.000 (tránh bắt nhầm ngày dd.mm.yyyy)
 BAD_THOUSANDS_RE = re.compile(r"(?<!\d\.)\b\d{1,3}\.\d{3}\b(?!\.\d{2,4})")
+MAX_CLAUSE_WORDS_NO_PAUSE = 28
+MAX_SENTENCE_WORDS_PACING = 48
+_SENT_SPLIT_PACING_RE = re.compile(r"(?<=[.!?])(?<!\.\.\.)['\")\]»”’]*\s+")
+_CLAUSE_PUNCT_RE = re.compile(r"[,;:\u2014]+")
+
+
+def validate_tts_pacing(text: str) -> List[str]:
+    """
+    Kiểm tra nhịp ngắt câu & dấu phẩy để tránh ViTTS tự khựng giữa từ ghép (AGENTS.md 5.1):
+      - Cảnh báo nếu một câu quá dài (> 48 từ) mà không tách câu.
+      - Cảnh báo nếu một vế không có dấu phẩy/chấm phẩy (>, 28 từ liên tục).
+    """
+    issues: List[str] = []
+    clean = (text or "").strip()
+    if not clean:
+        return issues
+    for idx, sent in enumerate(_SENT_SPLIT_PACING_RE.split(clean), 1):
+        sent = sent.strip()
+        if not sent:
+            continue
+        w_cnt = len(sent.split())
+        if w_cnt > MAX_SENTENCE_WORDS_PACING:
+            issues.append(
+                f"câu {idx} dài {w_cnt} từ (>{MAX_SENTENCE_WORDS_PACING}), nên chèn dấu phẩy hoặc tách 2 câu ngắn"
+            )
+        for clause in _CLAUSE_PUNCT_RE.split(sent):
+            cl = clause.strip()
+            if cl and len(cl.split()) > MAX_CLAUSE_WORDS_NO_PAUSE:
+                issues.append(
+                    f"câu {idx} có vế liền {len(cl.split())} từ chưa có dấu phẩy (>{MAX_CLAUSE_WORDS_NO_PAUSE}): '{cl[:45]}...'"
+                )
+                break
+    return issues
 
 
 def _ahash(img: Image.Image) -> int:
@@ -144,6 +177,10 @@ def run_qa(day_str: str) -> Tuple[int, int]:
                 for iss in validate_open_loop_intro(item):
                     print(f"[WARN] {label} (Open-Loop Hook): {iss}")
                     warnings += 1
+            sum_txt = str(item.get("summary") or "")
+            for p_iss in validate_tts_pacing(sum_txt):
+                print(f"[WARN] {label}.summary (Nhịp ngắt TTS): {p_iss}")
+                warnings += 1
 
     # 2. Kiểm tra ảnh trong image_plan.json
     plan_p = day_dir / "image_plan.json"

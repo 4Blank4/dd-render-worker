@@ -924,11 +924,15 @@ def _collect_intro_wall_images(
     fallback_credit: str,
 ) -> List[Dict[str, Any]]:
     """
-    Thu thập tự động 1–2 ảnh HD đại diện từ TOÀN BỘ các bản tin trong ngày (`Tin_01` -> `Tin_N`)
-    để tạo Bức tường 3 dải phim chạy ngược chiều (`Cyber Ribbon Wall`) cho cảnh Mở đầu (`Intro 00`).
+    Thu thập tự động tối đa 3 ảnh HD khác nhau (khử trùng nội dung MD5) từ TOÀN BỘ các bản tin (`Tin_01` -> `Tin_N`),
+    xếp xen kẽ từng đợt (`vòng 1 -> vòng 2 -> vòng 3`) để các ảnh chạy lướt liên tiếp không bị lặp cùng một trận/tin.
     """
+    import hashlib
+
     wall: List[Dict[str, Any]] = []
     seen_paths: set[str] = set()
+    seen_hashes: set[str] = set()
+    per_item_picks: List[List[tuple[str, str, str]]] = []
 
     for o_it in items:
         try:
@@ -952,31 +956,47 @@ def _collect_intro_wall_images(
         if not cand_files:
             continue
 
-        # Chọn tối đa 2 ảnh tiêu biểu mỗi tin (ảnh mở đầu _1 và ảnh hành động giữa tin _3 hoặc _2)
-        picks = [cand_files[0]]
-        if len(cand_files) >= 3:
-            picks.append(cand_files[2])
-        elif len(cand_files) == 2:
-            picks.append(cand_files[1])
-
         raw_grp = str(o_it.get("group") or "").strip().upper()
         it_fallback_cred = clean_photo_credit(o_it.get("credit") or o_it.get("source")) or fallback_credit
 
-        for p_img in picks:
+        # Chọn tối đa 3 ảnh KHÔNG trùng nội dung (theo MD5) trên mỗi bản tin
+        item_bucket: List[tuple[str, str, str]] = []
+        for p_img in cand_files:
             if p_img in seen_paths or not os.path.exists(p_img):
                 continue
+            try:
+                with open(p_img, "rb") as fh:
+                    digest = hashlib.md5(fh.read()).hexdigest()
+            except Exception:
+                digest = p_img
+            if digest in seen_hashes:
+                continue
             seen_paths.add(p_img)
+            seen_hashes.add(digest)
+            item_bucket.append((p_img, str(sc_id), f"{raw_grp[:28]}||{it_fallback_cred}"))
+            if len(item_bucket) >= 3:
+                break
+        if item_bucket:
+            per_item_picks.append(item_bucket)
+
+    # Xếp xen kẽ từng đợt (tất cả ảnh 1 của mọi tin -> ảnh 2 của mọi tin -> ảnh 3 của mọi tin)
+    for wave_idx in range(3):
+        for bucket in per_item_picks:
+            if wave_idx >= len(bucket):
+                continue
+            p_img, item_id_str, meta = bucket[wave_idx]
+            grp_str, it_fb_cred = meta.split("||", 1)
             focal = compute_smart_focal_point(p_img)
             bname = os.path.basename(p_img)
-            cred = img_credits_map.get(bname, it_fallback_cred)
+            cred = img_credits_map.get(bname, it_fb_cred)
             wall.append({
                 "src": p_img,
                 "credit": cred,
                 "obj_pos": focal["obj_pos"],
                 "origin": focal["origin"],
                 "aspect_ratio": focal["aspect_ratio"],
-                "item_id": str(sc_id),
-                "group": raw_grp[:28],
+                "item_id": item_id_str,
+                "group": grp_str,
             })
 
     # Fallback cho dự án nhỏ chưa có Tin_01..Tin_N
@@ -1058,12 +1078,13 @@ def compute_daily_plan(items: List[Dict[str, Any]], date_str: str, img_dir: str)
             except Exception:
                 has_plan_json = False
 
-        # Riêng Cảnh Mở Đầu (Intro id=0, chế độ điện ảnh ribbon_wall mặc định):
+        # Riêng Cảnh Mở Đầu (Intro id=0, mặc định chọn 1 trong 2 kiểu `shutter_trailer` hoặc `coverflow_3d` mỗi ngày):
         # sử dụng layout chuyên biệt intro_hero (cho các câu mồi) + intro_finale (cho câu dẫn chuyển tiếp cuối),
         # đồng thời tự động rút ảnh đại diện từ các tin chính nếu Tin_00_* không khai báo riêng.
-        intro_mode_cfg = str(it.get("intro_mode") or "ribbon_wall").strip().lower()
+        from diemdoc.intro_bridge import is_bridge_sentence, pick_daily_intro_mode
+        raw_imode = str(it.get("intro_mode") or "").strip().lower()
+        intro_mode_cfg = raw_imode if (raw_imode and raw_imode != "auto") else pick_daily_intro_mode(date_str)
         if raw_num == 0 and intro_mode_cfg != "legacy":
-            from diemdoc.intro_bridge import is_bridge_sentence
 
             # Nếu không có Tin_00_*.jpg riêng, tự rút ảnh mở đầu từ các tin chính phân bố đều Việt Nam & Quốc tế
             has_own_intro_imgs = bool(glob.glob(os.path.join(img_dir, "Tin_00_*.jpg")) or glob.glob(os.path.join(img_dir, "Tin_0_*.jpg")))
@@ -1531,14 +1552,21 @@ def build_news_timeline(day_dir: str, item_id: int | str = "1", format_type: str
     intro_mode = ""
     intro_wall_images: List[Dict[str, Any]] = []
     if raw_num == 0 and format_type == "long":
-        cfg_imode = str(item.get("intro_mode") or "ribbon_wall").strip().lower()
+        from diemdoc.intro_bridge import pick_daily_intro_mode
+        raw_imode = str(item.get("intro_mode") or "").strip().lower()
+        cfg_imode = raw_imode if (raw_imode and raw_imode != "auto") else pick_daily_intro_mode(date_chip_text or dd_mm_str)
         if cfg_imode != "legacy":
             intro_mode = cfg_imode
             intro_wall_images = _collect_intro_wall_images(items, img_dir, img_credits_map, photo_credit)
 
     # SFX events
     raw_sfx_events = []
-    if intro_mode == "ribbon_wall":
+    if intro_mode == "shutter_trailer":
+        raw_sfx_events.extend([
+            {"sfx": "sub_drop_boom.mp3", "time": 0.02, "volume": 0.24},
+            {"sfx": "whoosh_cinematic_1.mp3", "time": 1.80, "volume": 0.22},
+        ])
+    elif intro_mode in ("ribbon_wall", "coverflow_3d"):
         raw_sfx_events.append({"sfx": "whoosh_cinematic_1.mp3", "time": 0.04, "volume": 0.22})
     if item.get("hook"):
         raw_sfx_events.extend([

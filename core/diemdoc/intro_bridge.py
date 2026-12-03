@@ -21,6 +21,20 @@ sys.dont_write_bytecode = True
 DEFAULT_INTRO_BRIDGE = "Chuyện gì đã thực sự diễn ra, mời quý vị cùng đi ngay vào từng diễn biến chi tiết."
 DEFAULT_INTRO_PRE_BRIDGE_PAUSE_SEC = 0.35
 DEFAULT_INTRO_POST_PAUSE_SEC = 0.75
+ALTERNATING_INTRO_MODES = ("shutter_trailer", "coverflow_3d")
+
+
+def pick_daily_intro_mode(day_str: str | None = None) -> str:
+    """
+    Chọn luân phiên 1 trong 2 phương án Intro điện ảnh cho bản tin ngày (`shutter_trailer` hoặc `coverflow_3d`).
+    Khớp xác định theo ngày (DD chẵn -> `shutter_trailer`, DD lẻ -> `coverflow_3d`).
+    """
+    raw = str(day_str or "").strip()
+    m = re.search(r"\b(\d{1,2})[./-](\d{1,2})\b", raw)
+    if m:
+        day_num = int(m.group(1))
+        return ALTERNATING_INTRO_MODES[day_num % 2]
+    return ALTERNATING_INTRO_MODES[0]
 
 _SENTENCE_SPLIT_RE = re.compile(r"(?<=[.!?])(?<!\.\.\.)['\")\]»”’]*\s+")
 _BRIDGE_CUE_MARKERS = (
@@ -81,12 +95,13 @@ def clamp_intro_pause_sec(val: Any, default_sec: float = DEFAULT_INTRO_POST_PAUS
     return round(min(1.0, max(0.5, num)), 3)
 
 
-def ensure_intro_bridge(intro: Dict[str, Any]) -> Dict[str, Any]:
+def ensure_intro_bridge(intro: Dict[str, Any], day_str: str | None = None) -> Dict[str, Any]:
     """
     Chuẩn hóa `intro_hook.json` (Video dài 16:9):
       - Bảo đảm có đúng 1 câu dẫn liên kết cuối `summary` & `voice_segments` do 1 giọng duy nhất đọc (idempotent 100%).
       - Tự động khử trùng lặp nếu dữ liệu đầu vào lỡ bị lặp 2 câu dẫn liên tiếp.
       - Gắn `post_pause_sec` mặc định 0.75s (nằm giữa 0.5–1.0s) để ngắt nhịp trước Tin 01.
+      - Nếu chưa chỉ định `intro_mode` (hoặc đặt `"auto"`), tự chọn 1 trong 2 kiểu (`shutter_trailer` hoặc `coverflow_3d`).
     """
     if not isinstance(intro, dict):
         return intro
@@ -134,7 +149,9 @@ def ensure_intro_bridge(intro: Dict[str, Any]) -> Dict[str, Any]:
     else:
         out["post_pause_sec"] = DEFAULT_INTRO_POST_PAUSE_SEC
 
-    out.setdefault("intro_mode", "ribbon_wall")
+    cur_mode = str(out.get("intro_mode") or "").strip().lower()
+    if not cur_mode or cur_mode == "auto":
+        out["intro_mode"] = pick_daily_intro_mode(day_str or out.get("group") or out.get("day"))
     return out
 
 

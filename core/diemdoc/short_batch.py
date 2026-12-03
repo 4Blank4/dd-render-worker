@@ -40,7 +40,7 @@ if str(ROOT_DIR / "core") not in sys.path:
 if str(ROOT_DIR / "engines" / "html") not in sys.path:
     sys.path.insert(0, str(ROOT_DIR / "engines" / "html"))
 
-from m3_voice import build_chunks_from_text, render_chunk_vitts, trim_segment_silence
+from m3_voice import DEFAULT_MAX_WORDS_PER_CHUNK, build_chunks_from_text, render_chunk_vitts, trim_segment_silence
 from m8_news_bridge import export_bridge_project
 from renderer import render_html_engine
 
@@ -166,18 +166,23 @@ def _synth_text_with_preset(ctx: ShortDayContext, model: Any, text: str, preset_
     voice_name = preset_info["voice_id"]
     spd, pch, temp = preset_info["speed"], preset_info["pitch"], preset_info["temperature"]
     clean_text, _ = prepare(text)
-    chunks = build_chunks_from_text(clean_text, max_words_per_chunk=60, inter_sentence_pause=0.25)
+    chunks = build_chunks_from_text(clean_text, max_words_per_chunk=DEFAULT_MAX_WORDS_PER_CHUNK, inter_sentence_pause=0.25)
     seg = AudioSegment.empty()
     for ch in chunks:
+        if ch.get("type") == "pause":
+            pause_ms = int(round(float(ch.get("pause_sec", 0.25)) * 1000))
+            if pause_ms > 0:
+                seg += AudioSegment.silent(duration=pause_ms)
+            continue
+        c_txt = (ch.get("text") or "").strip()
+        if not c_txt:
+            continue
         c_seg, _ = render_chunk_vitts(
-            model, ch["text"], voice_name,
+            model, c_txt, voice_name,
             temperature=temp, speed=spd, pitch=pch,
             cache_dir=ctx.cache_dir, use_cache=True, max_chars=768,
         )
         seg += trim_segment_silence(c_seg)
-        pause_ms = int(round(ch.get("pause_after", 0.25) * 1000))
-        if pause_ms > 0:
-            seg += AudioSegment.silent(duration=pause_ms)
     return apply_voice_standard(seg)
 
 
@@ -228,18 +233,23 @@ def synthesize_item_audio(ctx: ShortDayContext, model: Any, item: Dict[str, Any]
         apply_voice_standard(raw_title_seg).export(str(title_out), format="wav")
 
         clean_summary, _ = prepare(item["summary"])
-        chunks = build_chunks_from_text(clean_summary, max_words_per_chunk=60, inter_sentence_pause=0.25)
+        chunks = build_chunks_from_text(clean_summary, max_words_per_chunk=DEFAULT_MAX_WORDS_PER_CHUNK, inter_sentence_pause=0.25)
         summary_seg = AudioSegment.empty()
         for ch in chunks:
+            if ch.get("type") == "pause":
+                pause_ms = int(round(float(ch.get("pause_sec", 0.25)) * 1000))
+                if pause_ms > 0:
+                    summary_seg += AudioSegment.silent(duration=pause_ms)
+                continue
+            c_txt = (ch.get("text") or "").strip()
+            if not c_txt:
+                continue
             c_seg, _ = render_chunk_vitts(
-                model, ch["text"], voice_name,
+                model, c_txt, voice_name,
                 temperature=temp, speed=spd, pitch=pch,
                 cache_dir=ctx.cache_dir, use_cache=True, max_chars=768,
             )
             summary_seg += trim_segment_silence(c_seg)
-            pause_ms = int(round(ch.get("pause_after", 0.25) * 1000))
-            if pause_ms > 0:
-                summary_seg += AudioSegment.silent(duration=pause_ms)
 
         apply_voice_standard(raw_title_seg + AudioSegment.silent(duration=350) + summary_seg).export(str(full_out), format="wav")
 
