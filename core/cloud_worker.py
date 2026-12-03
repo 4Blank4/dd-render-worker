@@ -1118,8 +1118,10 @@ def _build_documentary_scene_project(
             "speaker": spk,
         })
 
-        # Tạo chunk Karaoke 10-11 từ để hiển thị sắc nét dạng tài liệu 16:9
-        words = interpolate_sentence_words(text, seg_start, seg_dur)
+        # Tạo chunk Karaoke 10-11 từ — truyền seg_end (không phải seg_dur) để không bị đảo ngược thời gian từ câu 2
+        words = interpolate_sentence_words(text, seg_start, seg_end)
+        if words:
+            assert all(w["end"] > w["start"] for w in words), f"Lỗi timing từ trong scene {sc.get('scene_id')}: {words[:3]}"
         for wi in range(0, len(words), 11):
             w_slice = words[wi : wi + 11]
             if w_slice:

@@ -90,7 +90,7 @@ BAR_RACE_SERIES = [
 
 DOCUMENTARY_SPEC = {
     "day": DAY_STR,
-    "out_video_name": "MU-Di-San-Huy-Hoang-Va-Ky-Luc-105-Nam-Pochettino.mp4",
+    "out_video_name": "MU-Di-San-Huy-Hoang-Va-Ky-Luc-105-Nam-Pochettino-2.mp4",
     "bgm": "bgm_editorial_4_investigative.mp3",
     "append_outro": True,
     "seo": {
@@ -159,6 +159,12 @@ DOCUMENTARY_SPEC = {
                     "credit": "SKY SPORTS",
                     "obj_pos": "center 20%",
                     "zoom_dir": 1,
+                    "icon": "alert",
+                    "slides": [
+                        {"image": "images/mu_newcastle_2.jpg", "credit": "SKY SPORTS", "obj_pos": "center 20%", "zoom_dir": 1},
+                        {"image": "images/st_james_park.jpg", "credit": "WIKIMEDIA COMMONS", "obj_pos": "center 35%", "zoom_dir": -1},
+                        {"image": "images/mu_newcastle_3.jpg", "credit": "SKY SPORTS", "obj_pos": "center 20%", "zoom_dir": 1},
+                    ],
                     "kicker": "ĐÊM ST JAMES' PARK",
                     "title": "Thất bại trước Newcastle và dấu hỏi lớn tại Old Trafford",
                     "stat_big": "1 - 2",
@@ -173,7 +179,7 @@ DOCUMENTARY_SPEC = {
                 },
                 {
                     "beat": 0,
-                    "speaker": "secondary",
+                    "speaker": "primary",
                     "text": "Rạng sáng 3 tháng 12 năm 2026, thất bại 1-2 trước Newcastle United đã xô đẩy Quỷ đỏ xuống vị trí thứ 19, nối dài chuỗi 11 trận liên tiếp không biết mùi chiến thắng.",
                 },
                 {
@@ -183,7 +189,7 @@ DOCUMENTARY_SPEC = {
                 },
                 {
                     "beat": 1,
-                    "speaker": "secondary",
+                    "speaker": "primary",
                     "text": "Lần gần nhất một thuyền trưởng Manchester United thua cả ba trận mở màn giải vô địch quốc gia, là từ thời John Chapman vào năm 1921.",
                 },
                 {
@@ -204,7 +210,7 @@ DOCUMENTARY_SPEC = {
         {
             "scene_id": 1,
             "chapter_title": "CHƯƠNG 01 • NỀN MÓNG BUSBY",
-            "chapter_tag": "CHIẾN TÍCH & CON NGƯỜI (1/4)",
+            "chapter_tag": "NỀN MÓNG DI SẢN",
             "chapter_label": "Chương 1: Từ thảm họa Munich đến đỉnh cao châu Âu 1968",
             "beats": [
                 {
@@ -214,6 +220,10 @@ DOCUMENTARY_SPEC = {
                     "image": "images/munich_clock.jpg",
                     "credit": "WIKIMEDIA COMMONS",
                     "obj_pos": "center center",
+                    "slides": [
+                        {"image": "images/munich_clock.jpg", "credit": "WIKIMEDIA COMMONS", "obj_pos": "center center", "zoom_dir": 1},
+                        {"image": "images/stretford_end.jpg", "credit": "WIKIMEDIA COMMONS", "obj_pos": "center 40%", "zoom_dir": -1},
+                    ],
                     "nodes": [
                         {"year": "1945", "label": "Sir Matt Busby tiếp quản, xây dựng triết lý trẻ hóa và tấn công"},
                         {"year": "1958", "label": "Thảm họa hàng không Munich cướp đi thế hệ Busby Babes"},
@@ -221,9 +231,9 @@ DOCUMENTARY_SPEC = {
                         {"year": "1937–2026", "label": "Chuỗi hơn 4000 trận liên tiếp dùng cầu thủ trưởng thành từ học viện"},
                     ],
                     "cards": [
-                        {"stat": "1968", "title": "Vô địch Cúp C1", "detail": "Thắng Benfica 4-1 sau hiệp phụ"},
-                        {"stat": "3 QBV", "title": "Holy Trinity", "detail": "Law 1964 • Charlton 1966 • Best 1968"},
-                        {"stat": "4000+", "title": "Trận học viện", "detail": "Di sản trẻ không CLB nào sánh kịp"},
+                        {"stat": "1968", "title": "Vô địch Cúp C1", "detail": "Thắng Benfica 4-1 sau hiệp phụ", "icon": "trophy"},
+                        {"stat": "3 QBV", "title": "Holy Trinity", "detail": "Law 1964 • Charlton 1966 • Best 1968", "icon": "award"},
+                        {"stat": "4000+", "title": "Trận học viện", "detail": "Di sản trẻ không CLB nào sánh kịp", "icon": "flame"},
                     ],
                 },
                 {
@@ -232,6 +242,11 @@ DOCUMENTARY_SPEC = {
                     "credit": "WIKIMEDIA COMMONS",
                     "obj_pos": "center 20%",
                     "zoom_dir": 1,
+                    "icon": "shield",
+                    "slides": [
+                        {"image": "images/sir_matt_busby_statue.jpg", "credit": "WIKIMEDIA COMMONS", "obj_pos": "center 20%", "zoom_dir": 1},
+                        {"image": "images/wembley_stadium.jpg", "credit": "WIKIMEDIA COMMONS", "obj_pos": "center 35%", "zoom_dir": -1},
+                    ],
                     "kicker": "KIẾN TRÚC SƯ VĨ ĐẠI ĐẦU TIÊN",
                     "title": "Sir Matt Busby và phép màu hồi sinh sau thảm kịch Munich",
                     "stat_big": "10 NĂM",
@@ -243,6 +258,12 @@ DOCUMENTARY_SPEC = {
                     "credit": "WIKIMEDIA COMMONS",
                     "obj_pos": "center 25%",
                     "zoom_dir": -1,
+                    "icon": "star",
+                    "slides": [
+                        {"image": "images/holy_trinity_statue.jpg", "credit": "WIKIMEDIA COMMONS", "obj_pos": "center 25%", "zoom_dir": -1},
+                        {"image": "images/george_best.jpg", "credit": "WIKIMEDIA ARCHIVE", "obj_pos": "center 18%", "zoom_dir": 1},
+                        {"image": "images/sir_matt_busby_statue.jpg", "credit": "WIKIMEDIA COMMONS", "obj_pos": "center 20%", "zoom_dir": -1},
+                    ],
                     "kicker": "BỘ BA THÁNH THẦN",
                     "title": "George Best, Denis Law và Sir Bobby Charlton",
                     "stat_big": "665",
@@ -277,7 +298,7 @@ DOCUMENTARY_SPEC = {
                 },
                 {
                     "beat": 1,
-                    "speaker": "secondary",
+                    "speaker": "primary",
                     "text": "Đúng mười năm sau bi kịch, vào năm 1968, Quỷ đỏ đánh bại Benfica 4-1 sau hiệp phụ tại Wembley, trở thành đội bóng Anh đầu tiên vô địch Cúp C1 châu Âu.",
                 },
                 {
@@ -287,7 +308,7 @@ DOCUMENTARY_SPEC = {
                 },
                 {
                     "beat": 2,
-                    "speaker": "secondary",
+                    "speaker": "primary",
                     "text": "Cả ba huyền thoại đều giành Quả bóng vàng châu Âu trong thập niên 1960, đóng góp tổng cộng 665 bàn thắng trong màu áo đỏ cho Manchester United.",
                 },
                 {
@@ -302,7 +323,7 @@ DOCUMENTARY_SPEC = {
                 },
                 {
                     "beat": 2,
-                    "speaker": "secondary",
+                    "speaker": "primary",
                     "text": "Và chính nền tảng tinh thần bất khuất từ thập niên 1960 đó, đã trở thành điểm tựa để câu lạc bộ bước vào kỷ nguyên rực rỡ nhất cuối thế kỷ 20.",
                 },
             ],
@@ -313,7 +334,7 @@ DOCUMENTARY_SPEC = {
         {
             "scene_id": 2,
             "chapter_title": "CHƯƠNG 02 • ĐẾ CHẾ SIR ALEX",
-            "chapter_tag": "CHIẾN TÍCH & CON NGƯỜI (2/4)",
+            "chapter_tag": "KỶ NGUYÊN VÀNG",
             "chapter_label": "Chương 2: Biểu đồ cuộc đua 20 danh hiệu Anh & triều đại Ferguson",
             "beats": [
                 {
@@ -334,6 +355,12 @@ DOCUMENTARY_SPEC = {
                     "credit": "WIKIMEDIA COMMONS",
                     "obj_pos": "center 18%",
                     "zoom_dir": 1,
+                    "icon": "trophy",
+                    "slides": [
+                        {"image": "images/sir_alex_ferguson.jpg", "credit": "WIKIMEDIA COMMONS", "obj_pos": "center 18%", "zoom_dir": 1},
+                        {"image": "images/sir_alex_statue_ot.jpg", "credit": "WIKIMEDIA COMMONS", "obj_pos": "center 20%", "zoom_dir": -1},
+                        {"image": "images/old_trafford_gold.jpg", "credit": "WIKIMEDIA COMMONS", "obj_pos": "center 40%", "zoom_dir": 1},
+                    ],
                     "kicker": "HUẤN LUYỆN VIÊN VĨ ĐẠI NHẤT",
                     "title": "Sir Alex Ferguson: 26 năm biến nỗi ám ảnh thành ngôi vương",
                     "stat_big": "38 CÚP",
@@ -345,6 +372,12 @@ DOCUMENTARY_SPEC = {
                     "credit": "WIKIMEDIA COMMONS",
                     "obj_pos": "center 40%",
                     "zoom_dir": -1,
+                    "icon": "star",
+                    "slides": [
+                        {"image": "images/paul_scholes.jpg", "credit": "WIKIMEDIA COMMONS", "obj_pos": "center 15%", "zoom_dir": 1},
+                        {"image": "images/stretford_end.jpg", "credit": "WIKIMEDIA COMMONS", "obj_pos": "center 40%", "zoom_dir": -1},
+                        {"image": "images/old_trafford_gold.jpg", "credit": "WIKIMEDIA COMMONS", "obj_pos": "center 40%", "zoom_dir": 1},
+                    ],
                     "kicker": "NHỮNG NGƯỜI ĐẶT VIÊN GẠCH",
                     "title": "Từ chất xúc tác Eric Cantona đến Thế hệ vàng 1992",
                     "stat_big": "1992",
@@ -359,7 +392,7 @@ DOCUMENTARY_SPEC = {
                 },
                 {
                     "beat": 0,
-                    "speaker": "secondary",
+                    "speaker": "primary",
                     "text": "Vào năm 1990, Liverpool đứng vững ở đỉnh cao với 18 lần đăng quang, trong khi Manchester United mới có vỏn vẹn 7 chiếc cúp sau 26 năm trắng tay.",
                 },
                 {
@@ -379,7 +412,7 @@ DOCUMENTARY_SPEC = {
                 },
                 {
                     "beat": 1,
-                    "speaker": "secondary",
+                    "speaker": "primary",
                     "text": "Tổng cộng 38 danh hiệu lớn nhỏ trong 26 năm cầm quân, giúp Sir Alex Ferguson trở thành chuẩn mực bất khả xâm phạm của bóng đá hiện đại.",
                 },
                 {
@@ -399,7 +432,7 @@ DOCUMENTARY_SPEC = {
                 },
                 {
                     "beat": 2,
-                    "speaker": "secondary",
+                    "speaker": "primary",
                     "text": "Những cái tên như Ryan Giggs, Paul Scholes, David Beckham, Gary Neville và Nicky Butt trở thành xương sống, giúp câu lạc bộ thống trị suốt nhiều năm.",
                 },
                 {
@@ -420,7 +453,7 @@ DOCUMENTARY_SPEC = {
         {
             "scene_id": 3,
             "chapter_title": "CHƯƠNG 03 • CÚ ĂN BA & TỦ CÚP",
-            "chapter_tag": "CHIẾN TÍCH & CON NGƯỜI (3/4)",
+            "chapter_tag": "ĐỈNH CAO CHÂU ÂU",
             "chapter_label": "Chương 3: Đêm Camp Nou 1999 và bộ sưu tập 68 danh hiệu",
             "beats": [
                 {
@@ -429,6 +462,12 @@ DOCUMENTARY_SPEC = {
                     "credit": "WIKIMEDIA ARCHIVE",
                     "obj_pos": "center 35%",
                     "zoom_dir": 1,
+                    "icon": "trophy",
+                    "slides": [
+                        {"image": "images/treble_1999.jpg", "credit": "WIKIMEDIA ARCHIVE", "obj_pos": "center 35%", "zoom_dir": 1},
+                        {"image": "images/camp_nou_stadium.jpg", "credit": "WIKIMEDIA COMMONS", "obj_pos": "center 40%", "zoom_dir": -1},
+                        {"image": "images/ucl_trophy_hands.jpg", "credit": "WIKIMEDIA COMMONS", "obj_pos": "center 25%", "zoom_dir": 1},
+                    ],
                     "kicker": "ĐỈNH CAO CAMP NOU • 26/05/1999",
                     "title": "102 giây điên rồ hoàn tất Cú ăn ba vĩ đại nhất lịch sử",
                     "stat_big": "90+1' & 90+3'",
@@ -440,6 +479,11 @@ DOCUMENTARY_SPEC = {
                     "credit": "WIKIMEDIA COMMONS",
                     "obj_pos": "center 20%",
                     "sfx": "chimes_reveal.mp3",
+                    "slides": [
+                        {"image": "images/premier_league_trophy.jpg", "credit": "WIKIMEDIA COMMONS", "obj_pos": "center 20%", "zoom_dir": 1},
+                        {"image": "images/ucl_trophy_hands.jpg", "credit": "WIKIMEDIA COMMONS", "obj_pos": "center 25%", "zoom_dir": -1},
+                        {"image": "images/wembley_stadium.jpg", "credit": "WIKIMEDIA COMMONS", "obj_pos": "center 35%", "zoom_dir": 1},
+                    ],
                     "spotlight": {
                         "badge": "ĐẾ CHẾ DANH HIỆU",
                         "title": "Tủ cúp đồ sộ bậc nhất xứ sở sương mù",
@@ -473,7 +517,7 @@ DOCUMENTARY_SPEC = {
                 },
                 {
                     "beat": 0,
-                    "speaker": "secondary",
+                    "speaker": "primary",
                     "text": "Chiến thắng 2-1 biến Manchester United thành câu lạc bộ Anh đầu tiên đoạt cú ăn ba trong một mùa giải, gồm Ngoại hạng Anh, FA Cup và Champions League.",
                 },
                 {
@@ -498,7 +542,7 @@ DOCUMENTARY_SPEC = {
                 },
                 {
                     "beat": 1,
-                    "speaker": "secondary",
+                    "speaker": "primary",
                     "text": "Không chỉ thống trị sân cỏ, Manchester United còn vươn mình thành thương hiệu thể thao toàn cầu, dẫn đầu doanh thu thương mại thế giới suốt nhiều thập kỷ.",
                 },
                 {
@@ -508,7 +552,7 @@ DOCUMENTARY_SPEC = {
                 },
                 {
                     "beat": 1,
-                    "speaker": "secondary",
+                    "speaker": "primary",
                     "text": "Trong giai đoạn rực rỡ đó, hàng tiền đạo với Dwight Yorke, Andy Cole, Ruud van Nistelrooy rồi Robin van Persie thay nhau bùng nổ, ghi dấu những mùa giải huyền thoại.",
                 },
                 {
@@ -524,7 +568,7 @@ DOCUMENTARY_SPEC = {
         {
             "scene_id": 4,
             "chapter_title": "CHƯƠNG 04 • CỘT MỐC CÁ NHÂN",
-            "chapter_tag": "CHIẾN TÍCH & CON NGƯỜI (4/4)",
+            "chapter_tag": "BIỂU TƯỢNG LỊCH SỬ",
             "chapter_label": "Chương 4: Rooney, Giggs, Ronaldo và đỉnh cao Moscow 2008",
             "beats": [
                 {
@@ -534,6 +578,11 @@ DOCUMENTARY_SPEC = {
                     "image": "images/wayne_rooney.jpg",
                     "credit": "WIKIMEDIA COMMONS",
                     "obj_pos": "center 12%",
+                    "slides": [
+                        {"image": "images/wayne_rooney.jpg", "credit": "WIKIMEDIA COMMONS", "obj_pos": "center 12%", "zoom_dir": 1},
+                        {"image": "images/paul_scholes.jpg", "credit": "WIKIMEDIA COMMONS", "obj_pos": "center 15%", "zoom_dir": -1},
+                        {"image": "images/george_best.jpg", "credit": "WIKIMEDIA ARCHIVE", "obj_pos": "center 18%", "zoom_dir": 1},
+                    ],
                     "bars": [
                         {"name": "Wayne Rooney", "meta": "(2004–2017 • Chân sút số 1)", "value": 253, "max": 265, "color": "#e66767", "display": "253 bàn"},
                         {"name": "Sir Bobby Charlton", "meta": "(1956–1973 • Biểu tượng)", "value": 249, "max": 265, "color": "#c98500", "display": "249 bàn"},
@@ -552,6 +601,11 @@ DOCUMENTARY_SPEC = {
                     "credit": "WIKIMEDIA COMMONS",
                     "obj_pos": "center 20%",
                     "zoom_dir": 1,
+                    "icon": "award",
+                    "slides": [
+                        {"image": "images/cristiano_ronaldo_2008.jpg", "credit": "WIKIMEDIA COMMONS", "obj_pos": "center 20%", "zoom_dir": 1},
+                        {"image": "images/ucl_2008_moscow.jpg", "credit": "WIKIMEDIA COMMONS", "obj_pos": "center 40%", "zoom_dir": -1},
+                    ],
                     "kicker": "CHUNG KẾT MOSCOW 2008",
                     "title": "Thế hệ thống trị châu Âu giai đoạn 2007 – 2011",
                     "stat_big": "3 CK C1",
@@ -563,6 +617,12 @@ DOCUMENTARY_SPEC = {
                     "credit": "WIKIMEDIA COMMONS",
                     "obj_pos": "center 40%",
                     "zoom_dir": -1,
+                    "icon": "shield",
+                    "slides": [
+                        {"image": "images/rio_ferdinand.jpg", "credit": "WIKIMEDIA ARCHIVE", "obj_pos": "center 18%", "zoom_dir": 1},
+                        {"image": "images/old_trafford_aerial.jpg", "credit": "WIKIMEDIA COMMONS", "obj_pos": "center 35%", "zoom_dir": -1},
+                        {"image": "images/stretford_end.jpg", "credit": "WIKIMEDIA COMMONS", "obj_pos": "center 40%", "zoom_dir": 1},
+                    ],
                     "kicker": "KHÔNG CHỈ LÀ BÀN THẮNG",
                     "title": "Bệ phóng phòng ngự thép từ Ferdinand, Vidic và Van der Sar",
                     "stat_big": "1311'",
@@ -597,7 +657,7 @@ DOCUMENTARY_SPEC = {
                 },
                 {
                     "beat": 1,
-                    "speaker": "secondary",
+                    "speaker": "primary",
                     "text": "Tại chung kết Champions League năm 2008 ở Moscow, Cristiano Ronaldo đánh đầu mở tỷ số trước Chelsea, rồi cùng Quỷ đỏ bước lên ngôi vô địch sau loạt luân lưu.",
                 },
                 {
@@ -617,7 +677,7 @@ DOCUMENTARY_SPEC = {
                 },
                 {
                     "beat": 2,
-                    "speaker": "secondary",
+                    "speaker": "primary",
                     "text": "Những con số biết nói ấy chính là lý do khiến người hâm mộ toàn cầu càng đau lòng, khi chứng kiến đội bóng trượt dài suốt nhiều năm hậu kỷ nguyên Ferguson.",
                 },
                 {
@@ -638,7 +698,7 @@ DOCUMENTARY_SPEC = {
         {
             "scene_id": 5,
             "chapter_title": "CHƯƠNG 05 • HỒ SƠ POCHETTINO",
-            "chapter_tag": "NĂNG LỰC & NGHỊCH LÝ (20%)",
+            "chapter_tag": "HỒ SƠ HUẤN LUYỆN VIÊN",
             "chapter_label": "Chương 5: Tài năng thực sự của Pochettino và cú rơi tại Old Trafford",
             "beats": [
                 {
@@ -662,7 +722,14 @@ DOCUMENTARY_SPEC = {
                     "credit": "WIKIMEDIA COMMONS",
                     "obj_pos": "center 40%",
                     "zoom_dir": 1,
-                    "kicker": "DẤU ẤN TOTTENHAM & PSG",
+                    "icon": "chart",
+                    "slides": [
+                        {"image": "images/tottenham_stadium.jpg", "credit": "WIKIMEDIA COMMONS", "obj_pos": "center 40%", "zoom_dir": 1},
+                        {"image": "images/parc_des_princes.jpg", "credit": "WIKIMEDIA COMMONS", "obj_pos": "center 35%", "zoom_dir": -1},
+                        {"image": "images/stamford_bridge.jpg", "credit": "WIKIMEDIA COMMONS", "obj_pos": "center 35%", "zoom_dir": 1},
+                        {"image": "images/metlife_stadium.jpg", "credit": "WIKIMEDIA COMMONS", "obj_pos": "center 35%", "zoom_dir": -1},
+                    ],
+                    "kicker": "DẤU ẤN TOTTENHAM, PSG & TUYỂN MỸ",
                     "title": "Xây dựng tập thể trẻ giàu năng lượng và 3 danh hiệu tại Pháp",
                     "stat_big": "65,5%",
                     "stat_label": "Tỷ lệ thắng cùng PSG và bệ phóng nâng tầm Kane, Son Heung-min",
@@ -673,6 +740,12 @@ DOCUMENTARY_SPEC = {
                     "credit": "SKY SPORTS",
                     "obj_pos": "center 20%",
                     "zoom_dir": -1,
+                    "icon": "alert",
+                    "slides": [
+                        {"image": "images/poch_tactics.jpg", "credit": "SKY SPORTS", "obj_pos": "center 20%", "zoom_dir": -1},
+                        {"image": "images/poch_match.jpg", "credit": "SKY SPORTS", "obj_pos": "center 18%", "zoom_dir": 1},
+                        {"image": "images/mu_newcastle_6.jpg", "credit": "SKY SPORTS", "obj_pos": "center 25%", "zoom_dir": -1},
+                    ],
                     "kicker": "ĐIỂM NGHẼN TẠI OLD TRAFFORD",
                     "title": "Triết lý pressing cường độ cao đụng phải đội hình rệu rã giữa mùa",
                     "stat_big": "0 / 9",
@@ -712,7 +785,7 @@ DOCUMENTARY_SPEC = {
                 },
                 {
                     "beat": 0,
-                    "speaker": "secondary",
+                    "speaker": "primary",
                     "text": "Ngay trước khi trở lại Anh, ông dẫn dắt đội tuyển Mỹ thắng 22 trong 36 trận, tiến vào vòng 1/8 World Cup 2026 và lập kỷ lục huấn luyện viên thắng nhiều nhất lịch sử đội tuyển tại giải.",
                 },
                 {
@@ -742,7 +815,7 @@ DOCUMENTARY_SPEC = {
                 },
                 {
                     "beat": 2,
-                    "speaker": "secondary",
+                    "speaker": "primary",
                     "text": "Dẫu vậy, giới chuyên môn vẫn ghi nhận sự kiên định của Pochettino trong phòng thay đồ, khi ông thẳng thắn yêu cầu các học trò nâng chuẩn kỷ luật tập luyện.",
                 },
                 {
@@ -758,7 +831,7 @@ DOCUMENTARY_SPEC = {
         {
             "scene_id": 6,
             "chapter_title": "CHƯƠNG 06 • BÁO CHÍ & DANH THỦ",
-            "chapter_tag": "NHẬN ĐỊNH TRỰC DIỆN (20%)",
+            "chapter_tag": "GÓC NHÌN CHUYÊN MÔN",
             "chapter_label": "Chương 6: Tiếng nói từ Gary Neville, Roy Keane, báo Anh & kết mở",
             "beats": [
                 {
@@ -806,6 +879,12 @@ DOCUMENTARY_SPEC = {
                     "credit": "WIKIMEDIA COMMONS",
                     "obj_pos": "center 35%",
                     "zoom_dir": 1,
+                    "icon": "flame",
+                    "slides": [
+                        {"image": "images/old_trafford_aerial.jpg", "credit": "WIKIMEDIA COMMONS", "obj_pos": "center 35%", "zoom_dir": 1},
+                        {"image": "images/old_trafford_gold.jpg", "credit": "WIKIMEDIA COMMONS", "obj_pos": "center 40%", "zoom_dir": -1},
+                        {"image": "images/st_james_park.jpg", "credit": "WIKIMEDIA COMMONS", "obj_pos": "center 35%", "zoom_dir": 1},
+                    ],
                     "kicker": "CÂU HỎI DÀNH CHO NGƯỜI HÂM MỘ",
                     "title": "Kiên nhẫn tái thiết cùng Pochettino hay lỗi nằm ở cấu trúc Old Trafford?",
                     "stat_big": "20 → 19",
@@ -845,7 +924,7 @@ DOCUMENTARY_SPEC = {
                 },
                 {
                     "beat": 2,
-                    "speaker": "secondary",
+                    "speaker": "primary",
                     "text": "Họ chỉ ra rằng Manchester United đã liên tục thay đổi từ Moyes, Van Gaal, Mourinho, Ten Hag tới Carrick và nay là Pochettino, nhưng kết cục hỗn loạn vẫn lặp lại.",
                 },
                 {
@@ -855,7 +934,7 @@ DOCUMENTARY_SPEC = {
                 },
                 {
                     "beat": 2,
-                    "speaker": "secondary",
+                    "speaker": "primary",
                     "text": "Truyền thông Anh cảnh báo đây là lần đầu tiên sau hơn nửa thế kỷ, Manchester United thực sự đứng trước áp lực sinh tồn của một cuộc đua trụ hạng.",
                 },
                 {
@@ -945,7 +1024,7 @@ def validate_documentary(spec: dict, thumbs: list) -> None:
 
     for sc in spec["scenes"]:
         sc_w = 0
-        # Kiểm tra toàn bộ file ảnh trong scene
+        # Kiểm tra toàn bộ file ảnh trong scene (bao gồm cả slides đa ảnh)
         for b in sc["beats"]:
             imgs_to_chk = []
             if b.get("image"):
@@ -954,6 +1033,9 @@ def validate_documentary(spec: dict, thumbs: list) -> None:
                 imgs_to_chk.append(b["left"]["image"])
             if b.get("right") and b["right"].get("image"):
                 imgs_to_chk.append(b["right"]["image"])
+            for sl in (b.get("slides") or []):
+                if sl.get("image"):
+                    imgs_to_chk.append(sl["image"])
             for rel in imgs_to_chk:
                 p = OUT_DIR / rel
                 assert p.exists(), f"Scene {sc['scene_id']} thiếu ảnh: {p}"
@@ -993,12 +1075,14 @@ def validate_documentary(spec: dict, thumbs: list) -> None:
         print(f"  Title {idx} ({len(full_t):2d} chars): {full_t}")
 
     est_sec = total_words / 4.22 + 12.0  # Dựa trên tốc độ đo thực tế ViTTS Cloud + pauses + Outro
-    print(f"\nTổng từ: {total_words} (Nam={speaker_words['primary']}w, Nữ={speaker_words['secondary']}w)")
+    prim_pct = (speaker_words["primary"] / max(1, total_words)) * 100.0
+    print(f"\nTổng từ: {total_words} (Nam={speaker_words['primary']}w [{prim_pct:.1f}%], Nữ={speaker_words['secondary']}w [{100-prim_pct:.1f}%])")
     print(f"Ước lượng thời lượng: ~{est_sec:.1f}s (~{est_sec/60:.2f} phút)")
     for sid, title, w in chapter_words:
         pct = (w / max(1, total_words)) * 100
         print(f"  - Scene {sid}: {w:4d} từ ({pct:4.1f}%) | {title}")
     assert 2400 <= total_words <= 2750, f"Tổng từ {total_words} nằm ngoài ngưỡng ~10 phút (2400..2750)"
+    assert prim_pct >= 80.0, f"Tỷ lệ giọng Nam {prim_pct:.1f}% < 80% (chỉ dùng giọng Nữ ở điểm nhấn số liệu & trích dẫn)"
 
 
 def main() -> None:
