@@ -1,0 +1,61 @@
+[
+  {
+    "suffix": "A",
+    "style": "cyber_split",
+    "image_file": "images/mu_newcastle_1.jpg",
+    "kicker": "HỒ SƠ DỮ LIỆU • MANCHESTER UNITED",
+    "headline": "MU CHẠM ĐÁY<br>105 NĂM",
+    "subtitle": "NHÌN LẠI ĐẾ CHẾ 20 LẦN VÔ ĐỊCH ANH & POCHETTINO",
+    "badge": "CHUYÊN ĐỀ",
+    "tag_a": "DI SẢN 1999 • 2008",
+    "tag_b": "KHỦNG HOẢNG 2026",
+    "obj_pos": "center 20%"
+  },
+  {
+    "suffix": "B",
+    "style": "magazine_bento",
+    "image_file": "images/sir_alex_ferguson.jpg",
+    "cards": [
+      {
+        "file": "images/sir_alex_ferguson.jpg",
+        "tag": "SIR ALEX 38 CÚP",
+        "pos": "center 18%"
+      },
+      {
+        "file": "images/poch_match.jpg",
+        "tag": "POCHETTINO 0/3",
+        "pos": "center 18%"
+      },
+      {
+        "file": "images/gary_neville.jpg",
+        "tag": "NEVILLE LÊN TIẾNG",
+        "pos": "center 15%"
+      }
+    ],
+    "kicker": "TỪ CÚ ĂN BA 1999 ĐẾN HẠNG 19 NHA",
+    "headline": "ĐẾ CHẾ VÀNG<br>SA LẦY",
+    "line1": "ĐẾ CHẾ 20 VĐQG",
+    "line2": "VÌ SAO SA LẦY?",
+    "subtitle": "BIỂU ĐỒ KỶ LỤC • POCHETTINO • BÁO CHÍ ANH",
+    "badge": "PHÂN TÍCH SÂU",
+    "tag_a": "DI SẢN QUỶ ĐỎ",
+    "tag_b": "ĐIỂM ĐỌC",
+    "obj_pos": "center 18%"
+  },
+  {
+    "suffix": "C",
+    "style": "clash_diagonal",
+    "image_file": "images/sir_alex_ferguson.jpg",
+    "right_image": "images/poch_tactics.jpg",
+    "kicker": "QUÁ KHỨ HUY HOÀNG VS THỰC TẠI KHẮC NGHIỆT",
+    "headline": "20 VĐQG ANH<br>VS KỶ LỤC 105 NĂM",
+    "line1": "20 LẦN VÔ ĐỊCH",
+    "line2": "ĐÁY 105 NĂM",
+    "subtitle": "CHUYÊN ĐỀ MAN UTD & MAURICIO POCHETTINO",
+    "badge": "ĐỐI CHIẾU",
+    "tag_a": "SIR ALEX • BUSBY",
+    "tag_b": "POCHETTINO",
+    "left_pos": "center 18%",
+    "right_pos": "center 20%"
+  }
+]
