@@ -1,0 +1,58 @@
+[
+  {
+    "suffix": "A",
+    "style": "cyber_split",
+    "badge": "BẢN TIN 04.12.2026",
+    "kicker": "NGOẠI HẠNG ANH • LA LIGA • CÚP ĐỨC",
+    "headline": "MU 39% RỚT HẠNG<br>YAMAL HẾT NĂM",
+    "subtitle": "Opta cảnh báo Quỷ đỏ • Yamal lỡ đại chiến Man City • Frankfurt thắng 5-2 Dortmund",
+    "footer_tag": "TIN NÓNG • 04.12",
+    "image_file": "outputs/04.12.2026/images/Tin_02_1.jpg",
+    "obj_pos": "center 20%",
+    "filter": "contrast(1.06) saturate(1.1)"
+  },
+  {
+    "suffix": "B",
+    "style": "magazine_bento",
+    "badge": "TOÀN CẢNH 04.12.2026",
+    "kicker": "NGOẠI HẠNG ANH • BƠI THẾ GIỚI • CÚP C2",
+    "headline": "MU NGUY CƠ RỚT HẠNG<br>6 KLTG BƠI • KỲ TÍCH",
+    "subtitle": "Opta dự đoán MU thoát hiểm • Bơi Bắc Kinh 19 KLTG • Phnom Penh Crown vào 1/8",
+    "footer_tag": "TIN NÓNG • 04.12",
+    "image_file": "outputs/04.12.2026/images/Tin_02_1.jpg",
+    "cards": [
+      {
+        "file": "outputs/04.12.2026/images/Tin_02_1.jpg",
+        "tag": "OPTA: MU 39,4% RỚT HẠNG",
+        "pos": "center 20%"
+      },
+      {
+        "file": "outputs/04.12.2026/images/Tin_12_1.jpg",
+        "tag": "BƠI BẮC KINH: 6 KLTG/ĐÊM",
+        "pos": "center 25%"
+      },
+      {
+        "file": "outputs/04.12.2026/images/Tin_17_1.jpg",
+        "tag": "CAMPUCHIA VÀO VÒNG 1/8",
+        "pos": "center 22%"
+      }
+    ],
+    "obj_pos": "center 20%",
+    "filter": "contrast(1.06) saturate(1.1)"
+  },
+  {
+    "suffix": "C",
+    "style": "clash_diagonal",
+    "badge": "TÂM ĐIỂM 04.12.2026",
+    "kicker": "CÚP ĐỨC • NGOẠI HẠNG ANH • U17 WORLD CUP",
+    "headline": "DORTMUND THẢM BẠI 2-5<br>SPURS THOÁT THUA 1-1",
+    "subtitle": "Ebnoutalib lập hat-trick hạ Dortmund • Bergvall cứu Spurs • Tứ kết U17 World Cup",
+    "footer_tag": "TIN NÓNG • 04.12",
+    "image_file": "outputs/04.12.2026/images/Tin_01_3.jpg",
+    "right_image": "outputs/04.12.2026/images/Tin_05_1.jpg",
+    "left_pos": "center 20%",
+    "right_pos": "center 20%",
+    "obj_pos": "center 20%",
+    "filter": "contrast(1.06) saturate(1.08)"
+  }
+]
