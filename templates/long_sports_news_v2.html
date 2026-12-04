@@ -1379,6 +1379,481 @@
     color: var(--accent-cyan);
     margin: 0 10px;
   }
+
+  /* ── 9. WIDGET NỘI DUNG & SỐ LIỆU ĐỘNG CYBER-STADIUM (V2.5) ── */
+  .dd-widget-stage {
+    position: absolute;
+    inset: 0;
+    z-index: 6;
+    overflow: hidden;
+  }
+  .dd-widget-scrim {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 42%, rgba(7, 11, 20, 0.72) 0%, rgba(5, 8, 15, 0.92) 100%);
+    z-index: 2;
+  }
+  .dd-widget-safe {
+    position: absolute;
+    top: 118px; left: 72px; right: 72px; bottom: 158px;
+    z-index: 8;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+  .dd-w-header {
+    width: 100%;
+    max-width: 1540px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 18px;
+    border-bottom: 1px solid rgba(0, 229, 255, 0.25);
+    padding-bottom: 10px;
+  }
+  .dd-w-kicker {
+    font-family: var(--font-heading);
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: var(--accent-cyan);
+    text-transform: uppercase;
+  }
+  .dd-w-title {
+    font-family: var(--font-heading);
+    font-size: 36px;
+    font-weight: 900;
+    color: #F8FAFC;
+    letter-spacing: 0.5px;
+    line-height: 1.12;
+  }
+  .dd-w-unit {
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 700;
+    color: #94A3B8;
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    padding: 6px 14px;
+    border-radius: 8px;
+  }
+
+  /* 9A. MATCH SCOREBOARD */
+  .dd-scoreboard-shell {
+    width: 100%;
+    max-width: 1480px;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 28px;
+    align-items: stretch;
+  }
+  .dd-sb-card {
+    background: linear-gradient(155deg, rgba(12, 18, 34, 0.92), rgba(7, 11, 20, 0.96));
+    border: 1.5px solid rgba(0, 229, 255, 0.42);
+    border-radius: 18px;
+    padding: 28px 32px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 36px rgba(0, 229, 255, 0.12);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .dd-sb-league {
+    font-family: var(--font-heading);
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: var(--accent-cyan);
+    text-transform: uppercase;
+  }
+  .dd-sb-teams {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    margin: 20px 0;
+  }
+  .dd-sb-team {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .dd-sb-team.away { text-align: right; align-items: flex-end; }
+  .dd-sb-team-bar {
+    width: 56px;
+    height: 6px;
+    border-radius: 4px;
+  }
+  .dd-sb-team-name {
+    font-family: var(--font-heading);
+    font-size: 32px;
+    font-weight: 900;
+    color: #FFFFFF;
+    line-height: 1.15;
+  }
+  .dd-sb-team-sub {
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 600;
+    color: #94A3B8;
+  }
+  .dd-sb-score-box {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: rgba(6, 9, 17, 0.92);
+    border: 2px solid rgba(0, 229, 255, 0.55);
+    border-radius: 14px;
+    padding: 14px 26px;
+    box-shadow: 0 0 28px rgba(0, 229, 255, 0.22);
+  }
+  .dd-sb-score-num {
+    font-family: var(--font-heading);
+    font-size: 68px;
+    font-weight: 900;
+    color: #FFFFFF;
+    line-height: 1;
+  }
+  .dd-sb-score-sep {
+    font-family: var(--font-heading);
+    font-size: 46px;
+    font-weight: 800;
+    color: var(--accent-cyan);
+    line-height: 1;
+  }
+  .dd-sb-events {
+    border-top: 1px solid rgba(148, 163, 184, 0.2);
+    padding-top: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .dd-sb-ev-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--font-body);
+    font-size: 19px;
+    font-weight: 600;
+    color: #E2E8F0;
+    background: rgba(15, 23, 42, 0.72);
+    border-left: 3px solid var(--accent-cyan);
+    padding: 7px 14px;
+    border-radius: 6px;
+  }
+  .dd-sb-ev-min {
+    font-family: var(--font-heading);
+    font-weight: 900;
+    color: var(--accent-cyan);
+    min-width: 58px;
+  }
+  .dd-sb-ev-side {
+    margin-left: auto;
+    font-size: 14px;
+    font-weight: 700;
+    color: #94A3B8;
+    text-transform: uppercase;
+  }
+  .dd-sb-photo-panel {
+    position: relative;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1.5px solid rgba(0, 229, 255, 0.42);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    min-height: 480px;
+    background: #060911;
+  }
+  .dd-sb-photo-panel img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* 9B. STAT BARS (BIỂU ĐỒ THANH NGANG) */
+  .dd-bars-shell {
+    width: 100%;
+    max-width: 1520px;
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: 28px;
+    align-items: center;
+  }
+  .dd-bars-card {
+    background: linear-gradient(155deg, rgba(12, 18, 34, 0.92), rgba(7, 11, 20, 0.95));
+    border: 1.5px solid rgba(0, 229, 255, 0.38);
+    border-radius: 18px;
+    padding: 24px 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    box-shadow: 0 22px 55px rgba(0, 0, 0, 0.62);
+  }
+  .dd-bar-row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .dd-bar-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .dd-bar-label {
+    font-family: var(--font-body);
+    font-size: 20px;
+    font-weight: 700;
+    color: #F1F5F9;
+  }
+  .dd-bar-val {
+    font-family: var(--font-heading);
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--accent-cyan);
+  }
+  .dd-bar-track {
+    width: 100%;
+    height: 18px;
+    background: rgba(30, 41, 59, 0.78);
+    border-radius: 999px;
+    overflow: hidden;
+    border: 1px solid rgba(148, 163, 184, 0.16);
+  }
+  .dd-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    transform-origin: left center;
+    box-shadow: 0 0 16px rgba(0, 229, 255, 0.35);
+  }
+  .dd-side-photo {
+    position: relative;
+    height: 500px;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1.5px solid rgba(0, 229, 255, 0.42);
+    background: #060911;
+    box-shadow: 0 22px 55px rgba(0, 0, 0, 0.65);
+  }
+  .dd-side-photo img.fg-contain {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .dd-side-photo.is-portrait img.fg-contain {
+    object-fit: contain;
+  }
+  .dd-side-photo img.bg-portrait-blur {
+    position: absolute;
+    inset: -20px;
+    width: calc(100% + 40px);
+    height: calc(100% + 40px);
+    object-fit: cover;
+    filter: blur(26px) brightness(0.42);
+    z-index: 1;
+  }
+
+  /* 9C. EDITORIAL QUOTE */
+  .dd-quote-shell {
+    width: 100%;
+    max-width: 1500px;
+    display: grid;
+    grid-template-columns: 1.28fr 0.72fr;
+    gap: 32px;
+    align-items: center;
+  }
+  .dd-quote-card {
+    background: linear-gradient(155deg, rgba(12, 18, 34, 0.93), rgba(7, 11, 20, 0.96));
+    border: 1.5px solid rgba(0, 229, 255, 0.45);
+    border-radius: 20px;
+    padding: 36px 40px;
+    position: relative;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.68);
+  }
+  .dd-quote-mark {
+    font-family: Georgia, serif;
+    font-size: 96px;
+    line-height: 0.7;
+    color: rgba(0, 229, 255, 0.35);
+    margin-bottom: 10px;
+  }
+  .dd-quote-text {
+    font-family: var(--font-body);
+    font-size: 31px;
+    font-weight: 700;
+    line-height: 1.42;
+    color: #F8FAFC;
+    margin-bottom: 24px;
+  }
+  .dd-quote-author {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid rgba(148, 163, 184, 0.22);
+    padding-top: 16px;
+  }
+  .dd-quote-name {
+    font-family: var(--font-heading);
+    font-size: 24px;
+    font-weight: 900;
+    color: var(--accent-cyan);
+  }
+  .dd-quote-role {
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: 600;
+    color: #94A3B8;
+  }
+  .dd-quote-src {
+    font-family: var(--font-heading);
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    color: #060911;
+    background: var(--accent-cyan);
+    padding: 6px 14px;
+    border-radius: 8px;
+  }
+
+  /* 9D. SPLIT CONTRAST */
+  .dd-contrast-shell {
+    width: 100%;
+    max-width: 1540px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 20px;
+    align-items: stretch;
+  }
+  .dd-contrast-col {
+    background: linear-gradient(160deg, rgba(12, 18, 34, 0.92), rgba(7, 11, 20, 0.96));
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1.5px solid rgba(0, 229, 255, 0.40);
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 22px 54px rgba(0, 0, 0, 0.65);
+  }
+  .dd-contrast-col.right-col {
+    border-color: rgba(245, 158, 11, 0.45);
+  }
+  .dd-contrast-photo {
+    position: relative;
+    height: 310px;
+    overflow: hidden;
+    background: #060911;
+  }
+  .dd-contrast-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .dd-contrast-body {
+    padding: 20px 26px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .dd-contrast-badge {
+    align-self: flex-start;
+    font-family: var(--font-heading);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 6px;
+    background: rgba(0, 229, 255, 0.16);
+    color: var(--accent-cyan);
+  }
+  .dd-contrast-col.right-col .dd-contrast-badge {
+    background: rgba(245, 158, 11, 0.16);
+    color: #FBBF24;
+  }
+  .dd-contrast-title {
+    font-family: var(--font-heading);
+    font-size: 28px;
+    font-weight: 900;
+    color: #FFFFFF;
+  }
+  .dd-contrast-val {
+    font-family: var(--font-heading);
+    font-size: 38px;
+    font-weight: 900;
+    color: var(--accent-cyan);
+  }
+  .dd-contrast-col.right-col .dd-contrast-val {
+    color: #FBBF24;
+  }
+  .dd-contrast-note {
+    font-family: var(--font-body);
+    font-size: 18px;
+    font-weight: 500;
+    color: #CBD5E1;
+    line-height: 1.4;
+  }
+  .dd-contrast-vs {
+    align-self: center;
+    font-family: var(--font-heading);
+    font-size: 24px;
+    font-weight: 900;
+    color: #060911;
+    background: linear-gradient(135deg, #00E5FF, #38BDF8);
+    padding: 12px 16px;
+    border-radius: 12px;
+    box-shadow: 0 0 28px rgba(0, 229, 255, 0.45);
+  }
+
+  /* 9E. HUD KPI CARD TỰ ẨN (ARCHIVAL PANEL) */
+  .dd-kpi-panel {
+    position: absolute;
+    top: 134px;
+    left: 68px;
+    z-index: 32;
+    max-width: 470px;
+    background: rgba(6, 9, 17, 0.90);
+    border: 1.5px solid rgba(0, 229, 255, 0.58);
+    border-left: 5px solid var(--accent-cyan);
+    border-radius: 14px;
+    padding: 18px 24px;
+    backdrop-filter: blur(14px);
+    box-shadow: 0 18px 46px rgba(0, 0, 0, 0.68), 0 0 28px rgba(0, 229, 255, 0.18);
+    transform-origin: left top;
+  }
+  .dd-kpi-badge {
+    font-family: var(--font-heading);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+    color: var(--accent-cyan);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .dd-kpi-big {
+    font-family: var(--font-heading);
+    font-size: 54px;
+    font-weight: 900;
+    color: #FFFFFF;
+    line-height: 1.02;
+    margin-bottom: 6px;
+  }
+  .dd-kpi-label {
+    font-family: var(--font-body);
+    font-size: 20px;
+    font-weight: 700;
+    color: #E2E8F0;
+    line-height: 1.3;
+  }
+  .dd-kpi-sub {
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 500;
+    color: #94A3B8;
+    margin-top: 6px;
+  }
 </style>
 
 <!-- Thư viện GSAP vendored & Lớp hiệu ứng Overlay dùng chung -->
@@ -1763,7 +2238,13 @@
 
     const imgs = sent.images || [];
     const imObj1 = imgs.length ? imgs[0] : null;
-    const imObj2 = imgs.length > 1 ? imgs[1] : imObj1;
+    let imObj2 = imgs.length > 1 ? imgs[1] : imObj1;
+    if (sent.chart && sent.chart.kind === "split_contrast" && imgs.length <= 1 && imObj1) {
+      const altSent = [sentences[sIdx + 1], sentences[sIdx - 1], ...sentences].find(
+        x => x && x.images && x.images.length && x.images[0].src !== imObj1.src
+      );
+      if (altSent) imObj2 = altSent.images[0];
+    }
     const imObj3 = imgs.length > 2 ? imgs[2] : imObj2;
     const imObj4 = imgs.length > 3 ? imgs[3] : null;
     const imObj5 = imgs.length > 4 ? imgs[4] : null;
@@ -1782,7 +2263,172 @@
       </div>
     ` : "";
 
-    if (sent.layout === "intro_hero") {
+    const chartObj = sent.chart || null;
+    const isFullChartKind = chartObj && ["match_scoreboard", "stat_bars", "editorial_quote", "split_contrast"].includes(chartObj.kind);
+    const kpiHtml = (chartObj && chartObj.kind === "hud_kpi_card") ? `
+      <div class="dd-kpi-panel" id="dd-kpi-${sIdx}">
+        <div class="dd-kpi-badge">${chartObj.badge || "THÔNG SỐ TÂM ĐIỂM"}</div>
+        <div class="dd-kpi-big">${chartObj.big_value || ""}</div>
+        <div class="dd-kpi-label">${chartObj.label || ""}</div>
+        ${chartObj.sub ? `<div class="dd-kpi-sub">${chartObj.sub}</div>` : ""}
+      </div>
+    ` : "";
+
+    if (isFullChartKind) {
+      let innerWidget = "";
+      if (chartObj.kind === "match_scoreboard") {
+        const home = chartObj.home || {};
+        const away = chartObj.away || {};
+        const evs = (chartObj.events || []).map((ev, eIdx) => `
+          <div class="dd-sb-ev-row" id="sb-ev-${sIdx}-${eIdx}">
+            <span class="dd-sb-ev-min">${ev.minute || ""}</span>
+            <span>${ev.player || ""}</span>
+            <span class="dd-sb-ev-side">${ev.team || ""}</span>
+          </div>
+        `).join("");
+        innerWidget = `
+          <div class="dd-w-header">
+            <div>
+              <div class="dd-w-kicker">${chartObj.league || "KẾT QUẢ TRẬN ĐẤU"}</div>
+              <div class="dd-w-title">${chartObj.title || "Tỷ số chung cuộc"}</div>
+            </div>
+            ${chartObj.status ? `<div class="dd-w-unit">${chartObj.status}</div>` : ""}
+          </div>
+          <div class="dd-scoreboard-shell">
+            <div class="dd-sb-card" id="sb-card-${sIdx}">
+              <div class="dd-sb-league">${chartObj.venue || "CHÍNH THỨC"}</div>
+              <div class="dd-sb-teams">
+                <div class="dd-sb-team">
+                  <div class="dd-sb-team-bar" style="background:${home.color || '#00E5FF'};"></div>
+                  <div class="dd-sb-team-name">${home.name || "Chủ nhà"}</div>
+                  ${home.note ? `<div class="dd-sb-team-sub">${home.note}</div>` : ""}
+                </div>
+                <div class="dd-sb-score-box" id="sb-score-${sIdx}">
+                  <span class="dd-sb-score-num">${home.score ?? 0}</span>
+                  <span class="dd-sb-score-sep">–</span>
+                  <span class="dd-sb-score-num">${away.score ?? 0}</span>
+                </div>
+                <div class="dd-sb-team away">
+                  <div class="dd-sb-team-bar" style="background:${away.color || '#F59E0B'};"></div>
+                  <div class="dd-sb-team-name">${away.name || "Đội khách"}</div>
+                  ${away.note ? `<div class="dd-sb-team-sub">${away.note}</div>` : ""}
+                </div>
+              </div>
+              <div class="dd-sb-events">${evs}</div>
+            </div>
+            <div class="dd-sb-photo-panel">
+              <img id="img-a-${sIdx}" src="${mainImg}" style="${_imgPosStyle(imObj1)}">
+              ${imgs.length > 1 ? `<img id="img-b-${sIdx}" src="${img2}" style="${_imgPosStyle(imObj2, 'opacity:0;')}">` : ""}
+            </div>
+          </div>
+        `;
+      } else if (chartObj.kind === "stat_bars") {
+        const itemsList = chartObj.items || [];
+        const maxV = Math.max(1, ...itemsList.map(it => Number(it.value) || 0));
+        const barsHtml = itemsList.map((it, bIdx) => {
+          const pct = Math.max(8, Math.min(100, ((Number(it.value) || 0) / maxV) * 100));
+          const barCol = it.color || (it.highlight ? "linear-gradient(90deg, #00E5FF, #38BDF8)" : "linear-gradient(90deg, #334155, #64748B)");
+          return `
+            <div class="dd-bar-row" id="bar-row-${sIdx}-${bIdx}">
+              <div class="dd-bar-meta">
+                <span class="dd-bar-label">${it.label || ""}</span>
+                <span class="dd-bar-val" style="${it.highlight ? 'color:#00E5FF;' : 'color:#E2E8F0;'}">${it.display || it.value}</span>
+              </div>
+              <div class="dd-bar-track">
+                <div class="dd-bar-fill" id="bar-fill-${sIdx}-${bIdx}" style="width:${pct.toFixed(1)}%;background:${barCol};"></div>
+              </div>
+            </div>
+          `;
+        }).join("");
+        const portCls = chartObj.is_portrait ? "is-portrait" : "";
+        innerWidget = `
+          <div class="dd-w-header">
+            <div>
+              <div class="dd-w-kicker">${chartObj.kicker || "DỮ LIỆU THỐNG KÊ"}</div>
+              <div class="dd-w-title">${chartObj.title || "So sánh số liệu"}</div>
+            </div>
+            ${chartObj.unit ? `<div class="dd-w-unit">${chartObj.unit}</div>` : ""}
+          </div>
+          <div class="dd-bars-shell">
+            <div class="dd-bars-card" id="bars-card-${sIdx}">${barsHtml}</div>
+            <div class="dd-side-photo ${portCls}">
+              ${chartObj.is_portrait ? `<img class="bg-portrait-blur" src="${mainImg}">` : ""}
+              <img class="fg-contain" id="img-a-${sIdx}" src="${mainImg}" style="${_imgPosStyle(imObj1)}">
+              ${imgs.length > 1 ? `<img class="fg-contain" id="img-b-${sIdx}" src="${img2}" style="${_imgPosStyle(imObj2, 'position:absolute;inset:0;opacity:0;')}">` : ""}
+            </div>
+          </div>
+        `;
+      } else if (chartObj.kind === "editorial_quote") {
+        const portCls = chartObj.is_portrait ? "is-portrait" : "";
+        innerWidget = `
+          <div class="dd-w-header">
+            <div>
+              <div class="dd-w-kicker">${chartObj.kicker || "TRÍCH DẪN & BÌNH LUẬN"}</div>
+              <div class="dd-w-title">${chartObj.title || "Phát ngôn tâm điểm"}</div>
+            </div>
+            ${chartObj.source_tag ? `<div class="dd-w-unit">${chartObj.source_tag}</div>` : ""}
+          </div>
+          <div class="dd-quote-shell">
+            <div class="dd-quote-card" id="quote-card-${sIdx}">
+              <div class="dd-quote-mark">“</div>
+              <div class="dd-quote-text">${chartObj.quote || ""}</div>
+              <div class="dd-quote-author">
+                <div>
+                  <div class="dd-quote-name">${chartObj.author || ""}</div>
+                  ${chartObj.role ? `<div class="dd-quote-role">${chartObj.role}</div>` : ""}
+                </div>
+                ${chartObj.source_tag ? `<div class="dd-quote-src">${chartObj.source_tag}</div>` : ""}
+              </div>
+            </div>
+            <div class="dd-side-photo ${portCls}">
+              ${chartObj.is_portrait ? `<img class="bg-portrait-blur" src="${mainImg}">` : ""}
+              <img class="fg-contain" id="img-a-${sIdx}" src="${mainImg}" style="${_imgPosStyle(imObj1)}">
+              ${imgs.length > 1 ? `<img class="fg-contain" id="img-b-${sIdx}" src="${img2}" style="${_imgPosStyle(imObj2, 'position:absolute;inset:0;opacity:0;')}">` : ""}
+            </div>
+          </div>
+        `;
+      } else if (chartObj.kind === "split_contrast") {
+        const lSide = chartObj.left || {};
+        const rSide = chartObj.right || {};
+        innerWidget = `
+          <div class="dd-w-header">
+            <div>
+              <div class="dd-w-kicker">${chartObj.kicker || "ĐỐI CHIẾU TÌNH HUỐNG"}</div>
+              <div class="dd-w-title">${chartObj.title || "Hai thái cực đối đầu"}</div>
+            </div>
+            ${chartObj.subtitle ? `<div class="dd-w-unit">${chartObj.subtitle}</div>` : ""}
+          </div>
+          <div class="dd-contrast-shell">
+            <div class="dd-contrast-col" id="contrast-l-${sIdx}">
+              <div class="dd-contrast-photo"><img id="img-a-${sIdx}" src="${mainImg}" style="${_imgPosStyle(imObj1)}"></div>
+              <div class="dd-contrast-body">
+                ${lSide.badge ? `<div class="dd-contrast-badge">${lSide.badge}</div>` : ""}
+                <div class="dd-contrast-title">${lSide.title || ""}</div>
+                ${lSide.value ? `<div class="dd-contrast-val">${lSide.value}</div>` : ""}
+                ${lSide.note ? `<div class="dd-contrast-note">${lSide.note}</div>` : ""}
+              </div>
+            </div>
+            <div class="dd-contrast-vs" id="contrast-vs-${sIdx}">${chartObj.center_tag || "VS"}</div>
+            <div class="dd-contrast-col right-col" id="contrast-r-${sIdx}">
+              <div class="dd-contrast-photo"><img id="img-b-${sIdx}" src="${img2}" style="${_imgPosStyle(imObj2)}"></div>
+              <div class="dd-contrast-body">
+                ${rSide.badge ? `<div class="dd-contrast-badge">${rSide.badge}</div>` : ""}
+                <div class="dd-contrast-title">${rSide.title || ""}</div>
+                ${rSide.value ? `<div class="dd-contrast-val">${rSide.value}</div>` : ""}
+                ${rSide.note ? `<div class="dd-contrast-note">${rSide.note}</div>` : ""}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      stage.innerHTML = `
+        <div class="dd-widget-stage">
+          <img class="backdrop-blur" id="bg-${sIdx}" src="${mainImg}">
+          <div class="dd-widget-scrim"></div>
+          <div class="dd-widget-safe">${innerWidget}</div>
+        </div>
+      `;
+    } else if (sent.layout === "intro_hero") {
       if (isShutterIntro) {
         stage.innerHTML = `<div class="layout-intro-hero"></div>`;
       } else if (isCoverflowIntro) {
@@ -2050,7 +2696,7 @@
                 <img class="sharp-img img-slot-0" id="img-a-${sIdx}" src="${mainImg}" style="${_imgPosStyle(imObj1)}">
               </div>
             </div>
-            ${statHtml}
+            ${kpiHtml || statHtml}
           </div>
         `;
       } else {
@@ -2069,9 +2715,14 @@
             <div class="foreground-frame">
               ${multiFullSlides}
             </div>
-            ${statHtml}
+            ${kpiHtml || statHtml}
           </div>
         `;
+      }
+    }
+    if (!isFullChartKind && kpiHtml && sent.layout !== "intro_hero" && sent.layout !== "intro_finale") {
+      if (!stage.querySelector(`#dd-kpi-${sIdx}`)) {
+        stage.insertAdjacentHTML("beforeend", kpiHtml);
       }
     }
     root.appendChild(stage);
@@ -2099,7 +2750,17 @@
     }
   }
 
-  const stageTransitions = ["fade", "wipe_left", "slide_up", "zoom_in"];
+  const stageTransitions = [
+    "fade", "wipe_left", "slide_up", "zoom_in",
+    "push_left", "wipe_curtain", "zoom_through", "shutter_split"
+  ];
+  const montageTransitions = [
+    "wipe_right", "slide_push_left", "zoom_burst",
+    "iris_reveal", "curtain_vertical", "whip_pan_up"
+  ];
+  const kpiExitModes = [
+    "slide_left_blur", "collapse_down", "clip_wipe_left", "zoom_dissolve", "fold_vertical"
+  ];
 
   sentences.forEach((sent, sIdx) => {
     const stageId = `#sent-stage-${sIdx}`;
@@ -2107,7 +2768,7 @@
     const sDur = sent.duration;
     const sEnd = sent.end;
 
-    // A. Hiện stage của câu với 4 kiểu chuyển cảnh xoay vòng (deterministic)
+    // A. Hiện stage của câu với 8 kiểu chuyển cảnh xoay vòng (deterministic)
     const isIntroLayout = (sent.layout === "intro_hero" || sent.layout === "intro_finale");
     const trType = sIdx === 0 ? "fade" : (sent.transition || stageTransitions[sIdx % stageTransitions.length]);
     if (isIntroLayout) {
@@ -2115,32 +2776,106 @@
     } else if (trType === "wipe_left") {
       tl.fromTo(stageId,
         { autoAlpha: 1, clipPath: "inset(0 100% 0 0)" },
-        { autoAlpha: 1, clipPath: "inset(0 0% 0 0)", duration: 0.55, ease: "power2.out" },
+        { autoAlpha: 1, clipPath: "inset(0 0% 0 0)", duration: 0.52, ease: "power2.out" },
         sStart
       );
     } else if (trType === "slide_up") {
       tl.fromTo(stageId,
-        { autoAlpha: 0, y: 34 },
-        { autoAlpha: 1, y: 0, duration: 0.50, ease: "power2.out" },
+        { autoAlpha: 0, y: 38 },
+        { autoAlpha: 1, y: 0, duration: 0.48, ease: "power2.out" },
         sStart
       );
     } else if (trType === "zoom_in") {
       tl.fromTo(stageId,
-        { autoAlpha: 0, scale: 1.05 },
-        { autoAlpha: 1, scale: 1.0, duration: 0.52, ease: "power2.out" },
+        { autoAlpha: 0, scale: 1.06 },
+        { autoAlpha: 1, scale: 1.0, duration: 0.50, ease: "power2.out" },
+        sStart
+      );
+    } else if (trType === "push_left") {
+      tl.fromTo(stageId,
+        { autoAlpha: 0, x: 90 },
+        { autoAlpha: 1, x: 0, duration: 0.48, ease: "power3.out" },
+        sStart
+      );
+    } else if (trType === "wipe_curtain") {
+      tl.fromTo(stageId,
+        { autoAlpha: 1, clipPath: "inset(0 50% 0 50%)" },
+        { autoAlpha: 1, clipPath: "inset(0 0% 0 0%)", duration: 0.54, ease: "expo.out" },
+        sStart
+      );
+    } else if (trType === "zoom_through") {
+      tl.fromTo(stageId,
+        { autoAlpha: 0, scale: 0.91 },
+        { autoAlpha: 1, scale: 1.0, duration: 0.52, ease: "power3.out" },
+        sStart
+      );
+    } else if (trType === "shutter_split") {
+      tl.fromTo(stageId,
+        { autoAlpha: 1, clipPath: "inset(50% 0 50% 0)" },
+        { autoAlpha: 1, clipPath: "inset(0% 0 0% 0)", duration: 0.52, ease: "expo.out" },
         sStart
       );
     } else {
-      tl.fromTo(stageId, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.48, ease: "power1.inOut" }, sStart);
+      tl.fromTo(stageId, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.46, ease: "power1.inOut" }, sStart);
     }
 
-    // B. Ken Burns + trình diễn đầy đủ 1–5 ảnh theo từng layout
+    // B. Ken Burns + trình diễn đầy đủ 1–5 ảnh hoặc Widget Nội dung/Số liệu động
     const imgs = sent.images || [];
+    const chartObjAnim = sent.chart || null;
+    const isFullChartAnim = chartObjAnim && ["match_scoreboard", "stat_bars", "editorial_quote", "split_contrast"].includes(chartObjAnim.kind);
     if (imgs.length > 0 && sent.layout !== "intro_finale") {
       _setPhotoCreditAt(sStart, imgs[0].credit);
     }
 
-    if (sent.layout === "intro_hero") {
+    if (isFullChartAnim && !isIntroLayout) {
+      if (chartObjAnim.kind === "match_scoreboard") {
+        tl.fromTo(`#sb-card-${sIdx}`, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, sStart + 0.08);
+        tl.fromTo(`#sb-score-${sIdx}`, { scale: 0.72, opacity: 0 }, { scale: 1.0, opacity: 1, duration: 0.48, ease: "back.out(1.6)" }, sStart + 0.24);
+        const evs = chartObjAnim.events || [];
+        evs.forEach((_, eIdx) => {
+          tl.fromTo(`#sb-ev-${sIdx}-${eIdx}`,
+            { opacity: 0, x: -24 },
+            { opacity: 1, x: 0, duration: 0.36, ease: "power2.out" },
+            sStart + 0.45 + eIdx * 0.28
+          );
+        });
+        tl.fromTo(`#img-a-${sIdx}`, { scale: 1.0 }, { scale: 1.05, duration: sDur, ease: "none" }, sStart);
+        if (imgs.length > 1) {
+          const tB = sStart + sDur * 0.5;
+          tl.fromTo(`#img-b-${sIdx}`, { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1.0, duration: 0.55, ease: "power2.out" }, tB);
+          _setPhotoCreditAt(tB, imgs[1].credit);
+        }
+      } else if (chartObjAnim.kind === "stat_bars") {
+        tl.fromTo(`#bars-card-${sIdx}`, { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.42, ease: "power3.out" }, sStart + 0.06);
+        const itemsList = chartObjAnim.items || [];
+        itemsList.forEach((_, bIdx) => {
+          const tBar = sStart + 0.22 + bIdx * 0.16;
+          tl.fromTo(`#bar-row-${sIdx}-${bIdx}`, { opacity: 0, x: -18 }, { opacity: 1, x: 0, duration: 0.32, ease: "power2.out" }, tBar);
+          tl.fromTo(`#bar-fill-${sIdx}-${bIdx}`, { scaleX: 0 }, { scaleX: 1, duration: 0.65, ease: "power3.out" }, tBar + 0.06);
+        });
+        tl.fromTo(`#img-a-${sIdx}`, { scale: 1.0 }, { scale: 1.04, duration: sDur, ease: "none" }, sStart);
+        if (imgs.length > 1) {
+          const tB = sStart + sDur * 0.52;
+          tl.fromTo(`#img-b-${sIdx}`, { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1.0, duration: 0.55, ease: "power2.out" }, tB);
+          _setPhotoCreditAt(tB, imgs[1].credit);
+        }
+      } else if (chartObjAnim.kind === "editorial_quote") {
+        tl.fromTo(`#quote-card-${sIdx}`, { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.48, ease: "power3.out" }, sStart + 0.08);
+        tl.fromTo(`#img-a-${sIdx}`, { scale: 1.0 }, { scale: 1.04, duration: sDur, ease: "none" }, sStart);
+        if (imgs.length > 1) {
+          const tB = sStart + sDur * 0.52;
+          tl.fromTo(`#img-b-${sIdx}`, { opacity: 0 }, { opacity: 1, duration: 0.55, ease: "power2.out" }, tB);
+          _setPhotoCreditAt(tB, imgs[1].credit);
+        }
+      } else if (chartObjAnim.kind === "split_contrast") {
+        tl.fromTo(`#contrast-l-${sIdx}`, { opacity: 0, x: -36 }, { opacity: 1, x: 0, duration: 0.46, ease: "power3.out" }, sStart + 0.08);
+        tl.fromTo(`#contrast-r-${sIdx}`, { opacity: 0, x: 36 }, { opacity: 1, x: 0, duration: 0.46, ease: "power3.out" }, sStart + 0.14);
+        tl.fromTo(`#contrast-vs-${sIdx}`, { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.40, ease: "back.out(1.7)" }, sStart + 0.24);
+        tl.fromTo(`#img-a-${sIdx}`, { scale: 1.0 }, { scale: 1.05, duration: sDur, ease: "none" }, sStart);
+        tl.fromTo(`#img-b-${sIdx}`, { scale: 1.05 }, { scale: 1.0, duration: sDur, ease: "none" }, sStart);
+        if (imgs.length > 1) _setPhotoCreditAt(sStart + sDur * 0.5, imgs[1].credit);
+      }
+    } else if (sent.layout === "intro_hero") {
       if (isRibbonIntro) {
         tl.to("#intro-wall-dimmer", { opacity: 0.88, duration: 0.32, ease: "power2.out" }, sStart);
       }
@@ -2366,17 +3101,54 @@
           const imk = imgs[k];
           const transStart = Math.max(sStart + 0.4, imk.start || (sStart + (sDur * k) / imgs.length));
           const transEnd = k === imgs.length - 1 ? sEnd : (imgs[k + 1].start || (sStart + (sDur * (k + 1)) / imgs.length));
-          tl.fromTo(`#full-slide-${sIdx}-${k}`, { opacity: 0, scale: 1.02 }, { opacity: 1, scale: 1.0, duration: 0.55, ease: "power1.inOut" }, transStart - 0.28);
-          tl.to(`#full-slide-${sIdx}-${k - 1}`, { opacity: 0, duration: 0.45, ease: "power1.inOut" }, transStart - 0.12);
-          tl.to(`#full-slide-${sIdx}-${k}`, { scale: 1.02, duration: Math.max(0.4, transEnd - transStart), ease: "none" }, transStart);
+          const mFx = montageTransitions[(sIdx + k) % montageTransitions.length];
+          const slideSel = `#full-slide-${sIdx}-${k}`;
+          if (mFx === "wipe_right") {
+            tl.fromTo(slideSel, { opacity: 1, clipPath: "inset(0 100% 0 0)" }, { opacity: 1, clipPath: "inset(0 0% 0 0)", duration: 0.50, ease: "power2.out" }, transStart - 0.25);
+          } else if (mFx === "slide_push_left") {
+            tl.fromTo(slideSel, { opacity: 0, x: 75 }, { opacity: 1, x: 0, duration: 0.48, ease: "power3.out" }, transStart - 0.24);
+          } else if (mFx === "zoom_burst") {
+            tl.fromTo(slideSel, { opacity: 0, scale: 1.09 }, { opacity: 1, scale: 1.0, duration: 0.52, ease: "expo.out" }, transStart - 0.26);
+          } else if (mFx === "iris_reveal") {
+            tl.fromTo(slideSel, { opacity: 1, clipPath: "circle(6% at 50% 50%)" }, { opacity: 1, clipPath: "circle(85% at 50% 50%)", duration: 0.58, ease: "power2.out" }, transStart - 0.28);
+          } else if (mFx === "curtain_vertical") {
+            tl.fromTo(slideSel, { opacity: 1, clipPath: "inset(50% 0 50% 0)" }, { opacity: 1, clipPath: "inset(0% 0 0% 0)", duration: 0.50, ease: "expo.out" }, transStart - 0.25);
+          } else {
+            tl.fromTo(slideSel, { opacity: 0, y: 42 }, { opacity: 1, y: 0, duration: 0.48, ease: "power3.out" }, transStart - 0.24);
+          }
+          tl.to(`#full-slide-${sIdx}-${k - 1}`, { opacity: 0, duration: 0.40, ease: "power1.inOut" }, transStart - 0.08);
+          tl.to(slideSel, { scale: 1.02, duration: Math.max(0.4, transEnd - transStart), ease: "none" }, transStart);
           tl.set(`#bg-${sIdx}`, { attr: { src: imk.src } }, transStart);
           _setPhotoCreditAt(transStart, imk.credit);
         }
       }
     }
 
-    // B2. Broadcast Stat Callout HUD (nếu câu có số liệu/tỷ số nổi bật — bỏ qua trên Intro vì đã dùng intro-teaser-pill)
-    if (sent.stat_badge && sent.stat_badge.value && !isIntroLayout) {
+    // B2. KPI Archival Panel tự ẩn với 5 hiệu ứng thoát (khi kind === 'hud_kpi_card') hoặc Stat Callout HUD cũ
+    if (chartObjAnim && chartObjAnim.kind === "hud_kpi_card" && !isIntroLayout) {
+      const kIn = sStart + Math.min(0.45, sDur * 0.10);
+      const kHold = Math.min(5.2, Math.max(2.6, sDur * 0.65));
+      const kOut = Math.min(sEnd - 0.35, kIn + kHold);
+      const exitFx = chartObjAnim.exit_fx || kpiExitModes[sIdx % kpiExitModes.length];
+      tl.fromTo(`#dd-kpi-${sIdx}`,
+        { autoAlpha: 0, x: -34, scale: 0.94 },
+        { autoAlpha: 1, x: 0, scale: 1.0, duration: 0.44, ease: "back.out(1.3)" },
+        kIn
+      );
+      if (kOut > kIn + 0.8) {
+        if (exitFx === "slide_left_blur") {
+          tl.to(`#dd-kpi-${sIdx}`, { autoAlpha: 0, x: -50, filter: "blur(8px)", duration: 0.42, ease: "power2.in" }, kOut);
+        } else if (exitFx === "collapse_down") {
+          tl.to(`#dd-kpi-${sIdx}`, { autoAlpha: 0, y: 28, scaleY: 0.85, duration: 0.40, ease: "power2.in" }, kOut);
+        } else if (exitFx === "clip_wipe_left") {
+          tl.to(`#dd-kpi-${sIdx}`, { clipPath: "inset(0 100% 0 0)", autoAlpha: 0, duration: 0.42, ease: "power2.inOut" }, kOut);
+        } else if (exitFx === "zoom_dissolve") {
+          tl.to(`#dd-kpi-${sIdx}`, { autoAlpha: 0, scale: 0.86, duration: 0.40, ease: "power2.in" }, kOut);
+        } else {
+          tl.to(`#dd-kpi-${sIdx}`, { autoAlpha: 0, scaleY: 0.08, duration: 0.38, ease: "power3.in" }, kOut);
+        }
+      }
+    } else if (sent.stat_badge && sent.stat_badge.value && !isIntroLayout && !isFullChartAnim) {
       const hudIn = sStart + Math.min(0.65, sDur * 0.12);
       const hudOut = Math.min(sEnd - 0.35, hudIn + 3.8);
       tl.fromTo(`#stat-hud-${sIdx}`,
@@ -2401,10 +3173,17 @@
 
   // D. Chuyển đổi Tiêu đề Hero sang Headline Bar cố định sau Title stage (chỉ chạy khi có tiêu đề)
   if (!hideTitle) {
-    const titleStageEnd = (sentences.length > 0 && sentences[0].is_title) ? sentences[0].end : (sentences.length > 0 ? sentences[0].end : 5.0);
-    tl.to("#hero-title-container", { autoAlpha: 0, y: -16, duration: 0.35 }, titleStageEnd - 0.25);
-    tl.set("#fixed-headline-bar", { display: "block" }, titleStageEnd);
-    tl.fromTo("#fixed-headline-bar", { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.35 }, titleStageEnd);
+    const hasTitleSent = (sentences.length > 0 && sentences[0].is_title);
+    const firstHasFullChart = (sentences.length > 0 && !hasTitleSent && sentences[0].chart);
+    if (firstHasFullChart) {
+      tl.set("#hero-title-container", { autoAlpha: 0 }, 0);
+      tl.set("#fixed-headline-bar", { display: "block", opacity: 1, y: 0 }, 0);
+    } else {
+      const titleStageEnd = hasTitleSent ? sentences[0].end : (sentences.length > 0 ? sentences[0].end : 5.0);
+      tl.to("#hero-title-container", { autoAlpha: 0, y: -16, duration: 0.35 }, titleStageEnd - 0.25);
+      tl.set("#fixed-headline-bar", { display: "block" }, titleStageEnd);
+      tl.fromTo("#fixed-headline-bar", { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.35 }, titleStageEnd);
+    }
 
     // Co font DOM thật
     fitHeadlineDOM(fixedHeadlineEl, 1, 20, 28);

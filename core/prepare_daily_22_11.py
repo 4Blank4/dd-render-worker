@@ -508,6 +508,8 @@ def main() -> None:
             item_entry["voice_segments"] = spec["voice_segments"]
         if spec.get("stat_badges"):
             item_entry["stat_badges"] = spec["stat_badges"]
+        if spec.get("sentence_charts"):
+            item_entry["sentence_charts"] = spec["sentence_charts"]
         for k, fp in enumerate(image_files, start=1):
             item_entry[f"image_{k}"] = fp
 

@@ -1424,7 +1424,10 @@ def build_news_timeline(day_dir: str, item_id: int | str = "1", format_type: str
             })
 
     kb_variants = ["zoom_in", "zoom_out", "pan_left", "pan_right"]
-    tr_variants = ["fade", "wipe_left", "slide_up", "zoom_in"]
+    tr_variants = [
+        "fade", "wipe_left", "slide_up", "zoom_in",
+        "push_left", "wipe_curtain", "zoom_through", "shutter_split",
+    ]
     last_hud_idx = -2
 
     for i, (sent_text, s_start, s_end, s_dur, sent_words_timed) in enumerate(sent_timings):
