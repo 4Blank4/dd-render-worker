@@ -63,7 +63,7 @@ Toàn bộ quy trình dựng video xoay quanh file kịch bản thời gian `vid
 
 > **★ LƯU Ý VỀ ENGINE RENDER & MODULE XUẤT BẢN TRUNG TÂM (`core/diemdoc/publisher.py`):**
 > - **Engine chính:** **HTML v2 (Playwright + GSAP)** (`core/run_day.py build --engine html` & `engines/html/renderer.py`), xoay vòng 5 layout điện ảnh, Karaoke phụ đề theo khoảng lặng âm thanh thực tế, hiệu ứng hạt DDOverlay và **Lower-Third 2 góc động** đồng bộ trên cả 3 template (`long_sports_news_v2.html`, `short_news_v2.html`, `short_digest_v2.html`).
-> - **Module xuất bản dùng chung:** `core/diemdoc/publisher.py` chuẩn hóa 100% Giọng đọc (`config/voice.json`), **Hệ thống 3 kiểu Thumbnail đồng bộ 16:9 & 9:16** (`cyber_split`, `magazine_bento`, `clash_diagonal`), và Mô tả SEO 2 phần (`mota.txt`).
+> - **Module xuất bản dùng chung:** `core/diemdoc/publisher.py` chuẩn hóa 100% Giọng đọc (`config/voice.json`), Mô tả SEO đa nền tảng (`mota.txt` & `*_mota.txt`), và hỗ trợ dựng Thumbnail dự phòng; riêng **toàn bộ Thumbnail chính thức cho cả Video ngang 16:9 và Video Short dọc 9:16** áp dụng cơ chế **thiết kế HTML/CSS riêng biệt bám sát nội dung Tiêu đề** (không lặp khuôn mẫu cũ).
 
 Hệ thống sản xuất thống nhất **3 Loại Video chính thức**:
 
@@ -72,14 +72,14 @@ Hệ thống sản xuất thống nhất **3 Loại Video chính thức**:
    - **Định dạng & Quy mô (ĐỘNG — KHÔNG CỐ ĐỊNH SỐ TIN)**: `1920x1080 @ 30fps`, chuẩn âm lượng loudnorm `-14 LUFS` ($\text{TP} \le -1.0\text{ dBTP}$). **Số lượng bản tin hoàn toàn linh hoạt theo mật độ sự kiện thực tế** trong khung thời gian (tuyệt đối KHÔNG ép đủ hoặc cắt bớt về một con số lối mòn như 18, 19, 20, 24 hay 25 bài). Ngày ít tin chỉ cần 8–14 tin chất lượng; ngày cuối tuần/cao điểm đa giải đấu có thể 22–30+ tin; tuyệt đối không nhồi tin phong trào vặt cho đủ số và không bỏ sót tin lớn vì chạm trần.
    - **Trình bày giao diện**: Template `templates/long_sports_news_v2.html`, **BẬT Chip Thứ Ngày** (`date-chip`), Lower-Third 2 góc (`📰 NGUỒN` góc trái + `📷 ẢNH` góc phải đổi động theo từng ảnh), Ticker tin tiếp theo ở đáy.
    - **Ấn phẩm đi kèm**:
-     + **3 ảnh bìa ngang 16:9 dùng ĐỦ CẢ 3 KIỂU** (`thumbnail_A.jpg`: `cyber_split` kiểu ban đầu từ `thumbnail_16x9_sports.html`; `thumbnail_B.jpg`: `magazine_bento` Tạp chí Gold/Navy 3 khung từ `thumbnail_16x9_magazine.html`; `thumbnail_C.jpg`: `clash_diagonal` Đối đầu đường chéo Đỏ/Trắng/Carbon từ `thumbnail_16x9_clash.html` + `thumbnail.jpg`).
+     + **3 ảnh bìa ngang `1920x1080` thiết kế riêng biệt theo nội dung từng Option Tiêu đề (Cập nhật 04.12.2026)**: Xuất `thumbnail_A.jpg`, `thumbnail_B.jpg`, `thumbnail_C.jpg` (và `thumbnail.jpg` = bản sao `thumbnail_A.jpg`) bằng HTML/CSS tùy biến tương ứng **1-1 với Option A / B / C** trong `mota.txt` theo phong cách `outputs/Orther/03.12.2026_MU_Pochettino` (`core/build_custom_thumbs_mu_poch.py`). Bố cục, bảng màu và đồ họa phụ trợ (bảng tỷ số, thanh phần trăm, mốc kỷ lục, đối chiếu sự kiện...) biến hóa linh hoạt theo chủ đề và cảm xúc của từng Option để mỗi ngày đều mới mẻ, không lặp khuôn; 3 mẫu cố định (`cyber_split`, `magazine_bento`, `clash_diagonal`) chỉ giữ làm phương án dự phòng.
      + **Mô tả SEO 2 phần** `mota.txt` (`=== TIÊU ĐỀ YOUTUBE ===` 3 Options A/B/C Sentence Case $\le 100$ ký tự + `=== MÔ TẢ VIDEO ===` gồm lời dẫn, điểm nhấn, `⏱️ MỐC THỜI GIAN (CHAPTERS):`, nguồn báo, lời kêu gọi đăng ký và dòng `#DiemDoc...` cuối).
      + **Bảng kiểm duyệt thị giác**: `outputs/<DD.MM.YYYY>/qa/` (`contact_overview.jpg` + `contact_scene_XX.jpg`).
 
 2. **Loại 2 — Video Dài Theo Chủ Đề / Thông Tin Yêu Cầu Riêng (`thematic_long` — 16:9, ~4–12 phút)**:
    - **Lưu trữ**: `outputs/<DD.MM.YYYY>/` kèm cờ đánh dấu `no_date` / `special_topic` (như chuyên đề Ronaldo `25.10.2026`, Messi `30.10.2026`), hoặc `outputs/Orther/<DD.MM.YYYY>/` (như các video thống kê dữ liệu / Bar Chart Race `05.11`, `07.11`, `08.11`).
    - **Trình bày giao diện**: Template `templates/long_sports_news_v2.html` hoặc template đồ thị chuyên biệt (`bar_chart_race_16x9.html`), **ẨN hoàn toàn Chip Thứ Ngày** (`hide_date_chip: true`), giữ nguyên nhận diện Cyber-Stadium Electric Cyan (`#00E5FF`) và Lower-Third 2 góc động.
-   - **Ấn phẩm đi kèm**: Đồng bộ 100% với Loại 1 gồm **3 ảnh bìa ngang 16:9 dùng ĐỦ CẢ 3 KIỂU** (`thumbnail_A.jpg` `cyber_split`, `thumbnail_B.jpg` `magazine_bento`, `thumbnail_C.jpg` `clash_diagonal`), **Mô tả SEO 2 phần** `mota.txt` (không dùng cụm từ phi thời sự như "thước phim phân tích"), và **Bảng ảnh QA** `qa/`.
+   - **Ấn phẩm đi kèm**: Đồng bộ 100% với Loại 1 gồm **3 ảnh bìa ngang `1920x1080` thiết kế riêng biệt theo từng Option Tiêu đề** (`thumbnail_A.jpg`, `thumbnail_B.jpg`, `thumbnail_C.jpg` + `thumbnail.jpg`), **Mô tả SEO 2 phần** `mota.txt` (không dùng cụm từ phi thời sự như "thước phim phân tích"), và **Bảng ảnh QA** `qa/` (gồm cả `qa/thumbnails_preview_*.jpg`).
 
 3. **Loại 3 — Video Ngắn Dạng Tin Tức Hằng Ngày / Ý Tưởng Riêng (`short_news` — 9:16, ~45s–175s)**:
    - **Lưu trữ**:
@@ -89,7 +89,7 @@ Hệ thống sản xuất thống nhất **3 Loại Video chính thức**:
      + **Đơn tin (1 tin) hoặc Focus Short (gộp 2–5 tin)**: Dùng `templates/short_news_v2.html`. Đầu mỗi bản tin hiển thị `Hero Title` lớn kèm đọc tiêu đề (`is_title: true`), khi vào nội dung tự động thu lên thanh tiêu đề cố định `#fixed-headline-bar` và cập nhật động `#cat-pill`, `#lt-news-source` (`📰 NGUỒN`), `#lt-photo-credit` (`📷 ẢNH`) theo đúng từng bản tin/câu!
      + **Digest Short (đọc nhanh các tin trong ngày/tuần)**: Dùng `templates/short_digest_v2.html` với bộ đếm `TIN XX/N` (động theo tổng số tin thực tế), thanh tiêu đề cố định và Lower-Third 2 góc động.
    - **Ấn phẩm đi kèm**:
-     + **1 ảnh bìa dọc 9:16** (`<tên_short>_thumbnail.jpg` hoặc `thumbnail.jpg`, `1080x1920`): qua `publisher.render_thumbnail_9x16()`, **mặc định chọn NGẪU NHIÊN 1 trong 3 kiểu** (`cyber_split` `thumbnail_9x16_sports.html`, `magazine_bento` `thumbnail_9x16_magazine.html`, `clash_diagonal` `thumbnail_9x16_clash.html`).
+     + **1 ảnh bìa dọc 9:16 thiết kế riêng theo Tiêu đề (`<tên_short>_thumbnail.jpg` hoặc `thumbnail.jpg`, `1080x1920`)**: Thiết kế HTML/CSS riêng bám sát nội dung và cảm xúc của Tiêu đề Short (`seo_title`), căn chỉnh vùng an toàn tránh UI YouTube Shorts / TikTok che khuất (3 mẫu `cyber_split`, `magazine_bento`, `clash_diagonal` trong `publisher.render_thumbnail_9x16()` chỉ giữ làm phương án dự phòng).
      + **Mô tả SEO 2 phần** (`<tên_short>_mota.txt`): Phần 1 `=== TIÊU ĐỀ YOUTUBE ===` (1 tiêu đề Sentence Case $\le 100$ ký tự kèm `#Shorts`) + Phần 2 `=== MÔ TẢ VIDEO ===` (tóm tắt + `⏱️ MỐC THỜI GIAN (CHAPTERS):` nếu gộp nhiều tin + nguồn tin + lời kêu gọi + dòng `#Shorts #DiemDoc...`).
 
 ---
@@ -233,11 +233,14 @@ Hệ thống sản xuất thống nhất **3 Loại Video chính thức**:
    - Khi Chủ kênh yêu cầu lên kế hoạch hoặc làm video Ngày / Tuần / Chuyên đề, **chỉ thực hiện Video chính 16:9** (kèm 3 Thumbnail A/B/C + `mota.txt` + kiểm duyệt QA).
    - **Tuyệt đối không tự ý làm thêm và không hỏi gợi ý làm thêm Video Short 9:16**, trừ khi Chủ kênh ra lệnh đích danh yêu cầu làm Short.
 
-### 5.10. Quy Tắc Đồng Nhất Tiêu Đề SEO & Ảnh Thumbnail (Bắt Buộc — Cập nhật 24.11.2026)
-- **Tiêu đề SEO (`mota.txt` Option A/B/C) và Ảnh + Chữ trên Thumbnail (`thumbnail_A/B/C.jpg`) bắt buộc phải đồng nhất chủ thể**:
+### 5.10. Quy Tắc Đồng Nhất Tiêu Đề SEO & Thiết Kế Thumbnail Riêng Theo Nội Dung (Bắt Buộc — Cập nhật 04.12.2026)
+- **Thiết kế HTML/CSS riêng cho mỗi ngày & từng Tiêu đề (áp dụng cho cả 16:9 và Shorts 9:16 — không lặp khuôn 3 mẫu cứng)**:
+  - Đối với mọi **video 16:9** (cả Bản tin ngày/tuần lẫn Chuyên đề) và **video Short 9:16**: chấm dứt dùng cứng 3 mẫu `cyber_split`, `magazine_bento`, `clash_diagonal`. Thay vào đó, tạo script riêng thiết kế **3 phương án `thumbnail_A.jpg`, `thumbnail_B.jpg`, `thumbnail_C.jpg`** (`1920x1080`, `thumbnail.jpg` là bản sao `thumbnail_A.jpg`) cho video 16:9 và **1 ảnh bìa dọc riêng `<tên_short>_thumbnail.jpg`** (`1080x1920`) cho video Short, biến hóa linh hoạt về bố cục, bảng màu và widget đồ họa (bảng tỷ số, biểu đồ tỷ lệ, mốc kỷ lục, đối đầu trực diện...) bám sát nội dung, con số và cảm xúc của từng Tiêu đề.
+  - Bắt buộc xuất bảng ảnh ghép đối chiếu `qa/thumbnails_preview_<nhãn>.jpg` (cho bộ 3 ảnh 16:9) hoặc kiểm duyệt thị giác trực tiếp ảnh bìa 9:16 để bảo đảm sạch lỗi (không cắt mặt, không đè chữ, tương phản rõ, đúng vùng an toàn UI Shorts/TikTok) trước khi bàn giao.
+- **Tiêu đề SEO (`mota.txt` Option A/B/C) và Ảnh + Chữ trên Thumbnail (`thumbnail_A/B/C.jpg`) bắt buộc phải đồng nhất 1-1 chủ thể**:
   - Tuyệt đối **KHÔNG** để một Option tiêu đề (hoặc Short SEO title) nêu tên một sự kiện/nhân vật tâm điểm (ví dụ U17 Việt Nam) trong khi hình ảnh trên Thumbnail lại **không hề có** sự kiện/nhân vật đó.
   - Khi trong ngày có tin cực nóng, **cho phép và khuyến khích** tiêu đề (thậm chí cả 3 Option) và hình ảnh/chữ trên bộ 3 Thumbnail trùng khớp xoay quanh tin nóng đó (không cần cố né trùng giữa 3 thumbnail nếu tin đó là tâm điểm hút người xem nhất).
-  - Với mỗi Option tiêu đề, phải đối chiếu trực tiếp với bộ thumbnail tương ứng bảo đảm khán giả nhìn ảnh + đọc tiêu đề thấy **khớp 100% câu chuyện**.
+  - Với mỗi Option tiêu đề, phải đối chiếu trực tiếp với từng thumbnail tương ứng (`Option A ↔ thumbnail_A.jpg`, `Option B ↔ thumbnail_B.jpg`, `Option C ↔ thumbnail_C.jpg`) bảo đảm khán giả nhìn ảnh + đọc tiêu đề thấy **khớp 100% câu chuyện**.
 
 
 ---
