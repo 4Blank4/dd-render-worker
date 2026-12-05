@@ -1,0 +1,63 @@
+{
+  "id": 0,
+  "art_id": "art_00",
+  "group": "MỞ ĐẦU BẢN TIN • 05.12",
+  "title": "Toàn cảnh thể thao 05/12",
+  "summary": "Bóng đá Anh vừa rúng động trước thông tin rò rỉ về một án phạt trừ điểm chưa từng có tiền lệ, đang đe dọa trực tiếp vị thế của nhà cựu vô địch Ngoại hạng Anh. Trong khi đó, hai cha con siêu sao Bồ Đào Nha bất ngờ cùng nhau tỏa sáng trong cùng một ngày, còn đấu trường U17 World Cup đã chính thức lộ diện đủ tám anh tài. Tại Việt Nam, vòng mười V-League chứng kiến bước ngoặt bất ngờ trên băng ghế chỉ đạo, giữa lúc cuộc đua huy chương Đại hội toàn quốc bước vào giai đoạn bứt phá. Mời quý vị cùng theo dõi chi tiết toàn bộ diễn biến đáng chú ý ngay sau đây.",
+  "total_images": 4,
+  "hide_date_chip": false,
+  "source": "Thanh Niên / VnExpress / BBC Sport",
+  "news_source": "ĐIỂM ĐỌC THỂ THAO",
+  "credit": "Reuters / FIFA / Tuổi Trẻ",
+  "voice": "Song giọng Nữ & Nam",
+  "voice_gender": "mixed",
+  "voice_preset": "mixed",
+  "audio_path": "/Users/phamminhtrieu/Library/CloudStorage/GoogleDrive-pmtrieu.iweb@gmail.com/Drive của tôi/2026/Agent/DD-The-thao/outputs/05.12.2026/audio/audio_00.wav",
+  "audio_title": "",
+  "image_path": "/Users/phamminhtrieu/Library/CloudStorage/GoogleDrive-pmtrieu.iweb@gmail.com/Drive của tôi/2026/Agent/DD-The-thao/outputs/05.12.2026/images/Tin_00_1.jpg",
+  "hide_title": true,
+  "voice_segments": [
+    {
+      "voice_preset": "primary",
+      "text": "Bóng đá Anh vừa rúng động trước thông tin rò rỉ về một án phạt trừ điểm chưa từng có tiền lệ, đang đe dọa trực tiếp vị thế của nhà cựu vô địch Ngoại hạng Anh."
+    },
+    {
+      "voice_preset": "secondary",
+      "text": "Trong khi đó, hai cha con siêu sao Bồ Đào Nha bất ngờ cùng nhau tỏa sáng trong cùng một ngày, còn đấu trường U17 World Cup đã chính thức lộ diện đủ tám anh tài."
+    },
+    {
+      "voice_preset": "primary",
+      "text": "Tại Việt Nam, vòng mười V-League chứng kiến bước ngoặt bất ngờ trên băng ghế chỉ đạo, giữa lúc cuộc đua huy chương Đại hội toàn quốc bước vào giai đoạn bứt phá."
+    },
+    {
+      "voice_preset": "secondary",
+      "is_bridge": true,
+      "text": "Mời quý vị cùng theo dõi chi tiết toàn bộ diễn biến đáng chú ý ngay sau đây."
+    }
+  ],
+  "stat_badges": {
+    "1": {
+      "label": "NGOẠI HẠNG ANH",
+      "value": "ÁN PHẠT RÒ RỈ GÂY SỐC"
+    },
+    "2": {
+      "label": "SAUDI PRO LEAGUE & U17",
+      "value": "HAI THẾ HỆ CÙNG TỎA SÁNG"
+    },
+    "3": {
+      "label": "BÓNG ĐÁ & ĐẠI HỘI VN",
+      "value": "CUỘC ĐUA TĂNG TỐC"
+    },
+    "4": {
+      "label": "BẢN TIN 05.12",
+      "value": "ĐIỂM ĐỌC THỂ THAO"
+    }
+  },
+  "image_1": "/Users/phamminhtrieu/Library/CloudStorage/GoogleDrive-pmtrieu.iweb@gmail.com/Drive của tôi/2026/Agent/DD-The-thao/outputs/05.12.2026/images/Tin_00_1.jpg",
+  "image_2": "/Users/phamminhtrieu/Library/CloudStorage/GoogleDrive-pmtrieu.iweb@gmail.com/Drive của tôi/2026/Agent/DD-The-thao/outputs/05.12.2026/images/Tin_00_2.jpg",
+  "image_3": "/Users/phamminhtrieu/Library/CloudStorage/GoogleDrive-pmtrieu.iweb@gmail.com/Drive của tôi/2026/Agent/DD-The-thao/outputs/05.12.2026/images/Tin_00_3.jpg",
+  "image_4": "/Users/phamminhtrieu/Library/CloudStorage/GoogleDrive-pmtrieu.iweb@gmail.com/Drive của tôi/2026/Agent/DD-The-thao/outputs/05.12.2026/images/Tin_00_4.jpg",
+  "post_pause_sec": 0.75,
+  "intro_mode": "coverflow_3d",
+  "open_loop": true
+}
