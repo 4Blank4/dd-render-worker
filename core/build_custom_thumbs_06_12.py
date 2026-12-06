@@ -405,7 +405,7 @@ def html_option_c() -> str:
     }}
     .left-hero-img {{
       position: absolute; inset: 0; width: 100%; height: 100%;
-      object-fit: cover; object-position: 42% 18%;
+      object-fit: cover; object-position: 34% 22%;
       filter: contrast(1.08) brightness(0.95);
     }}
     .left-scrim {{
@@ -421,7 +421,7 @@ def html_option_c() -> str:
       box-shadow: 0 10px 24px rgba(220,38,38,0.45);
     }}
     .inset-bus {{
-      position: absolute; right: 32px; top: 132px; width: 350px; height: 215px;
+      position: absolute; right: 30px; top: 38px; width: 340px; height: 205px;
       border-radius: 16px; overflow: hidden; border: 2.5px solid #EF4444;
       box-shadow: 0 16px 38px rgba(0,0,0,0.78); z-index: 10;
     }}
