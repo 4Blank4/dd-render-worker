@@ -1,0 +1,63 @@
+{
+  "id": 0,
+  "art_id": "art_00",
+  "group": "MỞ ĐẦU BẢN TIN • 06.12",
+  "title": "Toàn cảnh thể thao 06/12",
+  "summary": "Làn sóng biểu tình dữ dội tại đại bản doanh Carrington vừa suýt khiến một trận cầu Ngoại hạng Anh không thể lăn bóng. Cùng lúc đó, một đại chiến thành London lại rẽ sang bước ngoặt bất ngờ ở hiệp hai, còn cuộc đua ngôi đầu lại chứng kiến biến động vào phút 88. Ở đấu trường quốc nội, cục diện đáy bảng V-League cũng đảo chiều chóng mặt sau trận cầu sáu điểm tại phố núi Pleiku. Hãy cùng điểm qua toàn bộ những diễn biến nóng nhất ngay sau đây.",
+  "total_images": 4,
+  "hide_date_chip": false,
+  "source": "BBC Sport / The Guardian / VnExpress / Tuổi Trẻ",
+  "news_source": "ĐIỂM ĐỌC THỂ THAO",
+  "credit": "Reuters / AP / Tuổi Trẻ",
+  "voice": "Song giọng Nữ & Nam",
+  "voice_gender": "mixed",
+  "voice_preset": "mixed",
+  "audio_path": "/Users/phamminhtrieu/Library/CloudStorage/GoogleDrive-pmtrieu.iweb@gmail.com/Drive của tôi/2026/Agent/DD-The-thao/outputs/06.12.2026/audio/audio_00.wav",
+  "audio_title": "",
+  "image_path": "/Users/phamminhtrieu/Library/CloudStorage/GoogleDrive-pmtrieu.iweb@gmail.com/Drive của tôi/2026/Agent/DD-The-thao/outputs/06.12.2026/images/Tin_00_1.jpg",
+  "hide_title": true,
+  "voice_segments": [
+    {
+      "voice_preset": "primary",
+      "text": "Làn sóng biểu tình dữ dội tại đại bản doanh Carrington vừa suýt khiến một trận cầu Ngoại hạng Anh không thể lăn bóng."
+    },
+    {
+      "voice_preset": "secondary",
+      "text": "Cùng lúc đó, một đại chiến thành London lại rẽ sang bước ngoặt bất ngờ ở hiệp hai, còn cuộc đua ngôi đầu lại chứng kiến biến động vào phút 88."
+    },
+    {
+      "voice_preset": "primary",
+      "text": "Ở đấu trường quốc nội, cục diện đáy bảng V-League cũng đảo chiều chóng mặt sau trận cầu sáu điểm tại phố núi Pleiku."
+    },
+    {
+      "voice_preset": "secondary",
+      "is_bridge": true,
+      "text": "Hãy cùng điểm qua toàn bộ những diễn biến nóng nhất ngay sau đây."
+    }
+  ],
+  "stat_badges": {
+    "1": {
+      "label": "NGOẠI HẠNG ANH",
+      "value": "BIẾN ĐỘNG CARRINGTON"
+    },
+    "2": {
+      "label": "CHÂU ÂU RỰC LỬA",
+      "value": "BƯỚC NGOẶT HIỆP HAI"
+    },
+    "3": {
+      "label": "V-LEAGUE & ĐẠI HỘI",
+      "value": "ĐẢO CHIỀU KỊCH TÍNH"
+    },
+    "4": {
+      "label": "BẢN TIN 06.12",
+      "value": "ĐIỂM ĐỌC THỂ THAO"
+    }
+  },
+  "image_1": "/Users/phamminhtrieu/Library/CloudStorage/GoogleDrive-pmtrieu.iweb@gmail.com/Drive của tôi/2026/Agent/DD-The-thao/outputs/06.12.2026/images/Tin_00_1.jpg",
+  "image_2": "/Users/phamminhtrieu/Library/CloudStorage/GoogleDrive-pmtrieu.iweb@gmail.com/Drive của tôi/2026/Agent/DD-The-thao/outputs/06.12.2026/images/Tin_00_2.jpg",
+  "image_3": "/Users/phamminhtrieu/Library/CloudStorage/GoogleDrive-pmtrieu.iweb@gmail.com/Drive của tôi/2026/Agent/DD-The-thao/outputs/06.12.2026/images/Tin_00_3.jpg",
+  "image_4": "/Users/phamminhtrieu/Library/CloudStorage/GoogleDrive-pmtrieu.iweb@gmail.com/Drive của tôi/2026/Agent/DD-The-thao/outputs/06.12.2026/images/Tin_00_4.jpg",
+  "post_pause_sec": 0.75,
+  "intro_mode": "shutter_trailer",
+  "open_loop": true
+}
