@@ -180,14 +180,22 @@ def format_long_title_with_suffix(
     max_len: int = 100,
 ) -> str:
     """
-    Chuẩn hóa tiêu đề Video Dài 16:9 (Sentence Case <= 100 ký tự) kèm hậu tố thương hiệu thống nhất:
-      - daily_digest  -> "| Điểm Đọc DD/MM"
-      - weekly_digest -> "| Điểm Đọc Tuần"
-      - thematic_long -> "| Điểm Đọc"
+    Chuẩn hóa tiêu đề Video Dài 16:9 (Sentence Case <= 100 ký tự) kèm nhận diện thương hiệu thống nhất:
+      - daily_digest  -> "<Tiêu đề> | Điểm Đọc DD/MM"
+      - weekly_digest -> "Thể thao tuần qua | <Tiêu đề>" (cập nhật 07.12.2026)
+      - thematic_long -> "<Tiêu đề> | Điểm Đọc"
     """
     t = sanitize_chapter_label(sanitize_public_text(title))
-    # Gỡ hậu tố "| Điểm Đọc..." cũ nếu có để tránh lặp
+    # Gỡ tiền tố/hậu tố thương hiệu cũ nếu có để tránh lặp
     t = re.sub(r"\s*[\|–\-]\s*Điểm\s*Đọc(?:\s+Tuần|\s+\d{1,2}[/.\-]\d{1,2})?\s*$", "", t, flags=re.IGNORECASE).strip()
+    t = re.sub(r"^Thể\s+thao\s+tuần\s+qua\s*\|\s*", "", t, flags=re.IGNORECASE).strip()
+
+    if brand_suffix is None and video_type == "weekly_digest":
+        prefix = "Thể thao tuần qua |"
+        avail = max_len - len(prefix) - 1
+        if len(t) > avail:
+            t = t[: avail - 1].rsplit(" ", 1)[0].rstrip(",;:-") + "…"
+        return f"{prefix} {t}"
 
     if brand_suffix is not None:
         sfx = brand_suffix.strip()
@@ -195,8 +203,6 @@ def format_long_title_with_suffix(
         dd_mm = _extract_dd_mm(day_str)
         if video_type == "daily_digest" and dd_mm:
             sfx = f"| Điểm Đọc {dd_mm}"
-        elif video_type == "weekly_digest":
-            sfx = "| Điểm Đọc Tuần"
         elif video_type == "thematic_long":
             sfx = "| Điểm Đọc"
         else:

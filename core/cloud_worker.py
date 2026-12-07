@@ -211,7 +211,10 @@ def _ensure_all_daily_tts(day_dir: Path, day_str: str, target_ids: Optional[List
         elif need_this:
             vp = it.get("voice_preset") or ("primary" if (sc_id % 2 == 1) else "secondary")
             pr = p_male if vp == "primary" else p_female
-            title_seg = _synth_text_chunks(get_model(), it["title"], pr, tts_cache)
+            title_vp = it.get("title_voice_preset") or vp
+            title_pr = p_male if title_vp == "primary" else p_female
+            title_text_tts = it.get("spoken_title") or it["title"]
+            title_seg = _synth_text_chunks(get_model(), title_text_tts, title_pr, tts_cache)
             body_seg = _synth_text_chunks(get_model(), it["summary"], pr, tts_cache)
             full_seg = apply_voice_standard((title_seg + title_gap + body_seg).set_frame_rate(44100).set_channels(2))
             title_seg.export(str(t_wav), format="wav")

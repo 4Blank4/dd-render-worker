@@ -504,6 +504,10 @@ def main() -> None:
         }
         if spec.get("hide_title"):
             item_entry["hide_title"] = True
+        if spec.get("title_voice_preset"):
+            item_entry["title_voice_preset"] = spec["title_voice_preset"]
+        if spec.get("spoken_title"):
+            item_entry["spoken_title"] = spec["spoken_title"]
         if spec.get("voice_segments"):
             item_entry["voice_segments"] = spec["voice_segments"]
         if spec.get("stat_badges"):

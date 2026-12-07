@@ -124,9 +124,9 @@ Hệ thống sản xuất thống nhất **3 Loại Video chính thức**:
   - Độ dài tiêu đề bắt buộc $\le 100$ ký tự (chuẩn tối ưu 75–95 ký tự), tuân thủ Sentence Case.
   - **1. Đối với Video Dài 16:9 (`mota.txt` — Mặc định chỉ đăng YouTube)**:
     + Gồm 2 phần: `=== TIÊU ĐỀ YOUTUBE (ĐỘ DÀI CHUẨN <= 100 KÝ TỰ) ===` (3 phương án Option A/B/C) và `=== MÔ TẢ VIDEO ===` (Lời dẫn + Điểm nhấn + `⏱️ MỐC THỜI GIAN (CHAPTERS):` + Nguồn báo + Lời kêu gọi đăng ký + Dòng hashtag `#DiemDoc...` cuối).
-    + **Thống nhất hậu tố thương hiệu (Brand Suffix) ở cuối cả 3 Option tiêu đề**:
+    + **Thống nhất định danh thương hiệu (Brand Prefix/Suffix) trên cả 3 Option tiêu đề**:
       * Bản tin hằng ngày (`daily_digest`): `<Tiêu đề chính> | Điểm Đọc DD/MM` (VD: `... | Điểm Đọc 20/11`).
-      * Bản tin tổng hợp tuần (`weekly_digest`): `<Tiêu đề chính> | Điểm Đọc Tuần`.
+      * Bản tin tổng hợp tuần (`weekly_digest` — cập nhật 07.12.2026): `Thể thao tuần qua | <Tiêu đề chính>` (đưa cụm nhận diện lên đầu, Sentence Case $\le 100$ ký tự).
       * Video chuyên đề / dữ liệu (`thematic_long`): `<Tiêu đề chính> | Điểm Đọc`.
   - **2. Đối với Video Short 9:16 (`*_mota.txt` — Đăng cả YouTube Shorts, Facebook Reels và TikTok)**:
     + Chỉ dùng **1 tiêu đề duy nhất** trong mục `=== TIÊU ĐỀ YOUTUBE (ĐỘ DÀI CHUẨN <= 100 KÝ TỰ) ===` có hậu tố `| Điểm Đọc #Shorts`.
@@ -199,6 +199,7 @@ Hệ thống sản xuất thống nhất **3 Loại Video chính thức**:
 
 ### 5.7. Quy Chuẩn Phạm Vi Thời Gian Tổng Hợp Tin & Nguồn Ảnh HD Sạch Logo (Cập nhật 23.11.2026)
 1. **Video Tuần / Nửa Tuần / Nhiều Ngày**:
+   - **Lịch xuất bản chuẩn (Cập nhật 07.12.2026)**: Thứ Ba đến Chủ Nhật xuất bản **Video Ngày** (`daily_digest`), riêng **Thứ Hai chỉ xuất bản Video Tuần** (`weekly_digest`) để tránh trùng lặp nội dung.
    - **Video Tuần** (thường yêu cầu vào Thứ Hai hằng tuần): Khung thời gian **BẮT BUỘC** luôn tính trọn vẹn **00:01 Thứ Hai tuần trước đến 23:59 Chủ Nhật tuần trước** (`--period weekly` trong `core/m1_scraper.py` & `core/run_day.py prepare`). Khi xuất bản vào ngày Thứ Hai cập nhật (VD `23.11.2026`), ghi rõ tuần được tổng hợp là tuần trước (VD **`16–22/11`**, `TUẦN 16–22.11 · CN 23.11.2026`) và ngày cập nhật là `23/11/2026`; **TUYỆT ĐỐI KHÔNG** bắt đầu tuần từ Thứ Ba/Thứ Tư hoặc gộp ngày Thứ Hai cập nhật vào khoảng tuần (như `18–23/11`).
    - **Quy tắc kiểm toán dữ liệu ngày có sẵn & bổ sung từ Internet (`core/diemdoc/weekly_coverage.py`)**: Trước khi lên kế hoạch Video Tuần, bắt buộc chạy `python3 -B core/diemdoc/weekly_coverage.py --day Weekly-<DD.MM.YYYY>` để kiểm tra các ngày đã có trong `outputs/`. Riêng bản tin ngày gần nhất được tạo từ `12:00 trưa Chủ Nhật` đến `sáng Thứ Hai` (lưu tại `outputs/<ngày Thứ Hai>/`, VD `outputs/23.11.2026/`) **được chấp nhận hợp lệ là dữ liệu cho ngày Chủ Nhật tuần trước**. Bất kỳ ngày/khoảng giờ nào trong 7 ngày (`Thứ Hai` → `Chủ Nhật`) còn thiếu (VD Thứ Hai `16/11` và sáng Thứ Ba `17/11`) **bắt buộc phải tìm kiếm/cào bổ sung từ Internet (Báo Việt Nam + Thế Giới)** thay vì chỉ ghép các ngày sẵn có.
    - **Video Nửa Tuần hoặc Nhiều Ngày**: Tính trọn từ **00:01 ngày bắt đầu đến 23:59 ngày kết thúc** (hoặc đến thời điểm hiện tại nếu kéo dài sang ngày hôm nay) qua `--since` & `--until`.
@@ -216,7 +217,7 @@ Hệ thống sản xuất thống nhất **3 Loại Video chính thức**:
    - **Trừ những thông tin thực sự liên quan trực tiếp cùng một diễn biến**, tuyệt đối **KHÔNG gộp** nhiều sự kiện, nhiều trận đấu, nhiều môn thể thao hoặc nhiều giải đấu khác nhau vào chung một tin.
    - Tin có thể viết ngắn gọn, súc tích (**3–5 câu/tin**), không cần kéo dài gượng ép.
    - Với **tin lớn / trận đấu lớn** có nhiều lớp thông tin đáng chú ý, chủ động **chia thành nhiều tin riêng biệt** theo từng góc nhìn (ví dụ: 1 tin diễn biến & kết quả trận đấu, 1 tin phản ứng/phát biểu & đánh giá sau trận, 1 tin cục diện bảng xếp hạng & kịch bản đi tiếp).
-   - Các kết quả phụ hoặc tin bên lề ít chi tiết mới đưa có hệ thống vào mục tổng hợp cuối bản tin **`CÁC TIN THỂ THAO KHÁC`** (`voice_preset: "secondary"`, 100% giọng Nữ Ngọc Huyền).
+   - Các kết quả phụ hoặc tin bên lề ít chi tiết mới đưa có hệ thống vào mục tổng hợp cuối bản tin **`CÁC TIN THỂ THAO KHÁC`**: phần mở đầu chèn **1–2 câu liên kết ngắt nhịp** giữa cụm tin Việt Nam và mục này đọc bằng giọng Nam (`title_voice_preset: "primary"`, `spoken_title`, VD: *"Đó là 25 tin thể thao nổi bật nhất tuần qua. Tiếp theo đây là các tin thể thao bên lề đáng chú ý khác."*), sau đó trả về giọng Nữ Ngọc Huyền (`voice_preset: "secondary"`) đọc toàn bộ nội dung chi tiết.
 3. **Bắt buộc quét song song Báo Việt Nam & Báo Thể Thao Thế Giới (`config/sources.json`)**:
    - Mọi tác vụ tìm kiếm & lên kế hoạch tin tức **bắt buộc** khai thác đồng thời cả **báo Việt Nam** (`Thanh Niên`, `VnExpress`, `Tuổi Trẻ`, `Dân Trí`...) VÀ **báo Thể thao Thế giới** (`BBC Sport`, `BBC Football`, `ESPN`, `Sky Sports`, `The Guardian Sport`, kết hợp tìm kiếm bổ sung cho F1, MotoGP, UFC/Boxing, NBA, ATP/WTA, Golf, Rugby, Cricket, BWF...).
    - Khi tổng hợp số liệu/tỷ số từ web search, **bắt buộc đối chứng chéo** với bài báo gốc quốc tế (`BBC Sport` / `ESPN` / `The Guardian` / `Sky Sports`) để bảo đảm 100% chính xác tỷ số, người ghi bàn và bối cảnh trước khi trình Chủ kênh.
