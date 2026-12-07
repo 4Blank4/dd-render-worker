@@ -1,0 +1,63 @@
+{
+  "id": 0,
+  "art_id": "art_00",
+  "group": "MỞ ĐẦU BẢN TIN TUẦN",
+  "title": "Thể thao tuần qua 30/11–06/12",
+  "summary": "Bảy ngày vừa qua chứng kiến hàng loạt biến động rung chuyển sân cỏ châu Âu, từ hồ sơ dài gần một nghìn trang phanh phui một đại gia nước Anh, tới làn sóng biểu tình suýt chặn đứng trận cầu tại Old Trafford. Cùng lúc đó, đường đua Công thức 1 khép lại bằng màn vượt mặt ở vòng áp chót, còn Madrid bùng nổ một trận cầu điên rồ chưa từng có. Ở đấu trường quốc nội, cục diện V-League lẫn bảng tổng sắp Đại hội Thể thao toàn quốc cũng xoay chiều chóng mặt. Ngay sau đây, mời quý vị cùng theo dõi toàn cảnh 25 tin thể thao nổi bật nhất tuần qua.",
+  "total_images": 4,
+  "hide_date_chip": false,
+  "source": "BBC Sport / The Guardian / Sky Sports / Thanh Niên / Tuổi Trẻ / VnExpress",
+  "news_source": "ĐIỂM ĐỌC THỂ THAO",
+  "credit": "Reuters / AP / Tuổi Trẻ",
+  "voice": "Song giọng Nữ & Nam",
+  "voice_gender": "mixed",
+  "voice_preset": "mixed",
+  "audio_path": "/Users/phamminhtrieu/Library/CloudStorage/GoogleDrive-pmtrieu.iweb@gmail.com/Drive của tôi/2026/Agent/DD-The-thao/outputs/Weekly-07.12.2026/audio/audio_00.wav",
+  "audio_title": "",
+  "image_path": "/Users/phamminhtrieu/Library/CloudStorage/GoogleDrive-pmtrieu.iweb@gmail.com/Drive của tôi/2026/Agent/DD-The-thao/outputs/Weekly-07.12.2026/images/Tin_00_1.jpg",
+  "hide_title": true,
+  "voice_segments": [
+    {
+      "voice_preset": "primary",
+      "text": "Bảy ngày vừa qua chứng kiến hàng loạt biến động rung chuyển sân cỏ châu Âu, từ hồ sơ dài gần một nghìn trang phanh phui một đại gia nước Anh, tới làn sóng biểu tình suýt chặn đứng trận cầu tại Old Trafford."
+    },
+    {
+      "voice_preset": "secondary",
+      "text": "Cùng lúc đó, đường đua Công thức 1 khép lại bằng màn vượt mặt ở vòng áp chót, còn Madrid bùng nổ một trận cầu điên rồ chưa từng có."
+    },
+    {
+      "voice_preset": "primary",
+      "text": "Ở đấu trường quốc nội, cục diện V-League lẫn bảng tổng sắp Đại hội Thể thao toàn quốc cũng xoay chiều chóng mặt."
+    },
+    {
+      "voice_preset": "secondary",
+      "is_bridge": true,
+      "text": "Ngay sau đây, mời quý vị cùng theo dõi toàn cảnh 25 tin thể thao nổi bật nhất tuần qua."
+    }
+  ],
+  "stat_badges": {
+    "1": {
+      "label": "NGOẠI HẠNG ANH",
+      "value": "BIẾN ĐỘNG DỮ DỘI"
+    },
+    "2": {
+      "label": "THỂ THAO THẾ GIỚI",
+      "value": "HẠ MÀN KỊCH TÍNH"
+    },
+    "3": {
+      "label": "V-LEAGUE & ĐẠI HỘI",
+      "value": "ĐẢO CHIỀU BẢNG VÀNG"
+    },
+    "4": {
+      "label": "TUẦN 30.11–06.12",
+      "value": "ĐIỂM ĐỌC THỂ THAO"
+    }
+  },
+  "image_1": "/Users/phamminhtrieu/Library/CloudStorage/GoogleDrive-pmtrieu.iweb@gmail.com/Drive của tôi/2026/Agent/DD-The-thao/outputs/Weekly-07.12.2026/images/Tin_00_1.jpg",
+  "image_2": "/Users/phamminhtrieu/Library/CloudStorage/GoogleDrive-pmtrieu.iweb@gmail.com/Drive của tôi/2026/Agent/DD-The-thao/outputs/Weekly-07.12.2026/images/Tin_00_2.jpg",
+  "image_3": "/Users/phamminhtrieu/Library/CloudStorage/GoogleDrive-pmtrieu.iweb@gmail.com/Drive của tôi/2026/Agent/DD-The-thao/outputs/Weekly-07.12.2026/images/Tin_00_3.jpg",
+  "image_4": "/Users/phamminhtrieu/Library/CloudStorage/GoogleDrive-pmtrieu.iweb@gmail.com/Drive của tôi/2026/Agent/DD-The-thao/outputs/Weekly-07.12.2026/images/Tin_00_4.jpg",
+  "post_pause_sec": 0.75,
+  "intro_mode": "coverflow_3d",
+  "open_loop": true
+}
