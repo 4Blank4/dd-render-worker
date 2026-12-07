@@ -265,7 +265,15 @@ def run_qa(day_str: str) -> Tuple[int, int]:
                 if len(title_part) > 100:
                     print(f"[FAIL] {mf.name} tiêu đề vượt 100 ký tự ({len(title_part)}): {title_part}")
                     errors += 1
-                if not re.search(r"\|\s*Điểm\s*Đọc(?:\s+Tuần|\s+\d{1,2}/\d{1,2})?\s*$", title_part):
+                if is_weekly:
+                    has_brand = bool(
+                        re.match(r"^Thể\s+thao\s+tuần\s+qua\s*\|", title_part, re.IGNORECASE)
+                        or re.search(r"\|\s*Điểm\s*Đọc(?:\s+Tuần)?\s*$", title_part)
+                    )
+                    if not has_brand:
+                        print(f"[WARN] {mf.name} tiêu đề tuần chưa có tiền tố 'Thể thao tuần qua | ...': {title_part}")
+                        warnings += 1
+                elif not re.search(r"\|\s*Điểm\s*Đọc(?:\s+Tuần|\s+\d{1,2}/\d{1,2})?\s*$", title_part):
                     print(f"[WARN] {mf.name} tiêu đề chưa có hậu tố chuẩn '| Điểm Đọc ...': {title_part}")
                     warnings += 1
         if mf.name.endswith("_mota.txt"):
