@@ -21,20 +21,16 @@ sys.dont_write_bytecode = True
 DEFAULT_INTRO_BRIDGE = "Chuyện gì đã thực sự diễn ra, mời quý vị cùng đi ngay vào từng diễn biến chi tiết."
 DEFAULT_INTRO_PRE_BRIDGE_PAUSE_SEC = 0.35
 DEFAULT_INTRO_POST_PAUSE_SEC = 0.75
+DEFAULT_INTRO_MODE = "shutter_trailer"
 ALTERNATING_INTRO_MODES = ("shutter_trailer", "coverflow_3d")
 
 
 def pick_daily_intro_mode(day_str: str | None = None) -> str:
     """
-    Chọn luân phiên 1 trong 2 phương án Intro điện ảnh cho bản tin ngày (`shutter_trailer` hoặc `coverflow_3d`).
-    Khớp xác định theo ngày (DD chẵn -> `shutter_trailer`, DD lẻ -> `coverflow_3d`).
+    Ưu tiên mặc định phương án `shutter_trailer` (Fast-Cut Drumroll & 4 Cột Màn Trập)
+    cho mọi video bản tin dài 16:9 (Cập nhật 08.12.2026; `coverflow_3d` chuyển xuống phần tin nhanh 9:16).
     """
-    raw = str(day_str or "").strip()
-    m = re.search(r"\b(\d{1,2})[./-](\d{1,2})\b", raw)
-    if m:
-        day_num = int(m.group(1))
-        return ALTERNATING_INTRO_MODES[day_num % 2]
-    return ALTERNATING_INTRO_MODES[0]
+    return DEFAULT_INTRO_MODE
 
 _SENTENCE_SPLIT_RE = re.compile(r"(?<=[.!?])(?<!\.\.\.)['\")\]»”’]*\s+")
 _BRIDGE_CUE_MARKERS = (
@@ -101,7 +97,7 @@ def ensure_intro_bridge(intro: Dict[str, Any], day_str: str | None = None) -> Di
       - Bảo đảm có đúng 1 câu dẫn liên kết cuối `summary` & `voice_segments` do 1 giọng duy nhất đọc (idempotent 100%).
       - Tự động khử trùng lặp nếu dữ liệu đầu vào lỡ bị lặp 2 câu dẫn liên tiếp.
       - Gắn `post_pause_sec` mặc định 0.75s (nằm giữa 0.5–1.0s) để ngắt nhịp trước Tin 01.
-      - Nếu chưa chỉ định `intro_mode` (hoặc đặt `"auto"`), tự chọn 1 trong 2 kiểu (`shutter_trailer` hoặc `coverflow_3d`).
+      - Nếu chưa chỉ định `intro_mode` (hoặc đặt `"auto"`), tự chọn mặc định `"shutter_trailer"` (Fast-Cut & 4 Cột Màn Trập).
     """
     if not isinstance(intro, dict):
         return intro

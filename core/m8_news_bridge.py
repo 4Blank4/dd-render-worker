@@ -1078,7 +1078,7 @@ def compute_daily_plan(items: List[Dict[str, Any]], date_str: str, img_dir: str)
             except Exception:
                 has_plan_json = False
 
-        # Riêng Cảnh Mở Đầu (Intro id=0, mặc định chọn 1 trong 2 kiểu `shutter_trailer` hoặc `coverflow_3d` mỗi ngày):
+        # Riêng Cảnh Mở Đầu (Intro id=0, mặc định ưu tiên kiểu `shutter_trailer` cho video dài 16:9):
         # sử dụng layout chuyên biệt intro_hero (cho các câu mồi) + intro_finale (cho câu dẫn chuyển tiếp cuối),
         # đồng thời tự động rút ảnh đại diện từ các tin chính nếu Tin_00_* không khai báo riêng.
         from diemdoc.intro_bridge import is_bridge_sentence, pick_daily_intro_mode

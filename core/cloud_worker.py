@@ -779,6 +779,8 @@ def run_digest_short_cloud(day_dir: Path, day_str: str, final_out_dir: Path) -> 
 
     gap_ms = int(cfg.get("gap_ms", 220)) if isinstance(cfg, dict) else 220
     default_intro_gap = int(cfg.get("intro_gap_ms", 750)) if isinstance(cfg, dict) else 750
+    display_mode = str(cfg.get("display_mode") or "coverflow_3d").strip() if isinstance(cfg, dict) else "coverflow_3d"
+    coverflow_speed = float(cfg.get("coverflow_speed") or 0.62) if isinstance(cfg, dict) else 0.62
     gap_seg = AudioSegment.silent(duration=gap_ms, frame_rate=44100).set_channels(2)
     combined_voice = AudioSegment.silent(duration=0, frame_rate=44100).set_channels(2)
 
@@ -852,8 +854,32 @@ def run_digest_short_cloud(day_dir: Path, day_str: str, final_out_dir: Path) -> 
         news_source = spec.get("news_source") or orig_item.get("news_source") or orig_item.get("source") or "VNEXPRESS"
 
         sub_slides: List[Dict[str, Any]] = []
+        coverflow_images: List[Dict[str, Any]] = []
         extra_imgs = [ex for ex in (spec.get("extra_images") or []) if ex]
-        if extra_imgs:
+        item_mode = str(spec.get("display_mode") or display_mode).strip()
+        if not spec.get("is_intro") and item_mode == "coverflow_3d" and extra_imgs:
+            import hashlib as _hl
+            seen_md5: set[str] = set()
+            slide_files = [spec["image_file"]] + extra_imgs
+            for s_fn in slide_files:
+                s_fp = images_dir / s_fn
+                if not s_fp.exists():
+                    continue
+                md5 = _hl.md5(s_fp.read_bytes()).hexdigest()
+                if md5 in seen_md5:
+                    continue
+                seen_md5.add(md5)
+                s_pan = compute_pan_params(str(s_fp), duration=it_dur, dir_toggle=False)
+                s_cr = credits_map.get(s_fn) or photo_credit
+                coverflow_images.append({
+                    "image": str(s_fp),
+                    "credit": s_cr,
+                    "is_portrait": bool(s_pan.get("is_portrait", False)),
+                    "obj_pos": s_pan.get("obj_pos", "50% 20%"),
+                })
+                if len(coverflow_images) >= 5:
+                    break
+        elif extra_imgs:
             slide_files = [spec["image_file"]] + extra_imgs
             slide_dur = round(it_dur / len(slide_files), 3)
             for si, s_fn in enumerate(slide_files):
@@ -893,6 +919,14 @@ def run_digest_short_cloud(day_dir: Path, day_str: str, final_out_dir: Path) -> 
             "duration": it_dur,
             **pan_info,
         }
+        if spec.get("hud_title"):
+            item_rec["hud_title"] = spec["hud_title"]
+        if spec.get("hud_kicker"):
+            item_rec["hud_kicker"] = spec["hud_kicker"]
+        if coverflow_images:
+            item_rec["display_mode"] = "coverflow_3d"
+            item_rec["coverflow_speed"] = float(spec.get("coverflow_speed") or coverflow_speed)
+            item_rec["coverflow_images"] = coverflow_images
         if sub_slides:
             item_rec["sub_slides"] = sub_slides
         items_data.append(item_rec)
@@ -958,6 +992,8 @@ def run_digest_short_cloud(day_dir: Path, day_str: str, final_out_dir: Path) -> 
         "total_duration": body_dur,
         "format": "short",
         "template": "short_digest_v2.html",
+        "display_mode": display_mode,
+        "coverflow_speed": coverflow_speed,
         "dimensions": [1080, 1920],
         "fps": 30,
         "bgm": "bgm_editorial_2_momentum.mp3",
