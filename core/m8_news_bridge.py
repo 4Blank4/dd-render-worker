@@ -1020,7 +1020,60 @@ def _collect_intro_wall_images(
     return wall
 
 
-def compute_daily_plan(items: List[Dict[str, Any]], date_str: str, img_dir: str) -> Dict[str, Any]:
+def _is_other_sports_roundup(item: Dict[str, Any], format_type: str = "long") -> bool:
+    """Xác định mục tổng hợp cuối bản tin 16:9 ('CÁC TIN THỂ THAO KHÁC') dùng 3D Coverflow."""
+    if format_type != "long":
+        return False
+    try:
+        item_num = int(item.get("id", 0))
+    except Exception:
+        item_num = 0
+    if item_num <= 0:
+        return False
+    mode_val = str(item.get("display_mode") or "").strip().lower()
+    if mode_val == "legacy":
+        return False
+    grp_upper = str(item.get("group") or "").upper()
+    return mode_val == "coverflow_3d" or ("TIN THỂ THAO KHÁC" in grp_upper)
+
+
+def _dedup_md5_images(paths_list: List[str], fallback_pool: Optional[List[str]] = None, min_n: int = 2, max_n: int = 5) -> List[str]:
+    """Khử trùng ảnh theo MD5 (giữ 2–5 ảnh khi render coverflow_3d)."""
+    seen: set[str] = set()
+    out: List[str] = []
+    for p in paths_list:
+        if not p or not os.path.exists(p):
+            continue
+        try:
+            with open(p, "rb") as f:
+                h = hashlib.md5(f.read()).hexdigest()
+        except Exception:
+            h = p
+        if h in seen:
+            continue
+        seen.add(h)
+        out.append(p)
+        if len(out) >= max_n:
+            return out
+    if fallback_pool and len(out) < min_n:
+        for p in fallback_pool:
+            if not p or not os.path.exists(p):
+                continue
+            try:
+                with open(p, "rb") as f:
+                    h = hashlib.md5(f.read()).hexdigest()
+            except Exception:
+                h = p
+            if h in seen:
+                continue
+            seen.add(h)
+            out.append(p)
+            if len(out) >= min_n:
+                break
+    return out
+
+
+def compute_daily_plan(items: List[Dict[str, Any]], date_str: str, img_dir: str, format_type: str = "long") -> Dict[str, Any]:
     """
     Sinh Kế Hoạch Ngày (Daily Plan) xác định (deterministic) cho toàn bộ tin:
     - 9 layout: full, split, polaroid, cinema, triptych, hero_mosaic, filmstrip_carousel, spotlight_sequence, bento_grid
@@ -1122,6 +1175,35 @@ def compute_daily_plan(items: List[Dict[str, Any]], date_str: str, img_dir: str)
                 "matched_images": matched_images,
             }
             title_snippet = (it.get("group") or "INTRO RIBBON WALL")[:28]
+            layout_seq = " → ".join(item_layouts)
+            table_rows.append((sc_num, title_snippet, str(len(sents)), layout_seq, str(len(matched_images))))
+            continue
+
+        if _is_other_sports_roundup(it, format_type=format_type):
+            item_layouts = []
+            item_img_plan = []
+            unique_pool = _dedup_md5_images(matched_images, min_n=1, max_n=max(5, len(matched_images)))
+            cur_ptr = 0
+            for s_idx in range(len(sents)):
+                if has_plan_json:
+                    s_recs = [r for r in p_sent_recs if (r.get("sentence_idx") == s_idx + 1 or r.get("index") == s_idx + 1)]
+                    raw_imgs = [os.path.join(img_dir, r["file_name"]) for r in s_recs if os.path.exists(os.path.join(img_dir, r["file_name"]))]
+                else:
+                    raw_imgs = []
+                if not raw_imgs and unique_pool:
+                    take_n = min(3, max(2, len(unique_pool)))
+                    raw_imgs = [unique_pool[(cur_ptr + k) % len(unique_pool)] for k in range(min(take_n, len(unique_pool)))]
+                    cur_ptr += take_n
+                s_imgs = _dedup_md5_images(raw_imgs, fallback_pool=unique_pool, min_n=2, max_n=5)
+                item_img_plan.append(s_imgs)
+                item_layouts.append("coverflow_3d")
+
+            plan_per_item[it_id] = {
+                "layouts": item_layouts,
+                "images": item_img_plan,
+                "matched_images": matched_images,
+            }
+            title_snippet = it.get("title", "")[:28] + ("..." if len(it.get("title", "")) > 28 else "")
             layout_seq = " → ".join(item_layouts)
             table_rows.append((sc_num, title_snippet, str(len(sents)), layout_seq, str(len(matched_images))))
             continue
@@ -1283,7 +1365,7 @@ def build_news_timeline(day_dir: str, item_id: int | str = "1", format_type: str
 
     # Kế hoạch ngày (Daily Plan)
     img_dir = os.path.join(day_dir, "images")
-    daily_plan = compute_daily_plan(plan_items, date_chip_text, img_dir)
+    daily_plan = compute_daily_plan(plan_items, date_chip_text, img_dir, format_type=format_type)
     item_plan = daily_plan.get(str(item.get("id", item_id)), {})
     plan_layouts = item_plan.get("layouts", [])
     plan_images = item_plan.get("images", [])
@@ -1449,6 +1531,13 @@ def build_news_timeline(day_dir: str, item_id: int | str = "1", format_type: str
         assigned_img_files = plan_images[i] if i < len(plan_images) and plan_images[i] else item_plan.get("matched_images", [])[:2]
         if not assigned_img_files:
             assigned_img_files = sorted(glob.glob(os.path.join(img_dir, "*.jpg")))[:2]
+        if layout == "coverflow_3d":
+            assigned_img_files = _dedup_md5_images(
+                assigned_img_files,
+                fallback_pool=item_plan.get("matched_images", []),
+                min_n=2,
+                max_n=5,
+            )
 
         num_imgs = len(assigned_img_files)
         img_slice_dur = s_dur / max(1, num_imgs)
@@ -1503,6 +1592,8 @@ def build_news_timeline(day_dir: str, item_id: int | str = "1", format_type: str
         }
         if layout == "intro_finale":
             s_obj["is_bridge"] = True
+        if layout == "coverflow_3d":
+            s_obj["coverflow_speed"] = float(item.get("coverflow_speed") or 0.55)
         if stat_badge:
             s_obj["stat_badge"] = stat_badge
         if sentence_charts.get(str(i + 1)):

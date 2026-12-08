@@ -4,19 +4,16 @@ prepare_digest_08_12.py — Sinh cấu hình `outputs/08.12.2026/shorts/digest_s
 cho Video Short Tin Nhanh 23 Tin (9:16, < 180s) ngày 08.12.2026:
   - Cụm tin Thế giới & Tin nóng lên ĐẦU (15 tin, giọng Nam `primary`), Việt Nam & Khu vực theo SAU (8 tin, giọng Nữ `secondary`).
   - Intro dùng tường thẻ dọc 2 cột ngược chiều (`.intro-vwall`) + câu mở đầu ~4-5s + khoảng nghỉ 0.75s (`intro_gap_ms: 750`).
-  - Phần nội dung từng tin áp dụng 3D Coverflow xoay vòng (`display_mode: "coverflow_3d"`, `coverflow_speed: 0.62`),
-    tự động gắn 2–5 ảnh HD không trùng MD5 cho mỗi tin để khán giả quan sát rõ từng ảnh.
+  - Phần nội dung từng tin dùng chuẩn Ken Burns `pan` (1 ảnh đại diện rõ nét/tin).
 """
 
 from __future__ import annotations
 
-import hashlib
 import json
 import os
 import re
 import sys
 from pathlib import Path
-from typing import List, Tuple
 
 sys.dont_write_bytecode = True
 os.environ["PYTHONDONTWRITEBYTECODE"] = "1"
@@ -34,30 +31,10 @@ SHORTS_DIR = DAY_DIR / "shorts"
 SPEC_PATH = SHORTS_DIR / "digest_specs.json"
 
 
-def collect_unique_scene_images(scene_id: int, max_images: int = 5) -> Tuple[str, List[str]]:
-    """Thu thập 2–5 ảnh HD không trùng MD5 từ `outputs/08.12.2026/images/Tin_{id:02d}_*.jpg`."""
-    files = sorted(IMAGES_DIR.glob(f"Tin_{scene_id:02d}_*.jpg"))
-    seen_md5: set[str] = set()
-    unique_names: List[str] = []
-    for fp in files:
-        h = hashlib.md5(fp.read_bytes()).hexdigest()
-        if h in seen_md5:
-            continue
-        seen_md5.add(h)
-        unique_names.append(fp.name)
-        if len(unique_names) >= max_images:
-            break
-    if not unique_names:
-        raise FileNotFoundError(f"Không tìm thấy ảnh cho Tin_{scene_id:02d}")
-    return unique_names[0], unique_names[1:]
-
-
 DIGEST_SPECS = {
     "day": DAY_STR,
     "title": "TIN NHANH THỂ THAO 08.12",
     "hide_date_chip": False,
-    "display_mode": "coverflow_3d",
-    "coverflow_speed": 0.62,
     "out_video_name": "Short_Tin_Nhanh_23_Tin.mp4",
     "gap_ms": 200,
     "intro_gap_ms": 750,
@@ -335,12 +312,10 @@ DIGEST_SPECS = {
     ],
 }
 
-# Tự động nạp 2–5 ảnh HD không trùng MD5 cho từng tin chính (01–23)
+# Gắn ảnh đại diện `Tin_{id:02d}_1.jpg` cho từng tin chính (01–23) theo chuẩn Ken Burns `pan` cũ
 for _it in DIGEST_SPECS["items"]:
     if not _it.get("is_intro"):
-        lead_img, extras = collect_unique_scene_images(int(_it["id"]), max_images=5)
-        _it["image_file"] = lead_img
-        _it["extra_images"] = extras
+        _it["image_file"] = f"Tin_{int(_it['id']):02d}_1.jpg"
 
 
 def validate_specs(cfg: dict) -> None:
@@ -389,8 +364,6 @@ def validate_specs(cfg: dict) -> None:
         for ex in ex_list:
             assert (IMAGES_DIR / ex).exists(), f"Missing extra_image {ex}"
         if not it.get("is_intro"):
-            total_u = 1 + len(ex_list)
-            assert 2 <= total_u <= 5, f"Tin #{it['id']} phải có 2–5 ảnh, hiện có {total_u}"
             assert it["image_file"] not in seen_imgs, f"Duplicate lead image in digest: {it['image_file']}"
             seen_imgs.add(it["image_file"])
         line = it["digest_line"]

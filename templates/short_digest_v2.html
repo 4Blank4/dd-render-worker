@@ -769,7 +769,7 @@
           </div>
         </div>
       `;
-    } else if ((it.display_mode || data.display_mode || "coverflow_3d") !== "pan" && it.coverflow_images && it.coverflow_images.length >= 2) {
+    } else if ((it.display_mode || data.display_mode || "pan") === "coverflow_3d" && it.coverflow_images && it.coverflow_images.length >= 2) {
       const ringCards = buildRingCards(it.coverflow_images);
       const cardsHtml = ringCards.map((c, ci) => {
         const posCss = ` style="object-position:${c.obj_pos || '50% 20%'};"`;

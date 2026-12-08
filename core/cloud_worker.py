@@ -779,7 +779,7 @@ def run_digest_short_cloud(day_dir: Path, day_str: str, final_out_dir: Path) -> 
 
     gap_ms = int(cfg.get("gap_ms", 220)) if isinstance(cfg, dict) else 220
     default_intro_gap = int(cfg.get("intro_gap_ms", 750)) if isinstance(cfg, dict) else 750
-    display_mode = str(cfg.get("display_mode") or "coverflow_3d").strip() if isinstance(cfg, dict) else "coverflow_3d"
+    display_mode = str(cfg.get("display_mode") or "pan").strip() if isinstance(cfg, dict) else "pan"
     coverflow_speed = float(cfg.get("coverflow_speed") or 0.62) if isinstance(cfg, dict) else 0.62
     gap_seg = AudioSegment.silent(duration=gap_ms, frame_rate=44100).set_channels(2)
     combined_voice = AudioSegment.silent(duration=0, frame_rate=44100).set_channels(2)
