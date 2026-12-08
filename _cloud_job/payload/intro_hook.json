@@ -1,0 +1,63 @@
+{
+  "id": 0,
+  "art_id": "art_00",
+  "group": "MỞ ĐẦU BẢN TIN • 08.12",
+  "title": "Toàn cảnh thể thao 08/12",
+  "summary": "Bóng đá Anh rung chuyển khi cơ quan quản lý độc lập mở hồ sơ xem xét tư cách dàn lãnh đạo Man City, còn một tỷ phú công nghệ vừa được duyệt mua cổ phần Liverpool. Cùng lúc tại Manchester, làn sóng phản đối của cổ động viên Man Utd đã tìm tới tận nhà riêng giám đốc điều hành, trong khi cảnh sát Pháp vừa phá một âm mưu nhắm vào Kylian Mbappé. Trên sân cỏ, vòng tứ kết U17 World Cup 2026 và vòng 10 V-League đều chứng kiến những kịch bản nghẹt thở đến phút cuối. Hãy cùng Điểm Đọc theo dõi chi tiết ngay sau đây.",
+  "total_images": 4,
+  "hide_date_chip": false,
+  "source": "BBC Sport / The Guardian / Sky Sports / VnExpress / Tuổi Trẻ / Thanh Niên",
+  "news_source": "ĐIỂM ĐỌC THỂ THAO",
+  "credit": "AP / The Guardian / Tuổi Trẻ / Thanh Niên",
+  "voice": "Song giọng Nữ & Nam",
+  "voice_gender": "mixed",
+  "voice_preset": "mixed",
+  "audio_path": "/Users/phamminhtrieu/Library/CloudStorage/GoogleDrive-pmtrieu.iweb@gmail.com/Drive của tôi/2026/Agent/DD-The-thao/outputs/08.12.2026/audio/audio_00.wav",
+  "audio_title": "",
+  "image_path": "/Users/phamminhtrieu/Library/CloudStorage/GoogleDrive-pmtrieu.iweb@gmail.com/Drive của tôi/2026/Agent/DD-The-thao/outputs/08.12.2026/images/Tin_00_1.jpg",
+  "hide_title": true,
+  "voice_segments": [
+    {
+      "voice_preset": "primary",
+      "text": "Bóng đá Anh rung chuyển khi cơ quan quản lý độc lập mở hồ sơ xem xét tư cách dàn lãnh đạo Man City, còn một tỷ phú công nghệ vừa được duyệt mua cổ phần Liverpool."
+    },
+    {
+      "voice_preset": "secondary",
+      "text": "Cùng lúc tại Manchester, làn sóng phản đối của cổ động viên Man Utd đã tìm tới tận nhà riêng giám đốc điều hành, trong khi cảnh sát Pháp vừa phá một âm mưu nhắm vào Kylian Mbappé."
+    },
+    {
+      "voice_preset": "primary",
+      "text": "Trên sân cỏ, vòng tứ kết U17 World Cup 2026 và vòng 10 V-League đều chứng kiến những kịch bản nghẹt thở đến phút cuối."
+    },
+    {
+      "voice_preset": "secondary",
+      "is_bridge": true,
+      "text": "Hãy cùng Điểm Đọc theo dõi chi tiết ngay sau đây."
+    }
+  ],
+  "stat_badges": {
+    "1": {
+      "label": "NGOẠI HẠNG ANH",
+      "value": "SÓNG GIÓ THƯỢNG TẦNG"
+    },
+    "2": {
+      "label": "TÂM ĐIỂM CHÂU ÂU",
+      "value": "BIẾN ĐỘNG BẤT NGỜ"
+    },
+    "3": {
+      "label": "U17 & V-LEAGUE",
+      "value": "KỊCH BẢN PHÚT CUỐI"
+    },
+    "4": {
+      "label": "BẢN TIN 08.12",
+      "value": "ĐIỂM ĐỌC THỂ THAO"
+    }
+  },
+  "image_1": "/Users/phamminhtrieu/Library/CloudStorage/GoogleDrive-pmtrieu.iweb@gmail.com/Drive của tôi/2026/Agent/DD-The-thao/outputs/08.12.2026/images/Tin_00_1.jpg",
+  "image_2": "/Users/phamminhtrieu/Library/CloudStorage/GoogleDrive-pmtrieu.iweb@gmail.com/Drive của tôi/2026/Agent/DD-The-thao/outputs/08.12.2026/images/Tin_00_2.jpg",
+  "image_3": "/Users/phamminhtrieu/Library/CloudStorage/GoogleDrive-pmtrieu.iweb@gmail.com/Drive của tôi/2026/Agent/DD-The-thao/outputs/08.12.2026/images/Tin_00_3.jpg",
+  "image_4": "/Users/phamminhtrieu/Library/CloudStorage/GoogleDrive-pmtrieu.iweb@gmail.com/Drive của tôi/2026/Agent/DD-The-thao/outputs/08.12.2026/images/Tin_00_4.jpg",
+  "post_pause_sec": 0.75,
+  "intro_mode": "shutter_trailer",
+  "open_loop": true
+}
