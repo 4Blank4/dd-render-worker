@@ -370,7 +370,7 @@ def html_option_b() -> str:
           <div class="col-bar"></div>
         </div>
         <div class="col c3">
-          <img src="{img_url('Tin_16_1.jpg')}" style="object-position: 65% 20%;" alt="">
+          <img src="{img_url('Tin_16_1.jpg')}" style="object-position: 94% 24%;" alt="">
           <div class="scrim"></div>
           <div class="col-content">
             <div class="tag y">ĐẠI HỘI TOÀN QUỐC</div>
@@ -501,7 +501,7 @@ def html_option_c() -> str:
             </div>
           </div>
           <div class="card right">
-            <img src="{img_url('Tin_05_1.jpg')}" style="object-position: 50% 18%;" alt="">
+            <img src="{img_url('Tin_05_1.jpg')}" style="object-position: 68% 18%;" alt="">
             <div class="shade"></div>
             <div class="card-top">
               <div class="pill c">AFC CHAMPIONS</div>

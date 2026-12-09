@@ -137,6 +137,11 @@ DD-The-thao/
 
 ## 3. Nhật Ký Nâng Cấp Hệ Thống (Changelog)
 
+- **2026-12-09 (Hoàn Thiện Bản Tin Ngày 09.12.2026 — Video 16:9 v2.5, 22 Tin Độc Lập & 3 Thumbnail HTML/CSS Riêng Biệt)**:
+  - Hoàn thành sản xuất Video Bản Tin Thể Thao Ngày `09.12.2026` (`outputs/09.12.2026/Tin-The-Thao-09-12.mp4`, `1920x1080 @ 30fps`, `845.660s` / `14 phút 05,66 giây`, `-14.0 LUFS`, `True Peak -1.2 dBFS`, `A/V Drift 0.50 ms`) qua GitHub Cloud (`Run #48205712808`, `10/10` VM).
+  - Nội dung gồm **Intro `shutter_trailer` (`Open-Loop Hook Zero-Spoiler`) + `22` tin chính độc lập (`01–14` Thế giới, `15–22` Việt Nam & khu vực) + Mục `23. CÁC TIN THỂ THAO KHÁC` (`10` nhóm tin, `coverflow_3d`)**, tổng `128` ảnh HD sạch (`0` lỗi / `0` cảnh báo `qa_precheck.py`), **Memorial Grayscale** cho `Tin 11` (tưởng niệm Frehiwot Gesese), và `sentence_charts` v2.5 trên `11` bản tin giàu số liệu/trích dẫn.
+  - Xuất bản `mota.txt` (`24` chapters từ `00:00` đến `12:05`, 3 Option tiêu đề Sentence Case `<= 100` ký tự đuôi `| Điểm Đọc 09/12`) và **3 Thumbnail 16:9 thiết kế HTML/CSS riêng biệt** (`thumbnail_A.jpg`, `thumbnail_B.jpg`, `thumbnail_C.jpg` + `thumbnail.jpg`) đối chiếu tại `qa/thumbnails_preview_09_12.jpg` cùng `qa/video_qa_frames.jpg`.
+
 - **2026-12-08 (Chuẩn Hóa Mở Đầu `shutter_trailer` 16:9 / `coverflow_3d` Cho Mục `CÁC TIN THỂ THAO KHÁC` 16:9 / Short Tin Nhanh Chuẩn Cũ `pan`)**:
   - **Cập nhật Quy chuẩn Hiển thị ([AGENTS.md](file:///Users/phamminhtrieu/Library/CloudStorage/GoogleDrive-pmtrieu.iweb@gmail.com/Drive%20cu%CC%89a%20to%CC%82i/2026/Agent/DD-The-thao/AGENTS.md), [long_sports_news_v2.html](file:///Users/phamminhtrieu/Library/CloudStorage/GoogleDrive-pmtrieu.iweb@gmail.com/Drive%20cu%CC%89a%20to%CC%82i/2026/Agent/DD-The-thao/templates/long_sports_news_v2.html), [m8_news_bridge.py](file:///Users/phamminhtrieu/Library/CloudStorage/GoogleDrive-pmtrieu.iweb@gmail.com/Drive%20cu%CC%89a%20to%CC%82i/2026/Agent/DD-The-thao/core/m8_news_bridge.py))**:
     + **Giữ nguyên 100% Mở đầu 16:9 (`shutter_trailer`)**: `pick_daily_intro_mode()` giữ mặc định `shutter_trailer` cho `INTRO 00`.
