@@ -1,0 +1,63 @@
+{
+  "id": 0,
+  "art_id": "art_00",
+  "group": "MỞ ĐẦU BẢN TIN • 09.12",
+  "title": "Toàn cảnh thể thao 09/12",
+  "summary": "Lượt trận thứ sáu Champions League rạng sáng nay vừa chứng kiến một cơn địa chấn khó tin ngay trên đất Đức. Tại Camp Nou, đại chiến giữa Barcelona và Man City rẽ hướng nghẹt thở ở hiệp hai, còn Man Utd trải qua những phút đầy âu lo tại Old Trafford. Cùng lúc đó, Cristiano Ronaldo gặp tình huống trớ trêu ở châu Á, trong khi trận chung kết Vua cờ Thế giới bước vào khúc ngoặt lớn. Hãy cùng Điểm Đọc theo dõi toàn cảnh bản tin thể thao ngay sau đây.",
+  "total_images": 4,
+  "hide_date_chip": false,
+  "source": "BBC Sport / The Guardian / Sky Sports / VnExpress / Tuổi Trẻ / Thanh Niên",
+  "news_source": "ĐIỂM ĐỌC THỂ THAO",
+  "credit": "The Guardian / Sky Sports / Tuổi Trẻ / Thanh Niên",
+  "voice": "Song giọng Nữ & Nam",
+  "voice_gender": "mixed",
+  "voice_preset": "mixed",
+  "audio_path": "/Users/phamminhtrieu/Library/CloudStorage/GoogleDrive-pmtrieu.iweb@gmail.com/Drive của tôi/2026/Agent/DD-The-thao/outputs/09.12.2026/audio/audio_00.wav",
+  "audio_title": "",
+  "image_path": "/Users/phamminhtrieu/Library/CloudStorage/GoogleDrive-pmtrieu.iweb@gmail.com/Drive của tôi/2026/Agent/DD-The-thao/outputs/09.12.2026/images/Tin_00_1.jpg",
+  "hide_title": true,
+  "voice_segments": [
+    {
+      "voice_preset": "primary",
+      "text": "Lượt trận thứ sáu Champions League rạng sáng nay vừa chứng kiến một cơn địa chấn khó tin ngay trên đất Đức."
+    },
+    {
+      "voice_preset": "secondary",
+      "text": "Tại Camp Nou, đại chiến giữa Barcelona và Man City rẽ hướng nghẹt thở ở hiệp hai, còn Man Utd trải qua những phút đầy âu lo tại Old Trafford."
+    },
+    {
+      "voice_preset": "primary",
+      "text": "Cùng lúc đó, Cristiano Ronaldo gặp tình huống trớ trêu ở châu Á, trong khi trận chung kết Vua cờ Thế giới bước vào khúc ngoặt lớn."
+    },
+    {
+      "voice_preset": "secondary",
+      "is_bridge": true,
+      "text": "Hãy cùng Điểm Đọc theo dõi toàn cảnh bản tin thể thao ngay sau đây."
+    }
+  ],
+  "stat_badges": {
+    "1": {
+      "label": "CHAMPIONS LEAGUE",
+      "value": "ĐỊA CHẤN LƯỢT 6"
+    },
+    "2": {
+      "label": "CAMP NOU & ANH",
+      "value": "KỊCH BẢN NGHẸT THỞ"
+    },
+    "3": {
+      "label": "CHÂU Á & GENEVA",
+      "value": "BƯỚC NGOẶT BẤT NGỜ"
+    },
+    "4": {
+      "label": "BẢN TIN 09.12",
+      "value": "ĐIỂM ĐỌC THỂ THAO"
+    }
+  },
+  "image_1": "/Users/phamminhtrieu/Library/CloudStorage/GoogleDrive-pmtrieu.iweb@gmail.com/Drive của tôi/2026/Agent/DD-The-thao/outputs/09.12.2026/images/Tin_00_1.jpg",
+  "image_2": "/Users/phamminhtrieu/Library/CloudStorage/GoogleDrive-pmtrieu.iweb@gmail.com/Drive của tôi/2026/Agent/DD-The-thao/outputs/09.12.2026/images/Tin_00_2.jpg",
+  "image_3": "/Users/phamminhtrieu/Library/CloudStorage/GoogleDrive-pmtrieu.iweb@gmail.com/Drive của tôi/2026/Agent/DD-The-thao/outputs/09.12.2026/images/Tin_00_3.jpg",
+  "image_4": "/Users/phamminhtrieu/Library/CloudStorage/GoogleDrive-pmtrieu.iweb@gmail.com/Drive của tôi/2026/Agent/DD-The-thao/outputs/09.12.2026/images/Tin_00_4.jpg",
+  "post_pause_sec": 0.75,
+  "intro_mode": "shutter_trailer",
+  "open_loop": true
+}
