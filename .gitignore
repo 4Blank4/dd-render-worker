@@ -33,7 +33,10 @@ __pycache__/
 *.swp
 *.swo
 
-# 4. File tạm, log & cache
+# 4. File tạm, log, cache & biến môi trường chứa API Key
+.env
+.env.*
+.env.local
 *.log
 *.tmp
 _tmp_*

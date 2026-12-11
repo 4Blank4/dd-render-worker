@@ -31,6 +31,7 @@ _ROOT = os.path.dirname(_HERE)
 if _HERE not in sys.path:
     sys.path.insert(0, _HERE)
 
+from diemdoc import ai_router
 from diemdoc.intro_bridge import validate_open_loop_intro
 from diemdoc.log import banner, log, ok, warn
 from diemdoc.weekly_coverage import audit_weekly_local_coverage, resolve_weekly_dates
@@ -124,7 +125,7 @@ def _check_wrong_week_range(txt: str, w_info: Dict[str, Any]) -> Optional[str]:
     return None
 
 
-def run_qa(day_str: str) -> Tuple[int, int]:
+def run_qa(day_str: str, run_vision: bool = False) -> Tuple[int, int]:
     day_dir = ROOT / "outputs" / day_str
     if not day_dir.exists():
         print(f"[FAIL] Không tìm thấy thư mục: {day_dir}")
@@ -283,6 +284,43 @@ def run_qa(day_str: str) -> Tuple[int, int]:
                     warnings += 1
         ok(f"Đã kiểm tra mô tả SEO: {mf.name}")
 
+    if run_vision:
+        qa_dir = day_dir / "qa"
+        sheets: List[Path] = []
+        if qa_dir.exists():
+            for pat in ("thumbnails_preview_*.jpg", "contact_overview.jpg", "contact_scene_*.jpg"):
+                for p in sorted(qa_dir.glob(pat)):
+                    if p not in sheets:
+                        sheets.append(p)
+        selected_sheets = sheets[:3]
+        if not selected_sheets:
+            log("[VISION-QA] Không tìm thấy Contact Sheet nào trong qa/ để chấm.")
+        else:
+            for sp in selected_sheets:
+                try:
+                    vres = ai_router.analyze_vision_with_meta(
+                        prompt=(
+                            "Kiểm tra nhanh bảng Contact Sheet này: chữ có rõ ràng và không bị đè/cắt khung không, "
+                            "ảnh có watermark báo/stock hay lỗi cắt mặt không? "
+                            "Trả lời ĐÚNG 1 CÂU DUY NHẤT BẰNG TIẾNG VIỆT (tối đa 30 từ, không xuống dòng, không liệt kê), "
+                            "nếu có lỗi nghiêm trọng mới mở đầu bằng 'CẢNH BÁO:'."
+                        ),
+                        image_paths=[sp],
+                        temperature=0.1,
+                        max_tokens=600,
+                        timeout=45,
+                    )
+                    reply = vres["text"].strip()
+                    tag = f"[VISION-QA | {vres['provider']} | {vres['model']}] {sp.name}"
+                    if reply.upper().startswith("CẢNH BÁO"):
+                        warn(f"{tag} -> {reply}")
+                        warnings += 1
+                    else:
+                        ok(f"{tag} -> {reply}")
+                except Exception as exc:
+                    warn(f"[VISION-QA] Lỗi kiểm tra {sp.name}: {str(exc)[:140]}")
+                    warnings += 1
+
     print("-" * 70)
     if errors == 0:
         ok(f"AUTO-QA HOÀN TẤT: 0 lỗi nghiêm trọng | {warnings} cảnh báo nhẹ.")
@@ -294,8 +332,9 @@ def run_qa(day_str: str) -> Tuple[int, int]:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Chạy Auto-QA Precheck cho dữ liệu bản tin ngày")
     parser.add_argument("--day", required=True, help="Ngày định dạng DD.MM.YYYY (VD: 19.11.2026)")
+    parser.add_argument("--vision", action="store_true", help="Chạy kiểm duyệt Contact Sheet trong qa/ qua ai_router")
     args = parser.parse_args()
-    errs, _ = run_qa(args.day)
+    errs, _ = run_qa(args.day, run_vision=args.vision)
     sys.exit(1 if errs > 0 else 0)
 
 

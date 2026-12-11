@@ -38,7 +38,7 @@ _ROOT = os.path.dirname(_HERE)
 sys.path.insert(0, os.path.join(_ROOT, "core"))
 sys.path.insert(0, os.path.join(_ROOT, "spec"))
 
-from diemdoc import paths
+from diemdoc import ai_router, paths
 from diemdoc.jsonio import load_json, save_json
 from diemdoc.log import banner, die, log, ok, step, warn
 from diemdoc.timeline import cards_of, load_timeline, scene_duration, scene_start, total_duration
@@ -453,7 +453,40 @@ def _canon(n: str) -> str:
 # REPORT
 # ==========================================================================
 
-def report(project_dir: str, tl: dict, results: dict, sheet: str | None) -> int:
+def qa_vision_contact_sheet(sheet_path: str) -> dict:
+    """Chấm điểm thẩm mỹ Contact Sheet qua `ai_router` (`Gemini -> OpenRouter Vision :free`)."""
+    sys_prompt = (
+        "Bạn là chuyên gia QA Video thể thao. Đọc ảnh Contact Sheet và trả về DUY NHẤT JSON object:\n"
+        '{"status": "PASS|WARN", "issues": ["..."], "summary": "<nhận xét 1-2 câu tiếng Việt>"}.\n'
+        "Chỉ kiểm tra các lỗi rõ ràng: chữ bị cắt/tràn khung, ảnh mất mặt, nền quá tối/trắng bệch hoặc chồng đè."
+    )
+    try:
+        res = ai_router.analyze_vision_with_meta(
+            prompt="Đánh giá thẩm mỹ toàn bộ các khung hình trong Contact Sheet này.",
+            image_paths=[sheet_path],
+            system_prompt=sys_prompt,
+            temperature=0.15,
+            max_tokens=900,
+            timeout=60,
+        )
+        try:
+            parsed = ai_router.extract_json_block(res["text"])
+            if not isinstance(parsed, dict):
+                parsed = {"status": "PASS", "issues": [], "summary": res["text"][:220]}
+        except Exception:
+            parsed = {"status": "PASS", "issues": [], "summary": res["text"][:220]}
+        return {
+            "provider": res["provider"],
+            "model": res["model"],
+            "status": str(parsed.get("status") or "PASS"),
+            "issues": list(parsed.get("issues") or []),
+            "summary": str(parsed.get("summary") or res["text"][:220]),
+        }
+    except Exception as exc:
+        return {"error": str(exc)[:180]}
+
+
+def report(project_dir: str, tl: dict, results: dict, sheet: str | None, vision_report: dict | None = None) -> int:
     banner("BÁO CÁO QA", os.path.basename(project_dir))
     n_err = n_warn = 0
 
@@ -512,8 +545,15 @@ def report(project_dir: str, tl: dict, results: dict, sheet: str | None) -> int:
     step("L3 — VISION")
     if sheet:
         ok(f"  Contact sheet: {paths.rel_to_root(sheet)}")
-        log("  → AGENT: hãy ĐỌC ảnh này bằng vision để đánh giá thẩm mỹ,")
-        log("    kiểm tra chữ có bị cắt, ảnh có bị crop mất mặt, bố cục có cân không.")
+        if vision_report:
+            if vision_report.get("error"):
+                warn(f"  AI Vision lỗi: {vision_report['error']}")
+            else:
+                log(f"  AI Vision ({vision_report.get('provider')} | {vision_report.get('model')}): {vision_report.get('summary')}")
+                for viss in vision_report.get("issues", [])[:8]:
+                    warn(f"  [VISION] {viss}"); n_warn += 1
+        else:
+            log("  → Dùng `--shots --vision` để AI Vision chấm Contact Sheet tự động.")
     else:
         log("  (chưa chạy — thêm --shots)")
 
@@ -542,6 +582,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description="m5 — QA đa tầng (schema/layout/vision/content)")
     ap.add_argument("project")
     ap.add_argument("--shots", action="store_true", help="Chạy L3: xuất contact sheet")
+    ap.add_argument("--vision", action="store_true", help="Chạy AI Vision chấm điểm Contact Sheet qua ai_router")
     ap.add_argument("--every", type=int, default=1, help="Chụp 1 ảnh mỗi N cảnh")
     ap.add_argument("--per-scene", type=int, default=1, help="Số frame mỗi cảnh")
     ap.add_argument("--json", metavar="FILE", help="Xuất báo cáo JSON")
@@ -555,10 +596,14 @@ def main() -> None:
     results["L4"] = qa_content(tl)
 
     sheet = None
+    vision_report = None
     if args.shots:
         sheet = qa_shots(pdir, tl, every=args.every, per_scene=args.per_scene)
+        if args.vision and sheet:
+            vision_report = qa_vision_contact_sheet(sheet)
+            results["L3_vision"] = vision_report
 
-    code = report(pdir, tl, results, sheet)
+    code = report(pdir, tl, results, sheet, vision_report=vision_report)
     if args.json:
         save_json(args.json, {"results": results, "contact_sheet": sheet})
         log(f"Đã lưu báo cáo JSON: {args.json}")

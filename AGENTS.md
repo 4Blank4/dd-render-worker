@@ -299,3 +299,22 @@ Hệ thống `DD-The-thao` đã được gắn liên kết `node_modules/` dùng
    - Quy trình chọn biểu đồ so sánh phong độ, bàn thắng, tỷ lệ kiểm soát bóng (`references/choosing-a-form.md`, `marks-and-anatomy.md`) và kiểm tra độ tương phản màu Cyber-Stadium tự động qua `python3 node_modules/dataviz/scripts/validate_palette.py`.
 4. **Antigravity Animation (`node_modules/antigravity-animation/`) — Lớp Phủ Hạt Hình Học GPU 60fps:**
    - Cung cấp mã nguồn Canvas 2D tối ưu GPU (`antigravity-basic.html` & `antigravity-pattern.html`) tạo các hạt hình học trôi nổi hoặc tự động hội tụ thành đội hình trên nền tối Cyber-Stadium mà không gây nặng CPU.
+
+---
+
+## 8. Quy Chuẩn Phân Bổ Tải & Xoay Vòng API Key Đa Nền Tảng (`ai_router.py` — Bắt buộc, Cập nhật 11.12.2026)
+
+Hệ thống sử dụng module dùng chung `core/diemdoc/ai_router.py` (wrapper gốc `ai_router.py`) để xoay vòng API Key miễn phí đa nền tảng (Round-Robin + Cross-Provider Fallback + trễ nhịp chống 429) đọc từ file `.env` (được bảo vệ bởi `.gitignore`):
+
+1. **Nguyên tắc phân bổ theo sở trường**:
+   - **Phân tích video, kiểm duyệt / đọc hiểu hình ảnh (`ai_router.analyze_vision`)**: Ưu tiên `Gemini` (`google-genai`) $\rightarrow$ dự phòng `OpenRouter` (chỉ dùng model miễn phí `:free`). Khi kiểm tra số lượng lớn ảnh, **bắt buộc ghép lưới Contact Sheet** (`build_contact_sheet()` / bảng trong `outputs/<DD>/qa/`) để giảm tối đa số lượt gọi API.
+   - **Tóm tắt tin tức, phân loại, biên kịch, viết bài SEO, mô tả/chapters, sinh code HTML/CSS dựng ảnh (`ai_router.generate_text`)**: Ưu tiên `Groq` $\rightarrow$ `Mistral` $\rightarrow$ `Cloudflare Workers AI` (ghép cặp `CLOUDFLARE_ACCOUNT_ID[i]` + `CLOUDFLARE_API_TOKENS[i]` theo đúng index) $\rightarrow$ `OpenRouter (:free)` $\rightarrow$ `Gemini`.
+2. **Các điểm tích hợp bắt buộc trong pipeline**:
+   - Biên kịch & tóm tắt tin (`core/m1b_llm_writer.py`), xuất bản SEO & sinh HTML/CSS thumbnail tùy biến (`core/diemdoc/publisher.py`, `core/m7_publish.py --ai-meta`), và kiểm duyệt ảnh/Contact Sheet tự động (`core/diemdoc/image_curator.py`, `core/m5_qa.py --shots --vision`, `core/qa_precheck.py --vision`).
+3. **Giới hạn bất khả xâm phạm**:
+   - **KHÔNG** dùng các API Key này để thay thế mô hình giọng đọc **ViTTS nội bộ** (`core/m3_voice.py`, `core/vendor/vieneu`).
+   - **KHÔNG** tích hợp tính năng tạo ảnh AI hoặc video AI (Text-to-Image / Text-to-Video).
+   - **KHÔNG** sử dụng `GITHUB_TOKENS` trong hệ thống key và **tuyệt đối không** in lộ key thô trong log hoặc git.
+4. **Vai trò vận hành của Agent (Tiết kiệm hạn mức)**:
+   - Mọi tác vụ xử lý văn bản dài, viết bài SEO, sinh code HTML dựng ảnh, đọc hiểu video và kiểm duyệt ảnh đều phải chạy thông qua các script tích hợp `ai_router.py`.
+   - Agent **chỉ đóng vai trò điều phối, chạy lệnh, kiểm tra kết quả/báo cáo cuối cùng và sửa lỗi code**; không tự đọc thủ công toàn bộ dữ liệu thô hoặc tự nhìn lẻ từng ảnh để tiết kiệm hạn mức.

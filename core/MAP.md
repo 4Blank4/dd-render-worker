@@ -26,6 +26,8 @@ Không module nào tự viết lại logic đã có ở đây.
 
 | File | Chứa gì | Hàm/API chính |
 |---|---|---|
+| `ai_router.py` | ★ Bộ định tuyến & xoay vòng API Key miễn phí đa nền tảng (`Gemini`, `Groq`, `Mistral`, `Cloudflare Workers AI` ghép cặp theo index, `OpenRouter :free`), kèm ghép lưới Contact Sheet và bóc tách JSON. | `generate_text()`, `generate_text_with_meta()`, `analyze_vision()`, `analyze_vision_with_meta()`, `extract_json_block()`, `build_contact_sheet()`, `check_all_providers()`, `get_pools()` |
+| `image_curator.py` | Thu thập & kiểm duyệt ảnh thể thao HD sạch (Wikimedia Commons + Bing), lọc URL/viền/trùng lặp dHash và kiểm duyệt lưới qua Vision AI. | `search_wikimedia_commons()`, `search_bing_filtered()`, `audit_images_contact_sheet()` |
 | `paths.py` | Mọi đường dẫn tuyệt đối tính từ ROOT. Portable 100%. An toàn Drive. | `ROOT`, `ASSETS`, `FONTS`, `SFX`, `BGM`, `ICONS`, `LOGO`, `TEMPLATES`, `DESIGN`, `SPEC`, `PROJECTS`, `WORK`, `project_dir()`, `work_project_dir()`, `rel_to_root()`, `file_url()` |
 | `timeline.py` | Truy cập `video_timeline.json`. | `load_timeline()`, `save_timeline()`, `cards_of()`, `scene_start()`, `scene_duration()`, `total_duration()`, `card_reveal()`, `set_scene_timing()`, `find_scene()` |
 | `tts_text.py` | Chuẩn hoá văn bản cho TTS & ánh xạ ngược từ hiển thị (bao gồm quy chuẩn số Việt Nam, từ viết tắt thể thao và đơn vị tiền tệ USD đọc thành "đô"). | `prepare(display_text) -> (tts_text, token_map)`, `load_pronunciation_dict()` |
@@ -33,7 +35,7 @@ Không module nào tự viết lại logic đã có ở đây.
 | `whisper_batch_worker.py` | Tiến trình con chạy Whisper độc lập theo lô, tự giải phóng RAM. | Chạy qua subprocess tách biệt |
 | `sync.py` | Căn chỉnh thời gian từng từ + **neo ngữ nghĩa**. | `align_words_to_ground_truth()`, `resolve_cue_points()`, `find_phrase_time()`, `group_karaoke_chunks()`, `syllabic_sync()` |
 | `audio.py` | Xử lý âm thanh: cắt lặng, ducking sidechain, playlist BGM, SFX track, loudness 2-pass (-14 LUFS). | `build_sfx_track()`, `build_bgm_playlist()`, `apply_sidechain_ducking()`, `two_pass_loudnorm()`, `measure_loudness()`, `measure_voice_bgm_separation()`, `mix_master_audio()` |
-| `publisher.py` | ★ Trung tâm chuẩn hóa xuất bản cho 3 Loại Video (Giọng đọc `config/voice.json`, lọc sạch triệt để tag kỹ thuật `[Nam]`/`[Nữ]`/`[TIN XX]`/`[01]` & ghi chú giọng đọc nội bộ qua `sanitize_chapter_label()` / `sanitize_public_text()`, `mota.txt` 2 phần Sentence Case, **Hệ thống 3 kiểu Thumbnail đồng bộ**: Video Long 16:9 xuất đủ 3 kiểu A `cyber_split` / B `magazine_bento` / C `clash_diagonal`, Video Short 9:16 mặc định chọn ngẫu nhiên 1 trong 3 kiểu). | `load_voice_preset()`, `sanitize_chapter_label()`, `sanitize_public_text()`, `write_mota_16x9()`, `write_mota_9x16()`, `render_thumbnail_16x9_single()`, `render_thumbnail_9x16()`, `compute_9x16_hero_font_size()`, `THUMB_STYLES`, `DEFAULT_LONG_ABC_STYLES` |
+| `publisher.py` | ★ Trung tâm chuẩn hóa xuất bản cho 3 Loại Video (Giọng đọc `config/voice.json`, lọc sạch triệt để tag kỹ thuật `[Nam]`/`[Nữ]`/`[TIN XX]`/`[01]` & ghi chú giọng đọc nội bộ qua `sanitize_chapter_label()` / `sanitize_public_text()`, `mota.txt` 2 phần Sentence Case, **Hệ thống 3 kiểu Thumbnail đồng bộ**, và sinh bản nháp SEO + mã HTML/CSS Thumbnail tùy biến qua `ai_router`). | `load_voice_preset()`, `sanitize_chapter_label()`, `sanitize_public_text()`, `write_mota_16x9()`, `write_mota_9x16()`, `render_thumbnail_16x9_single()`, `render_thumbnail_9x16()`, `generate_seo_metadata_draft()`, `generate_custom_thumbnail_html()`, `compute_9x16_hero_font_size()`, `THUMB_STYLES`, `DEFAULT_LONG_ABC_STYLES` |
 | `intro_bridge.py` | ★ Chuẩn hóa chuyển tiếp sau Intro & kiểm tra chuẩn Thoại Mở Đầu Open-Loop Hook cho 16:9 Long & 9:16 Digest Short: đảm bảo đúng 1 câu dẫn liên kết cuối `Intro` do **1 giọng duy nhất** đọc (idempotent 100%), luân phiên chọn **1 trong 2 kiểu Intro (`shutter_trailer` / `coverflow_3d`)** mỗi ngày qua `pick_daily_intro_mode()`, kẹp khoảng nghỉ `post_pause_sec` (`0.75s` mặc định) trước `Tin 01`, và kiểm tra chống lộ tỷ số / quá dài (`validate_open_loop_intro()`). | `DEFAULT_INTRO_BRIDGE`, `ALTERNATING_INTRO_MODES`, `pick_daily_intro_mode()`, `DEFAULT_INTRO_PRE_BRIDGE_PAUSE_SEC`, `DEFAULT_INTRO_POST_PAUSE_SEC`, `is_bridge_sentence()`, `has_intro_bridge_sentence()`, `clamp_intro_pause_sec()`, `ensure_intro_bridge()`, `validate_open_loop_intro()` |
 | `short_batch.py` | ★ Bộ khung tái sử dụng dựng lô video Shorts 9:16 (nạp/kiểm ảnh, contact sheet QA, ViTTS đơn giọng hoặc song giọng theo đoạn `voice_segments` + chuẩn hóa `-16 LUFS` từng đoạn, merge JSON ngày, A/V drift trim, tự động gắn Short Outro qua `short_outro`, xuất bản qua `publisher` & `m8_news_bridge`). | `ShortDayContext`, `copy_and_verify_images()`, `build_contact_sheet()`, `synthesize_item_audio()`, `merge_day_metadata()`, `build_and_publish_short()`, `run_short_batch()` |
 | `short_outro.py` | ★ Tự động chọn ngẫu nhiên & ghép nối Outro 9:16 trái giới tính giọng đọc (`config/shorts.json["outro"]` + `logo/short_outros/`). | `load_short_outro_config()`, `normalize_voice_gender()`, `pick_short_outro()`, `append_short_outro()` |
@@ -76,11 +78,11 @@ Không module nào tự viết lại logic đã có ở đây.
   - `python3 core/m1_scraper.py --since "2026-10-15 00:01" --until "2026-10-17 23:59"` (cào tin theo khoảng ngày tùy chọn)
   - `python3 core/m1_scraper.py --rss` (cào tự động 50 tin mới nhất từ các nguồn RSS)
 
-### `m1b_llm_writer.py` — Tự động hóa Kịch Bản LLM & Sổ Chứng Cứ (Đã có — GĐ5a Ph2)
-- **Mục đích**: Tự động chuyển đổi tin cào `WORK/temp_raw_news.json` thành kịch bản timeline `video_timeline.json` (OpenAI/Gemini/Anthropic hoặc fallback `mock_llm_call()` chuẩn 100%), tuân thủ semantic anchoring, bắt buộc trích nguồn báo, tự tải ảnh bìa vào `images_ready/`, và sinh Gói Duyệt Nội Dung `WORK/goi_duyet_noi_dung.md` phục vụ chủ kênh kiểm chứng trong 5 phút.
+### `m1b_llm_writer.py` — Tự động hóa Biên Tập Kịch Bản LLM qua `ai_router` (Nâng cấp — 11.12.2026)
+- **Mục đích**: Đọc tin cào `WORK/temp_raw_news.json` và gọi `ai_router.generate_text_with_meta()` (`Groq -> Mistral -> Cloudflare -> OpenRouter -> Gemini`) để phân loại, khử trùng lặp, tóm tắt đạt chuẩn Anti-Bundling & nhịp đọc ViTTS (`thethao.txt`, `shorts.txt`, `shorts.json`) và sinh câu mở đầu Open-Loop Hook (`generate_open_loop_intro()`). Có fallback chuẩn hóa trực tiếp khi offline (`use_llm=False`).
 - **Cách dùng**:
-  - `python3 core/m1b_llm_writer.py --project _tin_trong_ngay`
-  - `python3 core/m1b_llm_writer.py --mock` (chạy thử nghiệm offline không gọi API)
+  - `python3 -B core/m1b_llm_writer.py --day DD.MM.YYYY`
+  - `python3 -B core/m1b_llm_writer.py --day DD.MM.YYYY --input WORK/temp_raw_news.json`
 
 ### `m0_validate.py` — Kiểm tra tĩnh timeline
 - **Mục đích**: Cổng chặn trước khi render. Kiểm tra schema, neo ngữ nghĩa (`trigger_word`), và phân bổ nhịp.
@@ -115,9 +117,9 @@ Không module nào tự viết lại logic đã có ở đây.
   - `python3 core/m4_render.py <project> --scene 2` (1 cảnh)
   - `python3 core/m4_render.py <project> --force` (bỏ cache)
 
-### `m5_qa.py` — Kiểm duyệt chất lượng 4 tầng
-- **Mục đích**: Bốn tầng QA: L1 schema, L2 layout, L3 vision (`--shots` sinh contact sheet), L4 nội dung.
-- **Cách dùng**: `python3 core/m5_qa.py <project> --shots`
+### `m5_qa.py` — Kiểm duyệt chất lượng 4 tầng (Tích hợp AI Vision `ai_router` — 11.12.2026)
+- **Mục đích**: Bốn tầng QA: L1 schema, L2 layout, L3 vision (`--shots` sinh contact sheet, `--shots --vision` chấm điểm Contact Sheet qua `Gemini -> OpenRouter Vision :free`), L4 nội dung.
+- **Cách dùng**: `python3 -B core/m5_qa.py <project> --shots --vision`
 
 ### `m6_compose.py` — Ghép nối & Xử lý âm thanh Master (Đã nâng cấp — GĐ4)
 - **Mục đích**: Nối các video cảnh bằng "cut" (`concat -c copy`), dựng âm thanh master MỘT LẦN từ `voiceover.wav` liên tục, tạo single SFX track, tạo BGM playlist acrossfade (fade-in 1.5s, fade-out 3s), ducking qua `sidechaincompress`, và chuẩn hoá 2-pass loudnorm YouTube (`-14.0 LUFS`, True Peak $\le -1.0$ dBTP). Nghiệm thu lệch video-audio $\le 1$ frame.
@@ -126,8 +128,12 @@ Không module nào tự viết lại logic đã có ở đây.
   - `python3 core/m6_compose.py <project> --bgm-pool sports_hype`
 
 ### `m7_publish.py` — Đóng gói xuất bản
-- **Mục đích**: Xuất video hoàn chỉnh, sinh bộ 3 ảnh thumbnail 16:9 (`thumbnail_A.jpg`, `thumbnail_B.jpg`, `thumbnail_C.jpg`) hoặc 1 ảnh 9:16, và tạo mô tả SEO `mota.txt`.
-- **Cách dùng**: `python3 core/m7_publish.py <project>`
+- **Mục đích**: Xuất video hoàn chỉnh, sinh bộ 3 ảnh thumbnail 16:9 (`thumbnail_A.jpg`, `thumbnail_B.jpg`, `thumbnail_C.jpg`) hoặc 1 ảnh 9:16, và tạo mô tả SEO `mota.txt` (hỗ trợ `--ai-meta` sinh `mota_ai_draft.json` qua `ai_router`).
+- **Cách dùng**: `python3 -B core/m7_publish.py <project> --ai-meta`
+
+### `qa_precheck.py` — Bộ Kiểm Duyệt Tự Động Trước Khi Render (Tích hợp Vision QA — 11.12.2026)
+- **Mục đích**: Quét văn bản, chuẩn số Việt Nam, ảnh HD trong `image_plan.json`, độ dài tiêu đề thumbnail & SEO `mota.txt`; khi bật `--vision` sẽ tự động kiểm duyệt các Contact Sheet trong `outputs/<day>/qa/` qua `ai_router.analyze_vision_with_meta()`.
+- **Cách dùng**: `python3 -B core/qa_precheck.py --day DD.MM.YYYY --vision`
 
 ### `m8_news_bridge.py` — Cầu nối dữ liệu Thethao.json sang Timeline HTML v2
 - **Mục đích**: Đọc dữ liệu từ `thethao.json` và thư mục `images/` (đã qua lọc của pipeline PIL), sắp xếp ảnh chuẩn xác theo số thứ tự, trích xuất danh sách câu, phân bổ hình ảnh chống lặp ảnh liền kề. Riêng cảnh Mở đầu (`Intro id=0`, mặc định luân phiên **`shutter_trailer` / `coverflow_3d`** theo `pick_daily_intro_mode()`) tự động rút tối đa **3 ảnh HD khác nhau (khử MD5, xen kẽ `wave 1 -> 2 -> 3`)** từ toàn bộ các tin trong ngày qua `_collect_intro_wall_images()` kết hợp `intro_hero` & `intro_finale`. Với các tin chính (`id >= 1`), hỗ trợ hiển thị 3 ảnh trong 1 khung hình (Triptych) cho tiêu đề mở đầu và xoay vòng đủ **9 layout** (`full`, `split`, `polaroid`, `cinema`, `triptych`, `hero_mosaic`, `filmstrip_carousel`, `spotlight_sequence`, `bento_grid`) cho từng câu. Tích hợp Kế hoạch ngày (Daily Plan) xác định (deterministic) chống trùng lặp, **Smart Focal Point (`compute_smart_focal_point`)** nhận diện khuôn mặt/vùng đầu để sinh `obj_pos` + `origin` chống cắt đầu nhân vật, **chọn layout theo tỷ lệ ảnh (`_pick_smart_layout`)** tự động né các khung siêu rộng cắt dọc khi ảnh có `aspect_ratio < 1.52` hoặc `tight_top`, định dạng chip ngày bắt buộc tiếng Việt, lọc nguồn ảnh sạch và ticker `TIN TIẾP THEO`.

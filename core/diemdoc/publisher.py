@@ -24,9 +24,9 @@ import random
 import re
 from html import escape as _html_escape
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Sequence, Tuple
 
-from . import paths
+from . import ai_router, paths
 from .jsonio import load_json
 from .log import ok, warn
 
@@ -903,3 +903,175 @@ def render_thumbnail_16x9_single(
 
     out_p = Path(out_path)
     return _render_html_to_jpg(html, f"thumb_16x9_{chosen_style}_{out_p.stem}.html", out_p, 1920, 1080, page=page)
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# 4. SINH SEO METADATA & HTML/CSS THUMBNAIL TÙY BIẾN QUA AI_ROUTER
+# ─────────────────────────────────────────────────────────────────────────────
+
+def generate_seo_metadata_draft(
+    stories: Sequence[Dict[str, Any]],
+    day_str: str,
+    video_kind: str = "daily_digest",
+    chapters: Optional[Sequence[Dict[str, Any]]] = None,
+    is_short: bool = False,
+) -> Dict[str, Any]:
+    """
+    Sinh bản nháp Tiêu đề, Lời dẫn, Điểm nhấn và Hashtag SEO qua `ai_router`
+    (`Groq -> Mistral -> Cloudflare -> OpenRouter -> Gemini`), lọc sạch từ ngữ cấm.
+    """
+    compact_stories = [
+        {
+            "id": str(s.get("id") or f"tin_{i:02d}"),
+            "group": str(s.get("group") or ""),
+            "title": str(s.get("title") or "")[:140],
+            "summary": str(s.get("detail") or s.get("summary") or s.get("script_text") or "")[:200],
+        }
+        for i, s in enumerate(list(stories)[:20], 1)
+    ]
+    compact_chapters = list(chapters or [])[:20]
+
+    if is_short:
+        sys_prompt = (
+            "Bạn là chuyên gia SEO YouTube Shorts, Facebook Reels và TikTok cho kênh thể thao Điểm Đọc. "
+            "Trả về DUY NHẤT JSON object hợp lệ gồm các khóa: "
+            "seo_title, yt_summary, fb_hook, fb_bullets (list 2-3 gạch đầu dòng), "
+            "tiktok_summary, tiktok_question, hashtags (list hashtag bắt đầu bằng #).\n"
+            "Quy chuẩn BẮT BUỘC:\n"
+            "- seo_title theo Sentence Case tiếng Việt, <= 95 ký tự và kết thúc bằng '| Điểm Đọc #Shorts'.\n"
+            "- Không ngôn từ hậu trường/máy móc ('giọng đọc', 'khung hình', 'AI', 'TTS', 'từ 12h')."
+        )
+        user_prompt = (
+            f"Ngày {day_str} (loại: {video_kind}). Dữ liệu tin:\n"
+            + json.dumps({"stories": compact_stories, "chapters": compact_chapters}, ensure_ascii=False)
+        )
+    else:
+        dd_mm = _extract_dd_mm(day_str)
+        brand_rule = (
+            "Tiền tố bắt buộc: 'Thể thao tuần qua | <Tiêu đề chính>'"
+            if video_kind == "weekly_digest"
+            else (f"Hậu tố bắt buộc: '<Tiêu đề chính> | Điểm Đọc {dd_mm}'" if video_kind == "daily_digest" and dd_mm else "Hậu tố bắt buộc: '<Tiêu đề chính> | Điểm Đọc'")
+        )
+        sys_prompt = (
+            "Bạn là chuyên gia SEO YouTube cho kênh thể thao Điểm Đọc. "
+            "Trả về DUY NHẤT JSON object hợp lệ gồm các khóa: "
+            "title_options (list 3 tiêu đề A/B/C), intro_paragraphs (list 2 đoạn ngắn), "
+            "highlight_bullets (list 4-5 điểm nhấn súc tích), hashtags (list hashtag).\n"
+            "Quy chuẩn BẮT BUỘC:\n"
+            f"- Mỗi tiêu đề <= 96 ký tự, Sentence Case tiếng Việt, đúng định dạng thương hiệu: {brand_rule}.\n"
+            "- Không chứa '[Tin 01]', 'giọng đọc', 'khung hình', 'thước phim phân tích', 'AI', 'từ 12h'."
+        )
+        user_prompt = (
+            f"Ngày {day_str} (loại: {video_kind}). Dữ liệu tin:\n"
+            + json.dumps({"stories": compact_stories, "chapters": compact_chapters}, ensure_ascii=False)
+        )
+
+    res = ai_router.generate_text_with_meta(
+        prompt=user_prompt,
+        system_prompt=sys_prompt,
+        temperature=0.35,
+        max_tokens=1800,
+        timeout=45,
+    )
+    raw_obj = ai_router.extract_json_block(res["text"])
+    if not isinstance(raw_obj, dict):
+        raise ValueError("SEO draft LLM không trả về JSON object hợp lệ")
+
+    def _clean_line(v: Any) -> str:
+        return sanitize_chapter_label(sanitize_public_text(str(v or ""))).strip()
+
+    if is_short:
+        raw_title = _clean_line(raw_obj.get("seo_title") or (compact_stories[0]["title"] if compact_stories else "Điểm Đọc Thể Thao"))
+        raw_title = re.sub(r"\s*\|?\s*Điểm\s*Đọc\s*(?:#Shorts)?\s*$", "", raw_title, flags=re.I).strip()
+        seo_title = clean_seo_title(f"{raw_title} | Điểm Đọc #Shorts", max_len=100)
+        return {
+            "seo_title": seo_title,
+            "yt_summary": _clean_line(raw_obj.get("yt_summary") or ""),
+            "fb_hook": _clean_line(raw_obj.get("fb_hook") or ""),
+            "fb_bullets": [_clean_line(x) for x in (raw_obj.get("fb_bullets") or []) if _clean_line(x)],
+            "tiktok_summary": _clean_line(raw_obj.get("tiktok_summary") or ""),
+            "tiktok_question": _clean_line(raw_obj.get("tiktok_question") or ""),
+            "hashtags": [str(h).strip() for h in (raw_obj.get("hashtags") or []) if str(h).strip().startswith("#")][:8],
+            "provider": res["provider"],
+            "model": res["model"],
+        }
+
+    titles_clean: List[str] = []
+    for t in (raw_obj.get("title_options") or [])[:3]:
+        ct = format_long_title_with_suffix(str(t), video_type=video_kind, day_str=day_str, max_len=100)
+        if ct:
+            titles_clean.append(ct)
+    while len(titles_clean) < 3 and compact_stories:
+        fallback_t = compact_stories[min(len(titles_clean), len(compact_stories) - 1)]["title"]
+        titles_clean.append(format_long_title_with_suffix(fallback_t, video_type=video_kind, day_str=day_str, max_len=100))
+
+    return {
+        "title_options": titles_clean[:3],
+        "intro_paragraphs": [_clean_line(p) for p in (raw_obj.get("intro_paragraphs") or []) if _clean_line(p)][:3],
+        "highlight_bullets": [_clean_line(b) for b in (raw_obj.get("highlight_bullets") or []) if _clean_line(b)][:6],
+        "hashtags": [str(h).strip() for h in (raw_obj.get("hashtags") or []) if str(h).strip().startswith("#")][:8],
+        "provider": res["provider"],
+        "model": res["model"],
+    }
+
+
+def generate_custom_thumbnail_html(
+    title_text: str,
+    image_urls: Sequence[str],
+    aspect: str = "16:9",
+    theme_hint: str = "",
+    badge: str = "",
+    subtitle: str = "",
+) -> str:
+    """
+    Sinh mã HTML/CSS thiết kế Thumbnail tùy biến (1920x1080 hoặc 1080x1920) bám sát Tiêu đề
+    thông qua `ai_router` (`Groq -> Mistral -> Cloudflare -> OpenRouter -> Gemini`).
+    CHỈ sử dụng ảnh thật trong `image_urls`, tuyệt đối không sinh ảnh bằng AI.
+    """
+    is_vertical = aspect.strip() in ("9:16", "short", "vertical")
+    w, h = (1080, 1920) if is_vertical else (1920, 1080)
+    safe_zone_note = (
+        "Giữ phần tiêu đề & badge tập trung ở 62% giữa khung, chừa trống 16% trên cùng và 22% dưới cùng tránh UI YouTube Shorts/TikTok che."
+        if is_vertical
+        else "Chừa an toàn góc dưới-phải cho badge thời lượng YouTube; tiêu đề đậm nét đọc rõ ngay cả ở cỡ nhỏ."
+    )
+    img_list_txt = "\n".join(f"- {u}" for u in image_urls if str(u).strip())
+    sys_prompt = (
+        "Bạn là Senior Motion & Graphic Designer chuyên thiết kế Thumbnail thể thao điện ảnh bằng HTML/CSS thuần. "
+        "TRẢ VỀ DUY NHẤT mã HTML hoàn chỉnh từ <!DOCTYPE html> đến </html> (không giải thích thêm).\n"
+        f"Kích thước khung cố định: width: {w}px; height: {h}px; overflow: hidden; margin: 0;\n"
+        "Quy tắc BẮT BUỘC:\n"
+        "- Chỉ dùng các URL ảnh thật được cung cấp trong prompt cho thẻ <img> (object-fit: cover). KHÔNG dùng URL bịa đặt.\n"
+        "- Bố cục sắc nét phong cách Cyber-Stadium (Cyan #00E5FF / Gold #FFD600 / Dark Navy #070B14) hoặc biến tấu tương phản cao phù hợp cảm xúc tiêu đề.\n"
+        f"- {safe_zone_note}\n"
+        "- Dùng font sans-serif đậm ('Inter', 'Roboto', 'Oswald', sans-serif) với drop-shadow mạnh."
+    )
+    user_prompt = (
+        f"Khung hình: {aspect} ({w}x{h}).\n"
+        f"Tiêu đề chính: {sanitize_public_text(title_text)}\n"
+        f"Badge: {sanitize_public_text(badge or 'TÂM ĐIỂM')}\n"
+        f"Phụ đề ngắn: {sanitize_public_text(subtitle)}\n"
+        f"Gợi ý sắc thái / chủ đề: {theme_hint or 'Thể thao đỉnh cao, kịch tính, sạch sẽ'}\n"
+        f"Danh sách ảnh thật được phép gắn vào <img>:\n{img_list_txt}"
+    )
+    res = ai_router.generate_text_with_meta(
+        prompt=user_prompt,
+        system_prompt=sys_prompt,
+        temperature=0.45,
+        max_tokens=4096,
+        timeout=60,
+    )
+    raw = (res["text"] or "").strip()
+    if "```" in raw:
+        chunks = [c.strip() for c in raw.split("```") if c.strip()]
+        for ch in chunks:
+            if "<html" in ch.lower():
+                first_nl = ch.find("\n")
+                if first_nl != -1 and ch[:first_nl].strip().lower() in ("html", "htm"):
+                    ch = ch[first_nl + 1 :].strip()
+                raw = ch
+                break
+    lower_raw = raw.lower()
+    if "<html" not in lower_raw or "</html>" not in lower_raw:
+        raise ValueError("HTML thumbnail LLM trả về không hợp lệ (thiếu <html/</html>)")
+    return raw

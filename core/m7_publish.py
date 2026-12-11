@@ -43,6 +43,7 @@ from diemdoc.timeline import cards_of, load_timeline, scene_duration, scene_star
 from diemdoc.publisher import (
     DEFAULT_LONG_ABC_STYLES,
     compute_9x16_hero_font_size,
+    generate_seo_metadata_draft,
     render_thumbnail_16x9_single,
     render_thumbnail_9x16,
     write_mota_16x9,
@@ -367,10 +368,11 @@ def _format_timestamps(tl: dict) -> list[str]:
     return timestamps
 
 
-def make_metadata(project_dir: str, tl: dict, out_dir: str | None = None) -> str:
+def make_metadata(project_dir: str, tl: dict, out_dir: str | None = None, use_ai_meta: bool = False) -> str:
     """
     Sinh file mota.txt chuẩn SEO YouTube thống nhất (2 phần: TIÊU ĐỀ YOUTUBE & MÔ TẢ VIDEO)
     cho cả 3 loại video của kênh Điểm Đọc.
+    Nếu `use_ai_meta=True`, gọi `publisher.generate_seo_metadata_draft` qua `ai_router` trước khi xuất bản.
     """
     project_name = os.path.basename(project_dir.rstrip("/"))
     if out_dir is None:
@@ -381,13 +383,43 @@ def make_metadata(project_dir: str, tl: dict, out_dir: str | None = None) -> str
     out_pub = os.path.join(out_dir, "mota.txt")
     fmt = (tl.get("format") or "long").lower()
 
-    raw_titles = _generate_seo_titles(tl)
-    titles_abc = []
-    for item in raw_titles:
-        if isinstance(item, (list, tuple)) and len(item) >= 2:
-            titles_abc.append(str(item[1]))
-        else:
-            titles_abc.append(str(item))
+    ai_draft: dict = {}
+    if use_ai_meta:
+        try:
+            stories_ctx = [
+                {
+                    "id": sc.get("scene_id", idx),
+                    "title": sc.get("title", ""),
+                    "detail": sc.get("script_text", ""),
+                }
+                for idx, sc in enumerate(tl.get("scenes", []), 1)
+            ]
+            vkind = "thematic_long" if tl.get("hide_date_chip") else ("short_news" if fmt == "short" else "daily_digest")
+            ai_draft = generate_seo_metadata_draft(
+                stories=stories_ctx,
+                day_str=tl.get("date_str") or project_name,
+                video_kind=vkind,
+                is_short=(fmt == "short"),
+            )
+            draft_path = os.path.join(out_dir, "mota_ai_draft.json")
+            with open(draft_path, "w", encoding="utf-8") as df:
+                json.dump(ai_draft, df, ensure_ascii=False, indent=2)
+            ok(f"AI SEO Draft ({ai_draft.get('provider')} | {ai_draft.get('model')}): {paths.rel_to_root(draft_path)}")
+        except Exception as exc:
+            warn(f"m7 --ai-meta fallback ({str(exc)[:120]})")
+
+    if not tl.get("seo_titles") and ai_draft.get("title_options"):
+        titles_abc = list(ai_draft["title_options"])
+    elif not tl.get("seo_titles") and ai_draft.get("seo_title"):
+        titles_abc = [str(ai_draft["seo_title"])]
+    else:
+        raw_titles = _generate_seo_titles(tl)
+        titles_abc = []
+        for item in raw_titles:
+            if isinstance(item, (list, tuple)) and len(item) >= 2:
+                titles_abc.append(str(item[1]))
+            else:
+                titles_abc.append(str(item))
 
     chapters: list[tuple[str, str]] = []
     for sc in tl.get("scenes", []):
@@ -405,6 +437,10 @@ def make_metadata(project_dir: str, tl: dict, out_dir: str | None = None) -> str
             intro_paragraphs = [str(x) for x in desc_custom if str(x).strip()]
         else:
             intro_paragraphs = [p.strip() for p in str(desc_custom).split("\n\n") if p.strip()]
+    elif ai_draft.get("intro_paragraphs"):
+        intro_paragraphs = list(ai_draft["intro_paragraphs"])
+    elif ai_draft.get("yt_summary"):
+        intro_paragraphs = [str(ai_draft["yt_summary"])]
 
     raw_tags = tl.get("hashtags")
     hashtags = None
@@ -412,6 +448,10 @@ def make_metadata(project_dir: str, tl: dict, out_dir: str | None = None) -> str
         hashtags = raw_tags.strip().split()
     elif isinstance(raw_tags, list):
         hashtags = [str(x) for x in raw_tags]
+    elif ai_draft.get("hashtags"):
+        hashtags = list(ai_draft["hashtags"])
+
+    highlights = tl.get("seo_highlights") or ai_draft.get("highlight_bullets")
 
     sources = tl.get("sources", [])
     sources_line = None
@@ -445,7 +485,7 @@ def make_metadata(project_dir: str, tl: dict, out_dir: str | None = None) -> str
             chapters=chapters,
             video_type=video_type,
             intro_paragraphs=intro_paragraphs,
-            highlight_bullets=tl.get("seo_highlights"),
+            highlight_bullets=highlights,
             sources_line=sources_line,
             hashtags=hashtags,
             day_str=tl.get("date_str", ""),
@@ -465,6 +505,7 @@ def main() -> None:
     ap.add_argument("project")
     ap.add_argument("--only", choices=["thumb", "sub", "meta"], default=None)
     ap.add_argument("--out-dir", default=None, help="Thư mục xuất bản tùy chọn (mặc định: outputs/<project>)")
+    ap.add_argument("--ai-meta", action="store_true", help="Dùng ai_router sinh gợi ý tiêu đề/mô tả SEO")
     args = ap.parse_args()
 
     banner("M7 — PUBLISH PACK", "Điểm Đọc")
@@ -481,7 +522,7 @@ def main() -> None:
         make_vietnamese_sub(pdir, tl, out_dir=out_d)
     if args.only in (None, "meta"):
         step("3/3 — Metadata SEO YouTube")
-        make_metadata(pdir, tl, out_dir=out_d)
+        make_metadata(pdir, tl, out_dir=out_d, use_ai_meta=args.ai_meta)
 
     print()
     ok("Xuất bản hoàn tất! File đã sẵn sàng trong cả project và outputs/.")

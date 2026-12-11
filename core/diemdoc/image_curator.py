@@ -20,7 +20,7 @@ import re
 import sys
 import time
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Set, Tuple
+from typing import Any, Dict, List, Optional, Sequence, Set, Tuple, Union
 
 sys.dont_write_bytecode = True
 
@@ -28,7 +28,7 @@ import numpy as np
 import requests
 from PIL import Image, ImageOps
 
-from . import paths
+from . import ai_router, paths
 from .short_batch import has_dense_edge_overlay
 
 MIN_W = 800
@@ -261,3 +261,74 @@ def search_bing_filtered(
     except Exception:
         pass
     return results
+
+
+def audit_images_contact_sheet(
+    image_paths: Sequence[Union[str, Path]],
+    topic_hint: str = "",
+    batch_size: int = 9,
+) -> Dict[str, Any]:
+    """
+    Ghép lô tối đa `batch_size` ảnh thành Contact Sheet trong `WORK/_vision_sheets/`
+    rồi kiểm duyệt bằng `ai_router.analyze_vision()` (`Gemini -> OpenRouter Vision :free`)
+    để phát hiện watermark (Getty/Alamy/Shutterstock/LovePik), logo góc báo, ảnh lạc đề hoặc cắt mất mặt.
+    """
+    valid = [Path(p) for p in image_paths if p and Path(p).exists()]
+    if not valid:
+        return {"sheets": [], "flagged": [], "summary": "Không có ảnh hợp lệ để kiểm duyệt."}
+
+    batch_size = max(1, min(int(batch_size), 12))
+    sheets_meta: List[Dict[str, Any]] = []
+    flagged_all: List[Dict[str, Any]] = []
+
+    sys_prompt = (
+        "Bạn là kiểm duyệt viên hình ảnh thể thao cho kênh Điểm Đọc. "
+        "Kiểm tra từng ô ảnh đánh số #01, #02... trong Contact Sheet và TRẢ VỀ DUY NHẤT JSON object:\n"
+        '{"ok_count": <int>, "flagged": [{"index": "#01", "file": "<tên nếu thấy>", "reason": "<watermark/logo góc báo/lạc đề/cắt mặt/chữ đè>"}], "summary": "<tóm tắt 1 câu tiếng Việt>"}.\n'
+        "Nếu toàn bộ sạch sẽ, trả về flagged là []."
+    )
+
+    for start in range(0, len(valid), batch_size):
+        chunk = valid[start : start + batch_size]
+        sheet_path = ai_router.build_contact_sheet(chunk, cols=3)
+        topic_line = f"Chủ đề bài viết: {topic_hint}. " if topic_hint else ""
+        prompt = (
+            f"{topic_line}Hãy kiểm tra {len(chunk)} ảnh trong Contact Sheet này xem ô nào có "
+            "watermark stock (Getty, Alamy, Shutterstock, LovePik), logo báo ở góc (Tuổi Trẻ, Dân Trí, VnExpress), "
+            "ảnh bán hàng/lạc đề hoặc mất mặt nhân vật chính."
+        )
+        res = ai_router.analyze_vision_with_meta(
+            prompt=prompt,
+            image_paths=[sheet_path],
+            system_prompt=sys_prompt,
+            temperature=0.1,
+            max_tokens=1024,
+            timeout=60,
+        )
+        try:
+            parsed = ai_router.extract_json_block(res["text"])
+            if not isinstance(parsed, dict):
+                parsed = {"summary": res["text"][:200], "flagged": []}
+        except Exception:
+            parsed = {"summary": res["text"][:200], "flagged": []}
+
+        flagged_items = parsed.get("flagged") or []
+        if isinstance(flagged_items, list):
+            for it in flagged_items:
+                if isinstance(it, dict):
+                    flagged_all.append(it)
+        sheets_meta.append({
+            "sheet_path": str(sheet_path),
+            "count": len(chunk),
+            "provider": res["provider"],
+            "model": res["model"],
+            "summary": str(parsed.get("summary") or ""),
+            "flagged": flagged_items,
+        })
+
+    return {
+        "total_images": len(valid),
+        "sheets": sheets_meta,
+        "flagged": flagged_all,
+        "summary": "; ".join(s["summary"] for s in sheets_meta if s.get("summary")) or "Hoàn tất kiểm duyệt Vision.",
+    }
