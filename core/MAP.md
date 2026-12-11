@@ -516,11 +516,13 @@ Không module nào tự viết lại logic đã có ở đây.
 - **`prepare_digest_09_12.py`**: Đóng gói `outputs/09.12.2026/shorts/digest_specs.json` cho Video Short `9:16` Tin Nhanh `22` tin (`1` Intro `.intro-vwall` `post_pause_sec=0.75` + `14` tin Thế giới `01..14` giọng Nam -> `8` tin Việt Nam/Khu vực `15..22` giọng Nữ chuẩn Ken Burns `pan`, `494` từ, tiêu đề SEO `91` ký tự `| Điểm Đọc #Shorts`), áp dụng số viết liền, từ điển viết tắt và Memorial Grayscale cho `Tin 11`.
 - **`build_custom_short_thumb_09_12.py`**: Thiết kế HTML/CSS riêng cho Thumbnail dọc `9:16` (`1080x1920`) khớp 1-1 tiêu đề Short (`Short_Tin_Nhanh_22_Tin_thumbnail.jpg`), chừa vùng an toàn Shorts/TikTok/Reels và xuất bằng Google Chrome CLI `--headless=new`.
 
-### Bộ Công Cụ Sản Xuất Bản Tin Ngày 10.12.2026 (`daily_10_12_data.py`, `prepare_daily_10_12.py`, `build_mota_10_12.py`, `build_custom_thumbs_10_12.py`) — Mới 10.12.2026
+### Bộ Công Cụ Sản Xuất Bản Tin Ngày 10.12.2026 (`daily_10_12_data.py`, `prepare_daily_10_12.py`, `build_mota_10_12.py`, `build_custom_thumbs_10_12.py`, `prepare_digest_10_12.py`, `build_custom_short_thumb_10_12.py`) — Mới 10.12.2026
 - **`daily_10_12_data.py`**: Dữ liệu kịch bản chống khuôn mẫu (`Intro 00 shutter_trailer` Open-Loop Hook Zero-Spoiler + `24` tin chính độc lập `01..14` Thế giới -> `15..24` Việt Nam & khu vực + Mục `25. CÁC TIN THỂ THAO KHÁC` `coverflow_3d`, `title_voice_preset="primary"` -> `voice_preset="secondary"`), gắn `sentence_charts` v2.5 trên `10` tin giàu số liệu.
 - **`prepare_daily_10_12.py`**: Chuẩn hóa lời đọc & từ điển viết tắt, tải và lọc `133` ảnh HD sạch, xuất Contact Sheet QA (`outputs/10.12.2026/qa/`) đạt `0` lỗi / `0` cảnh báo `qa_precheck.py`.
 - **`build_mota_10_12.py`**: Đọc `outputs/10.12.2026/_preview_v2/chapters_10_12.json` (`26` chapters từ `00:00` đến `13:25`) và xuất `outputs/10.12.2026/mota.txt` chuẩn 3 Option tiêu đề Sentence Case `<= 100` ký tự đuôi `| Điểm Đọc 10/12` qua `publisher.write_mota_16x9()`.
 - **`build_custom_thumbs_10_12.py`**: Thiết kế 3 bố cục HTML/CSS riêng biệt cho 3 Option tiêu đề A/B/C và render `thumbnail_A.jpg`, `thumbnail_B.jpg`, `thumbnail_C.jpg` (`1920x1080`) + `thumbnail.jpg` qua Google Chrome CLI `--headless=new`, kèm bảng đối chiếu `outputs/10.12.2026/qa/thumbnails_preview_10_12.jpg`.
+- **`prepare_digest_10_12.py`**: Đóng gói `outputs/10.12.2026/shorts/digest_specs.json` cho Video Short `9:16` Tin Nhanh `24` tin (`1` Intro `.intro-vwall` `post_pause_sec=0.75` + `14` tin Thế giới `01..14` giọng Nam -> `10` tin Việt Nam/Khu vực `15..24` giọng Nữ chuẩn Ken Burns `pan`, `495` từ, tiêu đề SEO `92` ký tự `| Điểm Đọc #Shorts`).
+- **`build_custom_short_thumb_10_12.py`**: Thiết kế HTML/CSS riêng cho Thumbnail dọc `9:16` (`1080x1920`) khớp 1-1 tiêu đề Short (`Short_Tin_Nhanh_24_Tin_thumbnail.jpg`), chừa vùng an toàn Shorts/TikTok/Reels và xuất bằng Google Chrome CLI `--headless=new`.
 
 
 
