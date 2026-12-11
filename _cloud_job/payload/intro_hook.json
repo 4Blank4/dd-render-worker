@@ -1,0 +1,63 @@
+{
+  "id": 0,
+  "art_id": "art_00",
+  "group": "MỞ ĐẦU BẢN TIN • 11.12",
+  "title": "Toàn cảnh thể thao 11/12",
+  "summary": "Sân San Siro vừa chứng kiến màn đổ bộ lịch sử sau 23 năm chờ đợi, giữa đêm bóng đá châu Âu chứng kiến hàng loạt cú sảy chân khó tin. Tại đấu trường trẻ thế giới, hai tấm vé chung kết đã gọi tên những đại diện xứng đáng, cùng thời khắc tân Vua cờ 21 tuổi bước lên đỉnh cao. Ở trong nước, thông tin Man Utd hẹn ngày sang Việt Nam gây sốt mạng xã hội, bên cạnh cuộc rượt đuổi nghẹt thở của Công an Hà Nội tại Hàng Đẫy. Hãy cùng Điểm Đọc theo dõi toàn cảnh bản tin thể thao ngay sau đây.",
+  "total_images": 4,
+  "hide_date_chip": false,
+  "source": "BBC Sport / The Guardian / UEFA / VnExpress / Tuổi Trẻ / Dân Trí",
+  "news_source": "ĐIỂM ĐỌC THỂ THAO",
+  "credit": "UEFA / VnExpress / Tuổi Trẻ / Dân Trí",
+  "voice": "Song giọng Nữ & Nam",
+  "voice_gender": "mixed",
+  "voice_preset": "mixed",
+  "audio_path": "/Users/phamminhtrieu/Library/CloudStorage/GoogleDrive-pmtrieu.iweb@gmail.com/Drive của tôi/2026/Agent/DD-The-thao/outputs/11.12.2026/audio/audio_00.wav",
+  "audio_title": "",
+  "image_path": "/Users/phamminhtrieu/Library/CloudStorage/GoogleDrive-pmtrieu.iweb@gmail.com/Drive của tôi/2026/Agent/DD-The-thao/outputs/11.12.2026/images/Tin_00_1.jpg",
+  "hide_title": true,
+  "voice_segments": [
+    {
+      "voice_preset": "primary",
+      "text": "Sân San Siro vừa chứng kiến màn đổ bộ lịch sử sau 23 năm chờ đợi, giữa đêm bóng đá châu Âu chứng kiến hàng loạt cú sảy chân khó tin."
+    },
+    {
+      "voice_preset": "secondary",
+      "text": "Tại đấu trường trẻ thế giới, hai tấm vé chung kết đã gọi tên những đại diện xứng đáng, cùng thời khắc tân Vua cờ 21 tuổi bước lên đỉnh cao."
+    },
+    {
+      "voice_preset": "primary",
+      "text": "Ở trong nước, thông tin Man Utd hẹn ngày sang Việt Nam gây sốt mạng xã hội, bên cạnh cuộc rượt đuổi nghẹt thở của Công an Hà Nội tại Hàng Đẫy."
+    },
+    {
+      "voice_preset": "secondary",
+      "is_bridge": true,
+      "text": "Hãy cùng Điểm Đọc theo dõi toàn cảnh bản tin thể thao ngay sau đây."
+    }
+  ],
+  "stat_badges": {
+    "1": {
+      "label": "CÚP CHÂU ÂU",
+      "value": "ĐÊM ĐỊA CHẤN"
+    },
+    "2": {
+      "label": "U17 & CỜ VUA",
+      "value": "LỘ DIỆN TÂN VƯƠNG"
+    },
+    "3": {
+      "label": "BÓNG ĐÁ VIỆT NAM",
+      "value": "SÔI ĐỘNG HÀNG ĐẪY"
+    },
+    "4": {
+      "label": "BẢN TIN 11.12",
+      "value": "ĐIỂM ĐỌC THỂ THAO"
+    }
+  },
+  "image_1": "/Users/phamminhtrieu/Library/CloudStorage/GoogleDrive-pmtrieu.iweb@gmail.com/Drive của tôi/2026/Agent/DD-The-thao/outputs/11.12.2026/images/Tin_00_1.jpg",
+  "image_2": "/Users/phamminhtrieu/Library/CloudStorage/GoogleDrive-pmtrieu.iweb@gmail.com/Drive của tôi/2026/Agent/DD-The-thao/outputs/11.12.2026/images/Tin_00_2.jpg",
+  "image_3": "/Users/phamminhtrieu/Library/CloudStorage/GoogleDrive-pmtrieu.iweb@gmail.com/Drive của tôi/2026/Agent/DD-The-thao/outputs/11.12.2026/images/Tin_00_3.jpg",
+  "image_4": "/Users/phamminhtrieu/Library/CloudStorage/GoogleDrive-pmtrieu.iweb@gmail.com/Drive của tôi/2026/Agent/DD-The-thao/outputs/11.12.2026/images/Tin_00_4.jpg",
+  "post_pause_sec": 0.75,
+  "intro_mode": "shutter_trailer",
+  "open_loop": true
+}
