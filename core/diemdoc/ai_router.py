@@ -29,10 +29,23 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Tuple, Union
 
 import requests
-from dotenv import dotenv_values
-from google import genai
-from google.genai import types
-from openai import OpenAI
+
+try:
+    from dotenv import dotenv_values
+except ImportError:  # pragma: no cover — slim environments (e.g. GitHub Cloud render worker)
+    dotenv_values = None  # type: ignore[assignment]
+
+try:
+    from google import genai
+    from google.genai import types
+except ImportError:  # pragma: no cover
+    genai = None  # type: ignore[assignment]
+    types = None  # type: ignore[assignment]
+
+try:
+    from openai import OpenAI
+except ImportError:  # pragma: no cover
+    OpenAI = None  # type: ignore[assignment,misc]
 
 from . import paths
 
@@ -119,10 +132,18 @@ def _load_env_map() -> Dict[str, str]:
     """Đọc biến môi trường từ `.env` (ưu tiên file `.env`, fallback `os.environ`)."""
     merged: Dict[str, str] = {}
     if ENV_PATH.exists():
-        raw_vals = dotenv_values(str(ENV_PATH))
-        for k, v in raw_vals.items():
-            if k and v is not None:
-                merged[k.strip()] = str(v).strip()
+        if dotenv_values is not None:
+            raw_vals = dotenv_values(str(ENV_PATH))
+            for k, v in raw_vals.items():
+                if k and v is not None:
+                    merged[k.strip()] = str(v).strip()
+        else:
+            for line in ENV_PATH.read_text(encoding="utf-8").splitlines():
+                s = line.strip()
+                if not s or s.startswith("#") or "=" not in s:
+                    continue
+                k, v = s.split("=", 1)
+                merged[k.strip()] = v.strip().strip("\"'")
     for key_name in (
         "GEMINI_API_KEYS",
         "GROQ_API_KEYS",
@@ -241,6 +262,8 @@ def _call_gemini(
     max_tokens: int = 2048,
     timeout: int = 45,
 ) -> str:
+    if genai is None or types is None:
+        raise ImportError("Thiếu thư viện `google-genai`. Cài bằng: pip install google-genai")
     contents: List[Any] = []
     if image_paths:
         for ip in image_paths:
@@ -289,6 +312,8 @@ def _call_openai_compat(
     extra_headers: Optional[Dict[str, str]] = None,
     is_openrouter: bool = False,
 ) -> str:
+    if OpenAI is None:
+        raise ImportError("Thiếu thư viện `openai`. Cài bằng: pip install openai")
     # Tránh zstd/brotli decoder lỗi `process() takes no keyword arguments` trên httpx2
     headers = {"Accept-Encoding": "gzip, deflate"}
     if extra_headers:
