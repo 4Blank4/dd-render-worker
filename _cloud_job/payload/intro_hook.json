@@ -1,0 +1,65 @@
+{
+  "id": 0,
+  "art_id": "art_00",
+  "group": "MỞ ĐẦU BẢN TIN • 12.12",
+  "title": "Toàn cảnh thể thao 12/12",
+  "summary": "Bão điều tra xung quanh Man City vừa lan rộng tới tận giới kiểm toán và chính trường Anh, cùng thương vụ bản quyền World Cup gây chấn động tại Mỹ. Tại châu Á, hai tay vợt nữ số một thế giới ở cầu lông và bóng bàn bất ngờ gục ngã trong cùng một ngày. Ở trong nước, ngôi nhất toàn đoàn Đại hội Thể thao toàn quốc 2026 gọi tên chủ nhân lịch sử sau 24 năm, bên cạnh cú lội ngược dòng khó tin tại World Cup billiards. Hãy cùng Điểm Đọc theo dõi toàn cảnh bản tin thể thao ngay sau đây.",
+  "total_images": 4,
+  "hide_date_chip": false,
+  "source": "BBC Sport / The Guardian / Sky Sports / Thanh Niên / Tuổi Trẻ / VnExpress / Dân Trí",
+  "news_source": "ĐIỂM ĐỌC THỂ THAO",
+  "credit": "BBC Sport / Thanh Niên / Tuổi Trẻ / Dân Trí",
+  "voice": "Song giọng Nữ & Nam",
+  "voice_gender": "mixed",
+  "voice_preset": "mixed",
+  "audio_path": "/Users/phamminhtrieu/Library/CloudStorage/GoogleDrive-pmtrieu.iweb@gmail.com/Drive của tôi/2026/Agent/DD-The-thao/outputs/12.12.2026/audio/audio_intro.wav",
+  "audio_title": "",
+  "image_path": "/Users/phamminhtrieu/Library/CloudStorage/GoogleDrive-pmtrieu.iweb@gmail.com/Drive của tôi/2026/Agent/DD-The-thao/outputs/12.12.2026/images/Tin_00_1.jpg",
+  "hide_title": true,
+  "voice_segments": [
+    {
+      "voice_preset": "primary",
+      "text": "Bão điều tra xung quanh Man City vừa lan rộng tới tận giới kiểm toán và chính trường Anh, cùng thương vụ bản quyền World Cup gây chấn động tại Mỹ."
+    },
+    {
+      "voice_preset": "secondary",
+      "text": "Tại châu Á, hai tay vợt nữ số một thế giới ở cầu lông và bóng bàn bất ngờ gục ngã trong cùng một ngày."
+    },
+    {
+      "voice_preset": "primary",
+      "text": "Ở trong nước, ngôi nhất toàn đoàn Đại hội Thể thao toàn quốc 2026 gọi tên chủ nhân lịch sử sau 24 năm, bên cạnh cú lội ngược dòng khó tin tại World Cup billiards."
+    },
+    {
+      "voice_preset": "secondary",
+      "is_bridge": true,
+      "text": "Hãy cùng Điểm Đọc theo dõi toàn cảnh bản tin thể thao ngay sau đây."
+    }
+  ],
+  "stat_badges": {
+    "1": {
+      "label": "NGOẠI HẠNG ANH & FIFA",
+      "value": "CHẤN ĐỘNG TÀI CHÍNH"
+    },
+    "2": {
+      "label": "CẦU LÔNG & BÓNG BÀN",
+      "value": "ĐỊA CHẤN SỐ 1 THẾ GIỚI"
+    },
+    "3": {
+      "label": "THỂ THAO VIỆT NAM",
+      "value": "CỘT MỐC 24 NĂM"
+    },
+    "4": {
+      "label": "BẢN TIN 12.12",
+      "value": "ĐIỂM ĐỌC THỂ THAO"
+    }
+  },
+  "image_1": "/Users/phamminhtrieu/Library/CloudStorage/GoogleDrive-pmtrieu.iweb@gmail.com/Drive của tôi/2026/Agent/DD-The-thao/outputs/12.12.2026/images/Tin_00_1.jpg",
+  "image_2": "/Users/phamminhtrieu/Library/CloudStorage/GoogleDrive-pmtrieu.iweb@gmail.com/Drive của tôi/2026/Agent/DD-The-thao/outputs/12.12.2026/images/Tin_00_2.jpg",
+  "image_3": "/Users/phamminhtrieu/Library/CloudStorage/GoogleDrive-pmtrieu.iweb@gmail.com/Drive của tôi/2026/Agent/DD-The-thao/outputs/12.12.2026/images/Tin_00_3.jpg",
+  "image_4": "/Users/phamminhtrieu/Library/CloudStorage/GoogleDrive-pmtrieu.iweb@gmail.com/Drive của tôi/2026/Agent/DD-The-thao/outputs/12.12.2026/images/Tin_00_4.jpg",
+  "post_pause_sec": 0.75,
+  "intro_mode": "shutter_trailer",
+  "open_loop": true,
+  "duration": 23.59,
+  "audio_duration": 23.59
+}

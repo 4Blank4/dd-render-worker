@@ -1,0 +1,302 @@
+{
+  "day": "12.12.2026",
+  "title": "TIN NHANH THỂ THAO 12.12",
+  "hide_date_chip": false,
+  "out_video_name": "Short_Tin_Nhanh_22_Tin.mp4",
+  "gap_ms": 200,
+  "intro_gap_ms": 750,
+  "seo_title": "Tin nhanh 12/12: Bão điều tra Man City, sốc An Se-young & TP.HCM nhất toàn đoàn",
+  "description": [
+    "Điểm đọc nhanh 22 tin tức thể thao nóng nhất ngày 12/12/2026: Cơ quan giám sát kiểm toán Anh điều tra BDO LLP vụ Man City (nguy cơ trừ 42–207 điểm) cùng hồ sơ 54 sự kiện, Netflix thâu tóm bản quyền World Cup 2030 & 2034 tại Mỹ giá gần 4 tỷ USD, An Se-young đứt mạch 57 trận thắng tại BWF World Tour Finals và Martin Bakole hạ knock-out Deontay Wilder hiệp 3.",
+    "Cùng loạt tin nóng Việt Nam: Đoàn TP.HCM giành ngôi nhất toàn đoàn Đại hội Thể thao toàn quốc 2026 sau 24 năm với 197 HCV, bóng chuyền nam Công an Nhân dân ngược dòng thắng Quân đội 3-2, Trần Thanh Lực ngược dòng thắng Eddy Merckx 50-41 hẹn Trần Quyết Chiến ở bán kết World Cup billiards Ai Cập, VFF gia hạn hợp đồng HLV Kim Sang-sik tới năm 2028 và Hà Nội FC thắng đậm Thể Công Viettel 3-0."
+  ],
+  "fb_hook": "🔥 22 TIN THỂ THAO NÓNG NHẤT 12/12: BÃO ĐIỀU TRA MAN CITY, SỐC AN SE-YOUNG & TP.HCM NHẤT TOÀN ĐOÀN",
+  "tiktok_caption": "Điểm nhanh 22 tin thể thao nóng nhất 12/12: Man City bị siết hồ sơ kiểm toán, Netflix thâu tóm World Cup tại Mỹ, An Se-young đứt mạch 57 trận thắng và TP.HCM vô địch Đại hội sau 24 năm.",
+  "sources_line": "📰 Nguồn tin: BBC Sport, Sky Sports, The Guardian, Thanh Niên, Tuổi Trẻ, VnExpress, Dân Trí.",
+  "hashtags": [
+    "#Shorts",
+    "#TinNhanh",
+    "#DiemDoc",
+    "#DiemDocTheThao",
+    "#ManCity",
+    "#WorldCup",
+    "#AnSeYoung",
+    "#DaiHoiTheThaoToanQuoc2026",
+    "#TPHCM",
+    "#KimSangSik",
+    "#HaNoiFC",
+    "#TranThanhLuc"
+  ],
+  "thumb": {
+    "style": "cyber_split",
+    "image": "Tin_01_2.jpg",
+    "cards": [
+      {
+        "file": "Tin_01_2.jpg",
+        "tag": "MAN CITY 42-207Đ",
+        "pos": "50% 25%"
+      },
+      {
+        "file": "Tin_08_1.jpg",
+        "tag": "SỐC AN SE-YOUNG",
+        "pos": "45% 18%"
+      },
+      {
+        "file": "Tin_13_2.jpg",
+        "tag": "TP.HCM 197 HCV",
+        "pos": "50% 20%"
+      }
+    ],
+    "kicker": "ĐIỂM NHANH 22 TIN THỂ THAO 12.12",
+    "hero_html": "<span class=\"hl-cyan\">22 TIN NHANH!</span><br><span class=\"hl-white\">BÃO MAN CITY</span><br><span class=\"hl-yellow\">TP.HCM 197 HCV</span>",
+    "line1": "BÃO MAN CITY",
+    "line2": "TP.HCM 197 HCV",
+    "subtitle": "NETFLIX MUA WORLD CUP • AN SE-YOUNG BỊ LOẠI • THANH LỰC BÁN KẾT",
+    "badge": "22 TIN NHANH",
+    "tag_a": "THẾ GIỚI & VN",
+    "tag_b": "12.12.2026",
+    "hero_size": "70",
+    "obj_pos": "50% 25%"
+  },
+  "items": [
+    {
+      "id": 0,
+      "is_intro": true,
+      "pill_label": "MỞ ĐẦU • 12.12",
+      "hud_kicker": "ĐIỂM ĐỌC THỂ THAO",
+      "hud_title": "22 TIÊU ĐIỂM THỂ THAO 12.12",
+      "region": "Tổng hợp",
+      "voice_preset": "primary",
+      "voice_gender": "Nam",
+      "image_file": "Tin_01_2.jpg",
+      "extra_images": [
+        "Tin_08_1.jpg",
+        "Tin_13_2.jpg"
+      ],
+      "post_pause_sec": 0.75,
+      "news_source": "BBC SPORT / THANH NIÊN",
+      "title": "Mở đầu & Điểm nhấn thể thao 12.12.2026",
+      "digest_line": "Điểm Đọc tin nhanh 12 tháng 12, bão điều tra Man City, sốc An Se-young cùng cột mốc thể thao Việt Nam."
+    },
+    {
+      "id": 1,
+      "region": "Quốc tế",
+      "voice_preset": "primary",
+      "voice_gender": "Nam",
+      "news_source": "BBC SPORT / SKY SPORTS",
+      "title": "Bê bối tài chính Man City lan rộng: Cơ quan giám sát kiểm toán vào cuộc, Thủ tướng Anh công bố 54 sự kiện",
+      "digest_line": "Bê bối tài chính Man City lan rộng, kiểm toán bị điều tra, Thủ tướng Anh công bố 54 sự kiện.",
+      "image_file": "Tin_01_2.jpg"
+    },
+    {
+      "id": 2,
+      "region": "Quốc tế",
+      "voice_preset": "primary",
+      "voice_gender": "Nam",
+      "news_source": "BBC SPORT / THE GUARDIAN",
+      "title": "Netflix thâu tóm bản quyền World Cup 2030 và 2034 tại Mỹ với gói gần 4 tỷ USD, Fox Sports mất quyền phát sóng",
+      "digest_line": "Netflix thâu tóm bản quyền World Cup 2030 và 2034 tại Mỹ giá gần 4 tỷ USD, vượt mặt Fox.",
+      "image_file": "Tin_02_1.jpg"
+    },
+    {
+      "id": 3,
+      "region": "Quốc tế",
+      "voice_preset": "primary",
+      "voice_gender": "Nam",
+      "news_source": "BBC SPORT / THE GUARDIAN",
+      "title": "Bốc thăm VCK World Cup nữ 2027: Tuyển Anh vào bảng đấu khó, Philippines chung bảng với Mỹ và Thụy Điển",
+      "digest_line": "Bốc thăm World Cup nữ 2027 tại Brazil, tuyển Anh gặp Đan Mạch, Philippines chung bảng với Mỹ.",
+      "image_file": "Tin_03_1.jpg"
+    },
+    {
+      "id": 4,
+      "region": "Quốc tế",
+      "voice_preset": "primary",
+      "voice_gender": "Nam",
+      "news_source": "THANH NIÊN / PREMIER LEAGUE",
+      "title": "Ngoại hạng Anh cân bằng hiếm thấy: Khoảng cách từ hạng 3 đến hạng 10 chỉ vỏn vẹn 5 điểm",
+      "digest_line": "Ngoại hạng Anh cân bằng hiếm thấy, khoảng cách từ hạng 3 đến hạng 10 chỉ đúng 5 điểm.",
+      "image_file": "Tin_04_1.jpg"
+    },
+    {
+      "id": 5,
+      "region": "Quốc tế",
+      "voice_preset": "primary",
+      "voice_gender": "Nam",
+      "news_source": "VNEXPRESS / OPTA",
+      "title": "Thủ môn Andre Onana đạt tỷ lệ cứu thua 88 phần trăm tại Thổ Nhĩ Kỳ trong lúc Man Utd chìm ở hạng 19",
+      "digest_line": "Thủ môn Andre Onana cứu thua 88 phần trăm tại Thổ Nhĩ Kỳ, trái ngược Man Utd hạng 19.",
+      "image_file": "Tin_05_1.jpg"
+    },
+    {
+      "id": 6,
+      "region": "Quốc tế",
+      "voice_preset": "primary",
+      "voice_gender": "Nam",
+      "news_source": "VNEXPRESS / BONGDAPLUS",
+      "title": "Vì sao Vinicius Junior mất vị thế bất khả xâm phạm tại Real Madrid dưới thời HLV Jose Mourinho?",
+      "digest_line": "Vinicius Junior mất suất đá chính mặc định tại Real Madrid, chịu sức ép lớn từ HLV Jose Mourinho.",
+      "image_file": "Tin_06_1.jpg"
+    },
+    {
+      "id": 7,
+      "region": "Quốc tế",
+      "voice_preset": "primary",
+      "voice_gender": "Nam",
+      "news_source": "BBC SPORT / MLS",
+      "title": "Cựu thủ quân tuyển Pháp và Tottenham Hugo Lloris chính thức giải nghệ ở tuổi 39",
+      "digest_line": "Cựu thủ quân tuyển Pháp và Tottenham, thủ môn Hugo Lloris chính thức giải nghệ ở tuổi 39.",
+      "image_file": "Tin_07_1.jpg"
+    },
+    {
+      "id": 8,
+      "region": "Quốc tế",
+      "voice_preset": "primary",
+      "voice_gender": "Nam",
+      "news_source": "BWF BADMINTON / CHOSUN",
+      "title": "Cú sốc BWF World Tour Finals 2026: Số 1 thế giới An Se-young đứt mạch 57 trận thắng và bị loại sớm",
+      "digest_line": "Cú sốc cầu lông tại Hàng Châu, An Se-young thua 0-2, đứt mạch 57 trận thắng và bị loại sớm.",
+      "image_file": "Tin_08_1.jpg"
+    },
+    {
+      "id": 9,
+      "region": "Quốc tế",
+      "voice_preset": "primary",
+      "voice_gender": "Nam",
+      "news_source": "TUỔI TRẺ / WTT",
+      "title": "Địa chấn bóng bàn WTT Finals 2026: Số 1 thế giới Wang Manyu thua ngược Hina Hayata sau bảy ván",
+      "digest_line": "Địa chấn bóng bàn WTT Finals 2026, số một thế giới Wang Manyu thua ngược Hina Hayata sau bảy ván.",
+      "image_file": "Tin_09_1.jpg"
+    },
+    {
+      "id": 10,
+      "region": "Quốc tế",
+      "voice_preset": "primary",
+      "voice_gender": "Nam",
+      "news_source": "THE GUARDIAN / NBC SPORTS",
+      "title": "Ilia Malinin lập kỷ lục lịch sử với tổ hợp nhảy đạt 29,26 điểm tại chung kết Grand Prix Trùng Khánh",
+      "digest_line": "Ngôi sao trượt băng Ilia Malinin lập kỷ lục thế giới, đạt 29,26 điểm cho một tổ hợp nhảy.",
+      "image_file": "Tin_10_1.jpg"
+    },
+    {
+      "id": 11,
+      "region": "Quốc tế",
+      "voice_preset": "primary",
+      "voice_gender": "Nam",
+      "news_source": "CBS SPORTS / BBC SPORT",
+      "title": "Martin Bakole hạ knock-out Deontay Wilder ở hiệp ba trong đêm quyền anh lớn tại Cardiff",
+      "digest_line": "Đêm quyền anh Cardiff nóng bỏng, Martin Bakole hạ knock-out Deontay Wilder ngay trong hiệp đấu thứ ba.",
+      "image_file": "Tin_11_1.jpg"
+    },
+    {
+      "id": 12,
+      "region": "Quốc tế",
+      "voice_preset": "primary",
+      "voice_gender": "Nam",
+      "news_source": "DÂN TRÍ / BONGDA",
+      "title": "AFC hoãn lễ bốc thăm vòng loại World Cup 2030 khu vực châu Á sang đầu năm 2027",
+      "digest_line": "Liên đoàn Bóng đá châu Á hoãn lễ bốc thăm vòng loại World Cup 2030 sang đầu năm 2027.",
+      "image_file": "Tin_12_1.jpg"
+    },
+    {
+      "id": 13,
+      "region": "Việt Nam",
+      "voice_preset": "secondary",
+      "voice_gender": "Nữ",
+      "news_source": "THANH NIÊN / TUỔI TRẺ",
+      "title": "Đoàn TP.HCM chính thức giành ngôi nhất toàn đoàn Đại hội Thể thao toàn quốc 2026 sau 24 năm chờ đợi",
+      "digest_line": "Đoàn TP.HCM giành ngôi nhất toàn đoàn Đại hội Thể thao toàn quốc 2026, đạt 197 huy chương vàng.",
+      "image_file": "Tin_13_2.jpg"
+    },
+    {
+      "id": 14,
+      "region": "Việt Nam",
+      "voice_preset": "secondary",
+      "voice_gender": "Nữ",
+      "news_source": "DÂN TRÍ / BÁO BẮC NINH",
+      "title": "Cơn mưa kỷ lục quốc gia ở điền kinh và bơi lội khép lại Đại hội Thể thao toàn quốc 2026",
+      "digest_line": "Đại hội Thể thao toàn quốc 2026 bùng nổ với 17 kỷ lục điền kinh, nhiều kỷ lục bơi bị phá.",
+      "image_file": "Tin_14_1.jpg"
+    },
+    {
+      "id": 15,
+      "region": "Việt Nam",
+      "voice_preset": "secondary",
+      "voice_gender": "Nữ",
+      "news_source": "THANH NIÊN / TUỔI TRẺ",
+      "title": "Bóng chuyền nam Công an Nhân dân ngược dòng hạ Quân đội 3-2, giành huy chương vàng lịch sử",
+      "digest_line": "Bóng chuyền nam Công an Nhân dân ngược dòng thắng Quân đội 3-2, giành huy chương vàng lịch sử.",
+      "image_file": "Tin_15_1.jpg"
+    },
+    {
+      "id": 16,
+      "region": "Việt Nam",
+      "voice_preset": "secondary",
+      "voice_gender": "Nữ",
+      "news_source": "TUỔI TRẺ / THANH NIÊN",
+      "title": "Bóng chuyền nữ Quân đội đánh bại Hà Nội 3-1, bảo vệ thành công ngôi hậu Đại hội lần thứ năm",
+      "digest_line": "Bóng chuyền nữ Quân đội đánh bại Hà Nội 3-1, bảo vệ thành công ngôi hậu Đại hội lần thứ năm.",
+      "image_file": "Tin_16_1.jpg"
+    },
+    {
+      "id": 17,
+      "region": "Việt Nam",
+      "voice_preset": "secondary",
+      "voice_gender": "Nữ",
+      "news_source": "THANH NIÊN / TUỔI TRẺ",
+      "title": "Xót xa VĐV thể dục dụng cụ Nguyễn Phước Hải chấn thương nặng ở chung kết nhảy chống Đại hội 2026",
+      "digest_line": "Đáng tiếc tại môn thể dục dụng cụ, vận động viên Nguyễn Phước Hải chấn thương nặng ở chung kết.",
+      "image_file": "Tin_17_3.jpg"
+    },
+    {
+      "id": 18,
+      "region": "Việt Nam",
+      "voice_preset": "secondary",
+      "voice_gender": "Nữ",
+      "news_source": "THANH NIÊN / THỂ THAO 247",
+      "title": "Trần Thanh Lực ngược dòng không tưởng trước Eddy Merckx, cùng Trần Quyết Chiến tạo bán kết toàn Việt Nam",
+      "digest_line": "Billiards Việt Nam thắng lớn ở Ai Cập, Thanh Lực hạ Merckx 50-41, hẹn Quyết Chiến ở bán kết.",
+      "image_file": "Tin_18_2.jpg"
+    },
+    {
+      "id": 19,
+      "region": "Việt Nam",
+      "voice_preset": "secondary",
+      "voice_gender": "Nữ",
+      "news_source": "THANH NIÊN / DÂN TRÍ",
+      "title": "Nóng: Liên đoàn Bóng đá Việt Nam đạt thỏa thuận gia hạn hợp đồng với HLV Kim Sang-sik đến năm 2028",
+      "digest_line": "Liên đoàn Bóng đá Việt Nam đạt thỏa thuận gia hạn hợp đồng với HLV Kim Sang-sik đến năm 2028.",
+      "image_file": "Tin_19_1.jpg"
+    },
+    {
+      "id": 20,
+      "region": "Việt Nam",
+      "voice_preset": "secondary",
+      "voice_gender": "Nữ",
+      "news_source": "THANH NIÊN / VNEXPRESS",
+      "title": "Hà Nội FC đè bẹp Thể Công Viettel 3-0 ở derby Thủ đô, vươn lên nhì bảng V-League",
+      "digest_line": "Vòng 11 V-League rực lửa, Hà Nội FC đè bẹp Thể Công Viettel 3-0 để vươn lên nhì bảng.",
+      "image_file": "Tin_20_1.jpg"
+    },
+    {
+      "id": 21,
+      "region": "Việt Nam",
+      "voice_preset": "secondary",
+      "voice_gender": "Nữ",
+      "news_source": "THANH NIÊN / VNEXPRESS",
+      "title": "Thép Xanh Nam Định đánh bại Sông Lam Nghệ An 2-0, chấm dứt chuỗi 10 trận bất bại của đối thủ",
+      "digest_line": "Thép Xanh Nam Định đánh bại Sông Lam Nghệ An 2-0, cắt đứt chuỗi 10 trận bất bại.",
+      "image_file": "Tin_21_1.jpg"
+    },
+    {
+      "id": 22,
+      "region": "Việt Nam",
+      "voice_preset": "secondary",
+      "voice_gender": "Nữ",
+      "news_source": "THANH NIÊN / TUỔI TRẺ",
+      "title": "FIFA phê duyệt danh sách trọng tài Việt Nam năm 2027: Bổ sung ba gương mặt mới, tăng quân số VAR",
+      "digest_line": "FIFA phê duyệt danh sách trọng tài Việt Nam năm 2027, bổ sung ba gương mặt mới chuẩn quốc tế.",
+      "image_file": "Tin_22_2.jpg"
+    }
+  ]
+}
