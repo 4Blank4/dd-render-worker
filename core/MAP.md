@@ -530,5 +530,10 @@ Không module nào tự viết lại logic đã có ở đây.
 - **`prepare_digest_10_12.py`**: Đóng gói `outputs/10.12.2026/shorts/digest_specs.json` cho Video Short `9:16` Tin Nhanh `24` tin (`1` Intro `.intro-vwall` `post_pause_sec=0.75` + `14` tin Thế giới `01..14` giọng Nam -> `10` tin Việt Nam/Khu vực `15..24` giọng Nữ chuẩn Ken Burns `pan`, `495` từ, tiêu đề SEO `92` ký tự `| Điểm Đọc #Shorts`).
 - **`build_custom_short_thumb_10_12.py`**: Thiết kế HTML/CSS riêng cho Thumbnail dọc `9:16` (`1080x1920`) khớp 1-1 tiêu đề Short (`Short_Tin_Nhanh_24_Tin_thumbnail.jpg`), chừa vùng an toàn Shorts/TikTok/Reels và xuất bằng Google Chrome CLI `--headless=new`.
 
+### Bộ Công Cụ Sản Xuất Bản Tin Ngày 11.12.2026 (`daily_11_12_data.py`, `prepare_daily_11_12.py`, `build_mota_11_12.py`, `build_custom_thumbs_11_12.py`, `prepare_digest_11_12.py`, `build_custom_short_thumb_11_12.py`) — Mới 11.12.2026
+- **`daily_11_12_data.py`, `prepare_daily_11_12.py`, `build_mota_11_12.py`, `build_custom_thumbs_11_12.py`**: Dữ liệu kịch bản `26` tin chính độc lập (`01..16` Thế giới -> `17..26` Việt Nam & khu vực + Intro `00` `shutter_trailer` + Mục `27` `coverflow_3d`), `155` ảnh HD sạch, xuất video dài 16:9 `Tin-The-Thao-11-12.mp4`, `mota.txt` (`28` chapters) và 3 Thumbnail 16:9 HTML/CSS thiết kế riêng.
+- **`prepare_digest_11_12.py`**: Tích hợp `ai_router` rút gọn 26 tin từ `thethao.json` kèm đối chiếu tỷ số/hòa tự động, xuất `outputs/11.12.2026/shorts/digest_specs.json` (`500` từ, `151.347s < 180s` thực tế, tiêu đề `97` ký tự `| Điểm Đọc #Shorts`).
+- **`build_custom_short_thumb_11_12.py`**: Thiết kế HTML/CSS riêng khớp 1-1 tiêu đề Short (`Short_Tin_Nhanh_26_Tin_thumbnail.jpg`, `1080x1920`), chừa vùng an toàn Shorts/TikTok/Reels và render qua Chrome CLI `--headless=new`.
+
 
 
